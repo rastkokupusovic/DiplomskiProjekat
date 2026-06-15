@@ -1,11 +1,31 @@
 
 from pydantic import BaseModel
+from uuid import UUID
+class CreateBook(BaseModel):
 
-class Book(BaseModel):
-    id:str
     name:str
     author:str
-    year_relaesed:str
+    year_released:str
+    average_rating:int
+    page_count:str
+    photo:str
+    genre:str
+
+class ReadBook(BaseModel):
+
+    name:str
+    author:str
+    year_released:str
+    average_rating:int
+    page_count:str
+    photo:str
+    genre:str
+
+class GetBook(BaseModel):
+    id:UUID
+    name:str
+    author:str
+    year_released:str
     average_rating:int
     page_count:str
     photo:str
