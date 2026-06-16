@@ -1,7 +1,12 @@
 from pydantic import BaseModel
+from uuid import UUID
+class CreateReview(BaseModel):
 
-class Review(BaseModel):
-    id:int
     description:str
-    rate:int
+    rate:float
+
+class GetReview(BaseModel):
+    id:UUID
+    description:str
+    rate:float
     

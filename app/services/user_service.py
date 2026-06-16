@@ -2,20 +2,42 @@ from app.db.db import db
 from datetime import date,datetime
 from app.models.role import Role
 from app.models.book_status import BookStatus
+from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
+import uuid
 from app.auth.auth import hash_password,verify_password
-async def registration(id:UUID,first_name:str,last_name:str,username:str,gmail:str,
+async def registration(first_name:str,last_name:str,username:str,gmail:str,
                        birth_date:date,role:Role,password:str,
                        photo:str,bio:str,is_active:bool,session):
-            
+          
             hash=hash_password(password)
             joining_date = datetime.utcnow()    
-
+            user_id=str(uuid.uuid4())
+            valid_email = await session.run(
+                    """
+                        MATCH (u:User{gmail:$gmail})
+                        RETURN u    
+                    """
+            )
+            ve_r=await valid_email.single()
+            if ve_r is not None:
+                    raise HTTPException(400,"this gmail existing in database")
+            valid_username = await session.run(
+                    """
+                        MATCH (u:User{username:$username})
+                        RETURN u    
+                    """
+            )
+            ve_u=await valid_username.single()
+            if ve_u is not None:
+                   raise HTTPException(400,"this username existing in database")
+            if await validation_password(password)==False:
+                   raise HTTPException(400,"You need one upper and lower character and one digit and special characater")
             result = await session.run(
                     """CREATE (u:User {id:$id,first_name:$first_name,last_name:$last_name,username:$username,gmail:$gmail,birth_date:$birth_date,role:$role,password:$password,photo:$photo,bio:$bio,joining_date:$joining_date,is_active:$is_active})
                     RETURN u"""
                     ,
-                    id=id,
+                    id=user_id,
                     first_name=first_name,
                     last_name=last_name,
                     username=username,
@@ -213,3 +235,58 @@ async def status_of_books(username:str,session):
                 }
 
         return dikt
+
+
+async def how_much_he_read(user_id:UUID,session):
+        await get_all_emails(session)
+        result = await session.run(
+                """
+                MATCH(u:User{id:$user_id})-[r:CONNECTION{status:"done"}]->(b:Book)
+                RETURN COUNT(b)
+
+                """,
+                user_id=str(user_id)
+        )
+        record=await result.single()
+
+        return record
+
+        
+
+async def get_all_emails(session):
+        result = await session.run(
+                """
+                MATCH(u:User)
+                RETURN u.gmail as gmail
+                """
+        )
+        record=await result.values()
+        print(record)
+        lista=[]
+        for r in record:
+                
+                lista.append(r[0])
+        return lista
+async def get_all_usernames(session):
+        result = await session.run(
+                """
+                MATCH(u:User)
+                RETURN u.username as username
+                """
+        )
+        record=await result.values()
+        print(record)
+        lista=[]
+        for r in record:
+                
+                lista.append(r[0])
+        return lista
+
+async def validation_password(password):
+        if len(password) < 8:
+                return False
+        lower=any(c.islower() for c in password)
+        upper=any(c.isupper() for c in password)
+        digit=any(c.isdigit() for c in password)
+        special=any(c in "!@#$%^&*()_+[]}{:><|;'." for c in password)
+        return lower and upper and digit and special

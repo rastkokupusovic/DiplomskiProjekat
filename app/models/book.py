@@ -6,7 +6,7 @@ class CreateBook(BaseModel):
     name:str
     author:str
     year_released:str
-    average_rating:int
+    average_rating:float
     page_count:str
     photo:str
     genre:str
@@ -16,7 +16,7 @@ class ReadBook(BaseModel):
     name:str
     author:str
     year_released:str
-    average_rating:int
+    average_rating:float
     page_count:str
     photo:str
     genre:str
@@ -26,7 +26,7 @@ class GetBook(BaseModel):
     name:str
     author:str
     year_released:str
-    average_rating:int
+    average_rating:float
     page_count:str
     photo:str
     genre:str

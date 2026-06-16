@@ -1,21 +1,21 @@
-from pydantic import BaseModel
+from pydantic import BaseModel,EmailStr,Field
 from fastapi import FastAPI
 
 from datetime import datetime,date
 from app.models.role import Role
 from uuid import UUID
 class UserCreate(BaseModel):
-    id:UUID
-    first_name:str
+    first_name:str 
     last_name:str
-    username:str
-    gmail:str
+    username:str = Field(min_length=3, max_length=20)
+    gmail:EmailStr
     birth_date:date
     role:Role
-    password:str
+    password:str = Field(min_length=6)
     photo:str
     bio:str
     is_active:bool
+
 
 
 class UserDetails(BaseModel):

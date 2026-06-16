@@ -2,7 +2,9 @@ from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
 from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetails
 from app.models.book import CreateBook,ReadBook,GetBook
+from app.models.review import CreateReview
 from app.models.book_status import BookStatus
+from app.services.review_service import create_review_to_book,get_reviews_by_user
 from app.services.user_service import (
     registration,
     get_users,
@@ -14,7 +16,9 @@ from app.services.user_service import (
     number_of_following,
     number_of_followers,
     connection_with_book,
-    status_of_books
+    status_of_books,
+    how_much_he_read
+    
 )
 from app.auth.auth import (
    create_token,
@@ -25,7 +29,7 @@ router= APIRouter(prefix="/users",tags=["users"])
 
 @router.post("/registration")
 async def create_user(user:UserCreate,session=Depends(db.get_session)):
-    created = await registration(user.id,user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.photo,user.bio,user.is_active,session)
+    created = await registration(user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.photo,user.bio,user.is_active,session)
     return {"createad":created}
 @router.get("/users")
 async def get_list_users(session=Depends(db.get_session)):
@@ -89,3 +93,19 @@ async def status_books(username:str,session=Depends(db.get_session)):
       return {
             "status":await status_of_books(username,session)
       }
+@router.post("/add_review_to_book")
+async def create_review(review:CreateReview,book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+      return {
+
+            "review":await  create_review_to_book(current_user,review.description,review.rate,book_id,session)
+
+      }
+@router.get("/get_reviews_by_user")
+async def get_reviews_byUser(user_id:UUID,session=Depends(db.get_session)):
+    return {"reviews":await get_reviews_by_user(user_id,session)}
+@router.get("/how_much_he_have_read")
+async def count_have_read(user_id:UUID,session=Depends(db.get_session)):
+      return {
+            "count":await how_much_he_read(user_id,session)
+      }
+
