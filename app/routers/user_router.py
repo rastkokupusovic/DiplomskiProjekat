@@ -2,9 +2,11 @@ from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
 from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetails
 from app.models.book import CreateBook,ReadBook,GetBook
+from app.models.post import CreatePost
 from app.models.review import CreateReview
 from app.models.book_status import BookStatus
 from app.services.review_service import create_review_to_book,get_reviews_by_user
+from app.services.post_service import create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post
 from app.services.user_service import (
     registration,
     get_users,
@@ -17,7 +19,10 @@ from app.services.user_service import (
     number_of_followers,
     connection_with_book,
     status_of_books,
-    how_much_he_read
+    how_much_he_read,
+    get_user,
+    list_of_followers,
+    list_following
     
 )
 from app.auth.auth import (
@@ -36,6 +41,9 @@ async def get_list_users(session=Depends(db.get_session)):
     return {
         "users":await get_users(session)
     }
+@router.get("/get_user")
+async def get_user_by_id(user_id:UUID,session=Depends(db.get_session)):
+      return {"user":await get_user(user_id,session)}
 
 @router.post("/login")
 async def login(user: UserLogin, session=Depends(db.get_session)):
@@ -109,3 +117,41 @@ async def count_have_read(user_id:UUID,session=Depends(db.get_session)):
             "count":await how_much_he_read(user_id,session)
       }
 
+@router.post("/create_post")
+async def new_post(post:CreatePost,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+
+            return {
+                  "post":await create_post(current_user,post.text_post,post.photo,session)       
+            }, 
+
+
+@router.get("/get_post_by_userId")
+async def get_posts_by_user_id(user_id:UUID,session=Depends(db.get_session)):
+            return {
+                   "posts":await get_posts_by_userId(user_id,session)
+            }
+@router.get("/get_post_by_following_users")
+async def get_posts_by_following(user_id=Depends(get_current_user),session=Depends(db.get_session)):
+            return {
+                   "posts":await following_user_posts(user_id,session)
+            }
+@router.get("/get_followers")
+async def get_followers_list(user_id:UUID,session=Depends(db.get_session)):
+       return {
+              "followers":await list_of_followers(user_id,session)
+       }
+@router.get("/get_following")
+async def get_following_list(user_id:UUID,session=Depends(db.get_session)):
+      return {
+             "following":await list_following(user_id,session)
+      }
+@router.post("/like_post")
+async def likePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "like_post":await like_post(user_id,post_id,session)
+       }
+@router.delete("/unlike_post")
+async def unlikePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "deleted":await unlike_post(user_id,post_id,session)
+       }

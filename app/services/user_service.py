@@ -1,9 +1,9 @@
-from app.db.db import db
 from datetime import date,datetime
 from app.models.role import Role
 from app.models.book_status import BookStatus
 from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
+from time import timezone
 import uuid
 from app.auth.auth import hash_password,verify_password
 async def registration(first_name:str,last_name:str,username:str,gmail:str,
@@ -11,13 +11,14 @@ async def registration(first_name:str,last_name:str,username:str,gmail:str,
                        photo:str,bio:str,is_active:bool,session):
           
             hash=hash_password(password)
-            joining_date = datetime.utcnow()    
+            joining_date =  datetime.now().astimezone()    
             user_id=str(uuid.uuid4())
             valid_email = await session.run(
                     """
                         MATCH (u:User{gmail:$gmail})
                         RETURN u    
-                    """
+                    """,
+                    gmail = gmail
             )
             ve_r=await valid_email.single()
             if ve_r is not None:
@@ -26,7 +27,8 @@ async def registration(first_name:str,last_name:str,username:str,gmail:str,
                     """
                         MATCH (u:User{username:$username})
                         RETURN u    
-                    """
+                    """,
+                    username=username
             )
             ve_u=await valid_username.single()
             if ve_u is not None:
@@ -64,7 +66,25 @@ async def get_users(session):
                 )
                 return  [r['user'] async for r in result]
 
+async def get_user(user_id,session):
+        result = await session.run(
+                """MATCH(u:User{id:$user_id})
+                   RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio
+                
+                """,
+                user_id=str(user_id)
+        )
+        record = await result.single()
 
+        return {
+        "first_name": record["first_name"],
+        "last_name": record["last_name"],
+        "username": record["username"],
+        "gmail": record["gmail"],
+        "birth_date": record["birth_date"],
+        "photo": record["photo"],
+        "bio": record["bio"]
+        }
 async def authenticate(username:str,password: str,session):
     
         result  = await session.run(
@@ -90,8 +110,8 @@ async def start_following(id1:UUID,id2:UUID,session):
                 MERGE(a)-[:FOLLOWING]->(b)
                 RETURN a.username as a,b.username as b
                 """,
-                id1=id1,
-                id2=id2
+                id1=str(id1),
+                id2=str(id2)
         )
         record = await result.single()
 
@@ -290,3 +310,36 @@ async def validation_password(password):
         digit=any(c.isdigit() for c in password)
         special=any(c in "!@#$%^&*()_+[]}{:><|;'." for c in password)
         return lower and upper and digit and special
+
+async def list_of_followers(user_id,session):
+        result = await session.run(
+                """
+                        MATCH (u:User)-[:FOLLOWING]->(u2:User{id:$user_id})
+                        RETURN u.username as username,u.photo as photo
+                """,
+                user_id=str(user_id)
+        )
+        list_of_followers=[]
+        async for r in result:
+              list_of_followers.append({
+                      "username":r["username"],
+                      "photo":r["photo"]
+              })
+        return list_of_followers
+
+async def list_following(user_id,session):
+        result = await session.run(
+                """
+                        MATCH (u:User{id:$user_id})-[:FOLLOWING]->(u2:User)
+                        RETURN u2.username as username,u2.photo as photo
+                """,
+                user_id=str(user_id)
+        )
+        list_of_following=[]
+        async for r in result:
+              list_of_following.append({
+                      "username":r["username"],
+                      "photo":r["photo"]
+              })
+        return list_of_following
+

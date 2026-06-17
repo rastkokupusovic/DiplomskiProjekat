@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from app.routers.user_router import router as user_router
 from app.routers.book_router import router as book_router
+from app.routers.post_router import router as post_router
 import time
 from fastapi import Request
 
@@ -20,3 +21,4 @@ async def add_process_time_header(request: Request, call_next):
 
 app.include_router(user_router)
 app.include_router(book_router)
+app.include_router(post_router)
