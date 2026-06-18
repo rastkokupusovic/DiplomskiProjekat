@@ -258,7 +258,7 @@ async def status_of_books(username:str,session):
 
 
 async def how_much_he_read(user_id:UUID,session):
-        await get_all_emails(session)
+     
         result = await session.run(
                 """
                 MATCH(u:User{id:$user_id})-[r:CONNECTION{status:"done"}]->(b:Book)
@@ -271,36 +271,7 @@ async def how_much_he_read(user_id:UUID,session):
 
         return record
 
-        
 
-async def get_all_emails(session):
-        result = await session.run(
-                """
-                MATCH(u:User)
-                RETURN u.gmail as gmail
-                """
-        )
-        record=await result.values()
-        print(record)
-        lista=[]
-        for r in record:
-                
-                lista.append(r[0])
-        return lista
-async def get_all_usernames(session):
-        result = await session.run(
-                """
-                MATCH(u:User)
-                RETURN u.username as username
-                """
-        )
-        record=await result.values()
-        print(record)
-        lista=[]
-        for r in record:
-                
-                lista.append(r[0])
-        return lista
 
 async def validation_password(password):
         if len(password) < 8:
@@ -343,3 +314,72 @@ async def list_following(user_id,session):
               })
         return list_of_following
 
+async def like_comment(user_id:UUID,comment_id:UUID,session):
+        
+        valid = await session.run(
+            """
+            MATCH (u:User{id:$user_id})-[lc:LIKE_COMMENT]->(c:Comment{id:$comment_id})
+            RETURN u.username as username
+            """,
+            user_id=str(user_id),
+            comment_id=str(comment_id)
+
+
+      )
+        record = await valid.single()
+        if record is not None:
+            raise HTTPException(400,"u can't like same post two times")
+        
+        result = await session.run(
+              """
+              MATCH (u:User{id:$user_id})
+              MATCH (c:Comment{id:$comment_id})
+              MERGE (u)-[:LIKE_COMMENT]->(c)
+              RETURN u.username as username,u.photo as photo,c.text_com as text_com
+              """,
+              user_id=str(user_id),
+              comment_id=str(comment_id)
+
+        )
+        
+        record=await result.single()
+        if not record:
+                return None
+        
+
+        return {
+              "username":record["username"],
+              "photo":record["photo"],
+              "text_comment":record["text_com"]
+        }
+async def unlike_comment(user_id:UUID,comment_id:UUID,session):
+        valid = await session.run(
+            """
+            MATCH (u:User{id:$user_id})-[lc:LIKE_COMMENT]->(c:Comment{id:$comment_id})
+            RETURN u.username as username
+            """,
+            user_id=str(user_id),
+            comment_id=str(comment_id)
+
+
+      )
+        record = await valid.single()
+        if record is None:
+            raise HTTPException(400,"u can't unlike post if post is not liked by you")
+      
+        result = await session.run(
+            
+            """
+            MATCH (u:User{id:$user_id})-[lp:LIKE_COMMENT]->(c:Comment{id:$comment_id})
+            DELETE lp
+            RETURN u.username
+            """,
+            user_id=str(user_id),
+            comment_id=str(comment_id)
+      )
+      
+        record = await result.single()
+
+        return {
+                "username":record["username"]
+        }

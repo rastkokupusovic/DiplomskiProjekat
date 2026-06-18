@@ -4,9 +4,10 @@ from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetai
 from app.models.book import CreateBook,ReadBook,GetBook
 from app.models.post import CreatePost
 from app.models.review import CreateReview
+from app.models.comment import CreateComment
 from app.models.book_status import BookStatus
 from app.services.review_service import create_review_to_book,get_reviews_by_user
-from app.services.post_service import create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post
+from app.services.post_service import create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,create_comment_to_comment,read_comments_for_post
 from app.services.user_service import (
     registration,
     get_users,
@@ -22,7 +23,9 @@ from app.services.user_service import (
     how_much_he_read,
     get_user,
     list_of_followers,
-    list_following
+    list_following,
+    like_comment,
+    unlike_comment
     
 )
 from app.auth.auth import (
@@ -154,4 +157,29 @@ async def likePost(post_id:UUID,user_id=Depends(get_current_user),session=Depend
 async def unlikePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
        return {
               "deleted":await unlike_post(user_id,post_id,session)
+       }
+@router.post("/post_comment_to_post")
+async def create_comment_to_post(comment:CreateComment,post_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "comment":await create_comment(current_user,post_id,comment.text_com,comment.photo,session)
+       }
+@router.post("/post_comment_to_comment")
+async def create_comment_to_c(comment:CreateComment,comment_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "comment":await create_comment_to_comment(current_user,comment.text_com,comment.photo,comment_id,session)
+       }
+@router.get("/get_comments_for_post")
+async def get_comments(post_id:UUID,session=Depends(db.get_session)):
+       return {
+              "comments":await read_comments_for_post(post_id,session)
+       }
+@router.post("/like_comment")
+async def likeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "like_comment":await like_comment(user_id,comment_id,session)
+       }
+@router.delete("/unlike_comment")
+async def unlikeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "deleted":await unlike_comment(user_id,comment_id,session)
        }

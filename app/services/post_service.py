@@ -81,7 +81,19 @@ async def following_user_posts(user_id:UUID,session):
 
 async def like_post(user_id:UUID,post_id:UUID,session):
         
-        
+        valid = await session.run(
+            """
+            MATCH (u:User{id:$user_id})-[lp:LIKE_POST]->(p:Post{id:$post_id})
+            RETURN u.username as username
+            """,
+            user_id=str(user_id),
+            post_id=str(post_id)
+
+
+      )
+        record = await valid.single()
+        if record is not None:
+            raise HTTPException(400,"u can't like same post two times")
         
         result = await session.run(
               """
@@ -130,7 +142,7 @@ async def unlike_post(user_id:UUID,post_id:UUID,session):
             user_id=str(user_id),
             post_id=str(post_id)
       )
-      return f'{result} unlajkovao'
+      return result
 async def count_likes(post_id:UUID,session):
         result = await session.run(
                 """
@@ -141,3 +153,97 @@ async def count_likes(post_id:UUID,session):
         )
         record = await result.single()
         return record
+async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None,session):
+      comment_id=uuid.uuid4()
+      time_of_post= datetime.now().astimezone()
+      result = await session.run(
+            """
+            MATCH(u:User{id:$user_id})
+            MATCH(p:Post{id:$post_id})
+            CREATE(c:Comment{id:$comment_id,text_com:$text_com,time_of_posting:$time_of_posting,photo:$photo})
+            MERGE (u)-[:CREATE_COMMENT]->(c)-[:COMMENT_TO]->(p)
+            RETURN p.text_post as text_post,u.username as username,u.photo as user_photo,c.text_com as text_com,c.time_of_posting as time_of_posting,c.photo as photo
+            """,
+            user_id=str(user_id),
+            post_id=str(post_id),
+            comment_id=str(comment_id),
+            text_com=text_com,
+            time_of_posting=time_of_post,
+            photo=photo
+      )
+      record =await result.single()
+
+      return {
+            "text_post":record["text_post"],
+            "username":record["username"],
+            "user_photo":record["user_photo"],
+            "text_com":record["text_com"],
+            "time_of_posting":record["time_of_posting"],
+            "comment_photo":record["photo"]
+}
+async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,comment_id:UUID,session):
+      comment_id2=uuid.uuid4()
+      time_of_post= datetime.now().astimezone()
+      result = await session.run(
+            """
+            MATCH(u:User{id:$user_id})
+            MATCH(c1:Comment{id:$comment_id1})
+            WITH u,c1
+            CREATE(c2:Comment{id:$comment_id2,text_com:$text_com,time_of_posting:$time_of_posting,photo:$photo})
+            MERGE (u)-[:CREATE_COMMENT]->(c2)-[:TO_COMMENT]->(c1)
+            RETURN u.username as username,u.photo as user_photo,c2.text_com as text_com,c2.time_of_posting as time_of_posting,c2.photo as photo
+
+            """,
+            user_id=str(user_id),
+            comment_id1=str(comment_id),
+            comment_id2=str(comment_id2),
+            text_com=text_com,
+            time_of_posting= time_of_post,
+            photo = photo
+      )
+      record =await result.single()
+      print(record)
+
+      return {
+            "text_post":record["text_com"],
+            "username":record["username"],
+            "user_photo":record["user_photo"],
+            "text_com":record["text_com"],
+            "time_of_posting":record["time_of_posting"],
+            "comment_photo":record["photo"]
+      }
+
+async def read_comments_for_post(post_id:UUID,session):
+        result = await session.run(
+            """
+                MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
+                WITH c,p,u
+                MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..2]->(c)
+                RETURN c.text_com as main_text_come,c.time_of_posting as main_comment_time_of_posting,u.username as username,u.photo as photo,collect({text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo}) as list_of_comments
+
+            """,
+            post_id=str(post_id)
+       )
+        record= await result.data()
+
+        dikt={}
+
+        for r in record:
+                dikt[r["main_text_come"]]={
+                      "time":r["main_comment_time_of_posting"],
+                      "username":r["username"],
+                      "photo":r["photo"],
+                      "comments":[
+                            {
+                                  "text":c["text_com"],
+                                  "time":c["time_of_posting"],
+                                  "username":c["username"],
+                                  "photo":c["photo"]
+                            }
+                      
+                      for c in r["list_of_comments"]
+                      ]
+                }
+
+        return dikt
+            
