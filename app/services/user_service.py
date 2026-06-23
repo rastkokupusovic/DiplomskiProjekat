@@ -69,10 +69,11 @@ async def get_users(session):
 async def get_user(user_id,session):
         result = await session.run(
                 """MATCH(u:User{id:$user_id})
-                   RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio
+                   RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio,u.role as role
                 
                 """,
-                user_id=str(user_id)
+                user_id=str(user_id),
+            
         )
         record = await result.single()
 

@@ -3,6 +3,7 @@ from jose import jwt,JWTError
 from fastapi import Depends,HTTPException
 from datetime import datetime,timedelta
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from app.models.role import Role
 import os
 SECRET_KEY = os.environ["SECRET_KEY"]
 ALGORITHM = os.environ["ALGORITHM"]
@@ -28,7 +29,6 @@ async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)
 ):
     token = credentials.credentials
-    print("VERIFY SECRET:", SECRET_KEY)
     try:
         payload = jwt.decode(
             token,
@@ -51,3 +51,37 @@ async def get_current_user(
             status_code=401,
             detail="Invalid token"
         )
+
+async def get_current_role(
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)
+):
+    token = credentials.credentials
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+
+        role = payload.get("role")
+
+        if role is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid token"
+            )
+
+        return role
+
+    except JWTError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid token"
+        )
+
+async def get_admin(
+        current_user=Depends(get_current_role)
+):
+    if current_user != Role.ADMIN:
+        raise HTTPException(401,"not admin")
+

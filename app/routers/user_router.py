@@ -7,7 +7,9 @@ from app.models.review import CreateReview
 from app.models.comment import CreateComment
 from app.models.book_status import BookStatus
 from app.services.review_service import create_review_to_book,get_reviews_by_user
-from app.services.post_service import create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,create_comment_to_comment,read_comments_for_post
+from app.services.post_service import (
+create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
+create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin)
 from app.services.user_service import (
     registration,
     get_users,
@@ -25,12 +27,17 @@ from app.services.user_service import (
     list_of_followers,
     list_following,
     like_comment,
-    unlike_comment
+    unlike_comment,
+    
     
 )
 from app.auth.auth import (
    create_token,
-   get_current_user
+   get_current_user,
+   get_current_role,
+   get_admin,
+   
+
 )
 from app.db.db import db
 router= APIRouter(prefix="/users",tags=["users"])
@@ -39,14 +46,14 @@ router= APIRouter(prefix="/users",tags=["users"])
 async def create_user(user:UserCreate,session=Depends(db.get_session)):
     created = await registration(user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.photo,user.bio,user.is_active,session)
     return {"createad":created}
-@router.get("/users")
+@router.get("/users")  
 async def get_list_users(session=Depends(db.get_session)):
     return {
         "users":await get_users(session)
     }
 @router.get("/get_user")
-async def get_user_by_id(user_id:UUID,session=Depends(db.get_session)):
-      return {"user":await get_user(user_id,session)}
+async def get_user_by_id(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+            return {"user":await get_user(user_id,session)}
 
 @router.post("/login")
 async def login(user: UserLogin, session=Depends(db.get_session)):
@@ -71,6 +78,7 @@ async def follow(user_to_follow:UUID,current_user=Depends(get_current_user),
 
 @router.get("/details")
 async def details(current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       
         return {
               "details":await get_details(current_user,session)
          }
@@ -85,12 +93,12 @@ async def stop_follow(user_to_stop_following:UUID,current_user=Depends(get_curre
 
       return result
 @router.get("/number_of_following")
-async def numbers_of_following(username:str,session=Depends(db.get_session)):
+async def numbers_of_following(username:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
         return {
               "number_of_following":await number_of_following(username,session)
         }
 @router.get("/number_of_followers")
-async def numbers_of_follower(username:str,session=Depends(db.get_session)):
+async def numbers_of_follower(username:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
         return {
               "number_of_followers":await number_of_followers(username,session)
         }
@@ -100,7 +108,7 @@ async def change_status(book_id:UUID,status:BookStatus,current_user=Depends(get_
             "status":await connection_with_book(current_user,book_id,status,session)
       }
 @router.get("/get_status_of_books")
-async def status_books(username:str,session=Depends(db.get_session)):
+async def status_books(username:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
       return {
             "status":await status_of_books(username,session)
       }
@@ -112,10 +120,10 @@ async def create_review(review:CreateReview,book_id:UUID,current_user=Depends(ge
 
       }
 @router.get("/get_reviews_by_user")
-async def get_reviews_byUser(user_id:UUID,session=Depends(db.get_session)):
+async def get_reviews_byUser(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
     return {"reviews":await get_reviews_by_user(user_id,session)}
 @router.get("/how_much_he_have_read")
-async def count_have_read(user_id:UUID,session=Depends(db.get_session)):
+async def count_have_read(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
       return {
             "count":await how_much_he_read(user_id,session)
       }
@@ -129,7 +137,7 @@ async def new_post(post:CreatePost,current_user=Depends(get_current_user),sessio
 
 
 @router.get("/get_post_by_userId")
-async def get_posts_by_user_id(user_id:UUID,session=Depends(db.get_session)):
+async def get_posts_by_user_id(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
             return {
                    "posts":await get_posts_by_userId(user_id,session)
             }
@@ -139,12 +147,12 @@ async def get_posts_by_following(user_id=Depends(get_current_user),session=Depen
                    "posts":await following_user_posts(user_id,session)
             }
 @router.get("/get_followers")
-async def get_followers_list(user_id:UUID,session=Depends(db.get_session)):
+async def get_followers_list(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return {
               "followers":await list_of_followers(user_id,session)
        }
 @router.get("/get_following")
-async def get_following_list(user_id:UUID,session=Depends(db.get_session)):
+async def get_following_list(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
       return {
              "following":await list_following(user_id,session)
       }
@@ -169,7 +177,7 @@ async def create_comment_to_c(comment:CreateComment,comment_id:UUID,current_user
               "comment":await create_comment_to_comment(current_user,comment.text_com,comment.photo,comment_id,session)
        }
 @router.get("/get_comments_for_post")
-async def get_comments(post_id:UUID,session=Depends(db.get_session)):
+async def get_comments(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return {
               "comments":await read_comments_for_post(post_id,session)
        }
@@ -182,4 +190,24 @@ async def likeComment(comment_id:UUID,user_id=Depends(get_current_user),session=
 async def unlikeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
        return {
               "deleted":await unlike_comment(user_id,comment_id,session)
+       }
+@router.delete("/delete_post")
+async def DeletePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "deleted":await delete_post(post_id,user_id,session)
+       }
+@router.delete("/delete_comment")
+async def DeleteComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return {
+              "deleted":await delete_comment(comment_id,user_id,session)
+       }
+@router.delete("/delete_post_by_admin")
+async def DeletePostByAdmin(post_id:UUID,current_role = Depends(get_admin),session=Depends(db.get_session)):
+       return {
+              "deleted":await delete_post_by_admin(post_id,session)
+       }
+@router.delete("/delete_comment_by_admin")
+async def DeleteCommentByAdmin(comment_id:UUID,current_role = Depends(get_admin),session=Depends(db.get_session)):
+       return {
+              "deleted":await delete_comment_by_admin(comment_id,session)
        }

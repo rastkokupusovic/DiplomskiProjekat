@@ -218,7 +218,7 @@ async def read_comments_for_post(post_id:UUID,session):
             """
                 MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
                 WITH c,p,u
-                MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..2]->(c)
+                MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
                 RETURN c.text_com as main_text_come,c.time_of_posting as main_comment_time_of_posting,u.username as username,u.photo as photo,collect({text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo}) as list_of_comments
 
             """,
@@ -246,4 +246,71 @@ async def read_comments_for_post(post_id:UUID,session):
                 }
 
         return dikt
-            
+
+
+async def delete_post(post_id:UUID,user_id:UUID,session):
+      result= await session.run(
+
+            """
+            MATCH(u:User{id:$user_id})-[:CREATE_POST]->(p:Post{id:$post_id})
+            WITH u,p
+            MATCH(c:Comment)-[:COMMENT_TO]->(p)
+            WITH u,p,c
+            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+            DETACH DELETE p,c,c2
+
+            """,
+            post_id=str(post_id),
+            user_id=str(user_id)
+      )
+
+      return result
+async def delete_comment(comment_id:UUID,user_id:UUID,session):
+      result = await session.run(
+
+            """
+            MATCH(u:User{id:$user_id})-[:CREATE_COMMENT]->(c:Comment{id:comment_id})
+            WITH u,c
+            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+            DETACH DELETE c,c2
+            """,
+            comment_id=comment_id,
+            user_id=user_id
+
+      )
+      return result
+
+
+async def delete_post_by_admin(post_id:UUID,session):
+      result= await session.run(
+
+            """
+            MATCH(u:User)-[:CREATE_POST]->(p:Post{id:$post_id})
+            WITH u,p
+            MATCH(c:Comment)-[:COMMENT_TO]->(p)
+            WITH u,p,c
+            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+            DETACH DELETE p,c,c2
+
+            """,
+            post_id=str(post_id),
+    
+      )
+
+      return result
+
+
+async def delete_comment_by_admin(comment_id:UUID,session):
+      result = await session.run(
+
+            """
+            MATCH(u:User)-[:CREATE_COMMENT]->(c:Comment{id:comment_id})
+            WITH u,c
+            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+            DETACH DELETE c,c2
+            """,
+            comment_id=comment_id,
+
+
+      )
+      return result
