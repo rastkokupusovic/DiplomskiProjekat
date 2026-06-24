@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="lista-container">
+    <div class="card" *ngFor="let book of bookList">
+      
+                <p class = "title">
+                    Title  {{book.name}}
+                </p>
+                <p class = "author">
+                    Author {{book.author}}
+                </p>
+                <p class = "average_rating">
+                    Average Rating {{book.average_rating}}
+                </p>
+                <p class = "page_count">
+                    Page count {{book.page_count}}
+                </p>
+            
+    </div>
+    </div>
+</body>
+</html>
