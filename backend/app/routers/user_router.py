@@ -53,7 +53,7 @@ async def get_list_users(session=Depends(db.get_session)):
     }
 @router.get("/get_user")
 async def get_user_by_id(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-            return {"user":await get_user(user_id,session)}
+            return await get_user(user_id,session)
 
 @router.post("/login")
 async def login(user: UserLogin, session=Depends(db.get_session)):
@@ -93,15 +93,13 @@ async def stop_follow(user_to_stop_following:UUID,current_user=Depends(get_curre
 
       return result
 @router.get("/number_of_following")
-async def numbers_of_following(username:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-        return {
-              "number_of_following":await number_of_following(username,session)
-        }
+async def numbers_of_following(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+        return await number_of_following(user_id,session)
+        
 @router.get("/number_of_followers")
-async def numbers_of_follower(username:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-        return {
-              "number_of_followers":await number_of_followers(username,session)
-        }
+async def numbers_of_follower(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+        return await number_of_followers(user_id,session)
+        
 @router.post("/change_status_of_book")
 async def change_status(book_id:UUID,status:BookStatus,current_user=Depends(get_current_user),session=Depends(db.get_session)):
       return {
@@ -148,14 +146,13 @@ async def get_posts_by_following(user_id=Depends(get_current_user),session=Depen
             }
 @router.get("/get_followers")
 async def get_followers_list(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-       return {
-              "followers":await list_of_followers(user_id,session)
-       }
+       return await list_of_followers(user_id,session)
+       
 @router.get("/get_following")
 async def get_following_list(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-      return {
-             "following":await list_following(user_id,session)
-      }
+      
+             return await list_following(user_id,session)
+      
 @router.post("/like_post")
 async def likePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
        return {

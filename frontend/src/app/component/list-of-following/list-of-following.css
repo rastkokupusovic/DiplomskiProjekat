@@ -1,0 +1,63 @@
+.modal{
+    display: flex;
+    background-color: grey;
+    width: 310px;
+    height: 500px;
+    color: black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; 
+    box-shadow: inset;
+    background-color: rgb(201, 199, 197);
+    margin-top: 10px;
+    flex-direction: column;
+    box-shadow: 0 4px 6px black;
+}
+.iks{
+    color: white;
+    
+  
+}
+.gore{
+    display: flex;
+
+   align-items: center;
+   
+}
+.podnaslov{
+     margin: 0 auto;
+     text-align: center;
+}
+.pored_podnaslova{
+    display: flex;
+    flex-direction:row ;
+    gap: 10px;
+   
+}
+.all{
+    display: flex;
+    flex-direction: column;
+  
+    gap: 0;
+}
+.photo_name{
+    display: flex;
+    flex-direction: row;
+  
+    gap: 10px;
+    height: 22px;
+}
+.photo{
+    
+    border-radius: 20px;
+
+    align-items: center;
+    font-size: smaller;
+}
+.username{
+  font-size:medium
+    
+}
+.full_name{
+    font-size: x-small;
+    margin-left: 40px;
+    color: grey;
+}

@@ -22,3 +22,25 @@ export interface UserLogin {
 export interface LoginResponse{
     access_token:string
 }
+export interface NeumberOfFollowers{
+    number_of_followers:number
+}
+export interface NumberOfFollowing{
+    number_of_following:number
+}
+export interface FollowersList{
+    id:string,
+    first_name:string,
+    last_name:string,
+    username:string,
+    photo:string
+    
+}
+export interface FollowingList{
+    id:string,
+    first_name:string,
+    last_name:string,
+    username:string,
+    photo:string
+    
+}

@@ -190,25 +190,25 @@ async def stop_following(id1:UUID,id2:UUID,session):
         )
         return {"deleted"}
 
-async def number_of_following(username,session):
+async def number_of_following(id:UUID,session):
         result = await session.run(
                 """
-                MATCH (u:User{username:$username})-[ :FOLLOWING]->( uk:User)
+                MATCH (u:User{id:$id})-[ :FOLLOWING]->( uk:User)
                 RETURN count(*)
                 """,
-                username=username
+                id=str(id)
 
         )
         record=await result.single()
 
         return record
-async def number_of_followers(username,session):
+async def number_of_followers(id:UUID,session):
         result = await session.run(
                 """
-                MATCH (u:User)-[ :FOLLOWING]->( uk:User{username:$username})
-                RETURN count(*)
+                MATCH (u:User)-[ :FOLLOWING]->( uk:User{id:$id})
+                RETURN count(*) as count
                 """,
-                username=username
+                id=str(id)
 
         )
         record=await result.single()
@@ -287,15 +287,19 @@ async def list_of_followers(user_id,session):
         result = await session.run(
                 """
                         MATCH (u:User)-[:FOLLOWING]->(u2:User{id:$user_id})
-                        RETURN u.username as username,u.photo as photo
+                        RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo
                 """,
                 user_id=str(user_id)
         )
         list_of_followers=[]
         async for r in result:
               list_of_followers.append({
+                       "id":r["id"],
+                       "first_name":r["first_name"],
+                       "last_name":r["last_name"],
                       "username":r["username"],
-                      "photo":r["photo"]
+                      "photo":r["photo"],
+                    
               })
         return list_of_followers
 
@@ -303,15 +307,18 @@ async def list_following(user_id,session):
         result = await session.run(
                 """
                         MATCH (u:User{id:$user_id})-[:FOLLOWING]->(u2:User)
-                        RETURN u2.username as username,u2.photo as photo
+                        RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo
                 """,
                 user_id=str(user_id)
         )
         list_of_following=[]
         async for r in result:
               list_of_following.append({
+                      "id":r["id"],
+                       "first_name":r["first_name"],
+                       "last_name":r["last_name"],
                       "username":r["username"],
-                      "photo":r["photo"]
+                      "photo":r["photo"],
               })
         return list_of_following
 

@@ -1,0 +1,53 @@
+.gore{
+    background-color: rgb(206, 205, 205);
+    display: flex;
+    height: 200px;
+    justify-content: center;
+    gap:40px;
+    margin-bottom: 30px;
+
+}
+.slika{
+    background-color: rgb(255, 255, 255);
+    width:150px;
+    height: 150px;
+    border-radius:80px;
+    text-align: center;
+}
+.informacije{
+    display: flex;
+    background-color: rgb(207, 207, 207);
+    width: 400px;
+    gap:30px;
+    flex-direction: column;
+}
+.dole{
+    background-color: black;
+    display: flex;
+}
+.ime_prezime{
+    text-align: left;
+    width: px;
+
+}
+.followers{
+    text-align: right;
+
+}
+.gornje_informacije{
+    background-color: rgb(207, 207, 207);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap:10px
+    
+}
+.donje_informacije{
+    background-color: rgb(207, 207, 207);
+    display: flex;
+}
+.popUp{
+    display: flex;
+    justify-self: center;
+
+}

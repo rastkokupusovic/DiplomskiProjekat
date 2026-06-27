@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { Book } from './component/book/book';
 import { Login } from './component/login/login';
 import { Feed } from './component/feed/feed';
+import { Profile } from './profile/profile';
+import { ListOfFollowers } from './component/list-of-followers/list-of-followers';
 
 export const routes: Routes = [
     {
@@ -15,5 +17,14 @@ export const routes: Routes = [
     {
         path:'feed',
         component:Feed
+    },
+    {
+        path:'profile/:id',
+        component:Profile
+    },
+    {
+        path:'list-of-followers/:id',
+        component:ListOfFollowers
     }
+    
 ];

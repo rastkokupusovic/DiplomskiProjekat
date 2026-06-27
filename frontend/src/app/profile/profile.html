@@ -1,0 +1,28 @@
+<div>
+        <div class="gore">
+            <div class = "slika"><p>Slika</p></div>
+            <div class = "informacije" *ngIf="user">
+            <div class ="gornje_informacije">
+            <div class="ime_prezime">{{user()?.first_name}} {{user()?.last_name}}</div>
+
+             <div class="followers"><p (click)="openPopUp()">Followers: {{number_of_followers()}}</p></div>
+             <div class = "following" (click)="openPopUpFollowing()"><p>Following: {{number_of_following()}}</p></div>
+        
+        
+             </div>
+             <div class="donje_informacije">
+                bio:{{user()?.bio}}
+                
+             </div>
+            </div>
+
+        </div>
+
+        <div class="dole">
+                <p>Dole</p>
+                        
+        </div>
+                <div  class = "popUp" *ngIf="popUpFollowers==true"><app-list-of-followers (closePopUp)="popUpFollowers=false"></app-list-of-followers></div>
+                 <div  class = "popUp" *ngIf="popUpFollowing==true"><app-list-of-following (closePopUp)="popUpFollowing=false"></app-list-of-following></div>
+    </div>
+

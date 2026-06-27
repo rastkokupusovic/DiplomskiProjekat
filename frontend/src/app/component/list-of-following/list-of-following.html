@@ -1,0 +1,35 @@
+<div class="modal" *ngIf="model==true">
+    <div class = "gore">
+
+        <div class = "podnaslov"><p>List of Following</p></div>
+        <div class="pored_podnaslova">
+            <div></div>
+            <div><div class="iks"><p (click)="popUpCloseFollowings()">x</p></div></div></div>
+           
+       
+    </div>
+    
+    <div *ngFor="let user of list_of_followings()" class="lista">
+            <div class="all">
+                <div class="photo_name">
+                    <div class="photo">
+                        {{user.photo}}
+                    </div>
+                    <div class="username" (click)="goToProfile(user.id)" >    
+                        {{user.username}}
+                    </div>
+
+                    </div>
+              
+                <div class="full_name">
+                        {{user.first_name}} {{user.last_name}}
+                
+                    </div>
+                      </div>
+                </div>
+          
+            
+            
+    </div>
+    
+

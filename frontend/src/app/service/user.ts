@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { UserLogin,UserModel } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList } from '../models/user';
 import { Observable } from 'rxjs';
 import {jwtDecode} from 'jwt-decode';
 @Injectable({
@@ -21,12 +21,38 @@ export class User {
    getDecodedAccessToken(token:any): any {
       return jwtDecode(token)
     }
-  getInformation(userId:string,token: string){
+  getInformation(userId:string,token: string):Observable<UserModel>{
     const headers = new HttpHeaders({
       'Authorization': `Bearer ${token}`
     });
-    return this.http.get(this.apiUser+`/get_user?user_id=${userId}`,{headers})
+    return this.http.get<UserModel>(this.apiUser+`/get_user?user_id=${userId}`,{headers})
   }
-  
+  getNumberofFollowers(userId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<NeumberOfFollowers>(this.apiUser+`/number_of_followers?user_id=${userId}`,{headers})
 
+
+  }
+   getNumberofFollowing(userId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<NumberOfFollowing>(this.apiUser+`/number_of_following?user_id=${userId}`,{headers})
+
+
+  }
+  getFollowersByUser(userId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<FollowersList[]>(this.apiUser+`/get_followers?user_id=${userId}`,{headers})
+  }
+   getFollowingsByUser(userId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<FollowingList[]>(this.apiUser+`/get_following?user_id=${userId}`,{headers})
+  }
 }
