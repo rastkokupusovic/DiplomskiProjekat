@@ -44,3 +44,13 @@ export interface FollowingList{
     photo:string
     
 }
+export interface PostModel{
+    username:string,
+    user_photo:string | null
+    text_post:string
+    photo:string
+    time_of_posting:string,
+    number_of_likes:number
+
+
+}

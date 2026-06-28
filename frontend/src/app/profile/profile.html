@@ -19,10 +19,23 @@
         </div>
 
         <div class="dole">
-                <p>Dole</p>
+                <div>Statistic</div>
+                <div (click)="showPosts()">Posts</div>
+                <div (click)="showReviews()">Reviews</div>
+              
+
+                
                         
         </div>
                 <div  class = "popUp" *ngIf="popUpFollowers==true"><app-list-of-followers (closePopUp)="popUpFollowers=false"></app-list-of-followers></div>
                  <div  class = "popUp" *ngIf="popUpFollowing==true"><app-list-of-following (closePopUp)="popUpFollowing=false"></app-list-of-following></div>
+                 <div  class = "popUp" *ngIf="showPostsByUser==true">
+                        <app-user-posts></app-user-posts>
+
+                </div>
+                <div  class = "popUp" *ngIf="showReviewsByUser==true">
+                        <app-reviews-by-user></app-reviews-by-user>
+
+                </div>
     </div>
 

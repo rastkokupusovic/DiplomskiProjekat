@@ -89,22 +89,22 @@ async def get_reviews_by_user(user_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User{id:$user_id})-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book)
-                RETURN u.username as username,r.rate as rate,r.description as description,b.name as name
+                RETURN u.username as username,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
 
               """,
               user_id=str(user_id)
  
         )
-        record = await result.values()
-        dikt={
-              "username":record[0][0],
-              "reviews":[]
-        }
        
-        for r in record:
-           dikt['reviews'].append({
-                "rate":r[1],
-                "description":r[2],
-                "book_name":r[3]
-           })
-        return dikt
+        lista_review=[]
+        async for r in result:
+             lista_review.append({
+                  'username':r['username'],
+                  'rate':r['rate'],
+                  'description':r['description'],
+                  'name':r['name'],
+                  'review_id':r['review_id'],
+                  'book_id':r['book_id']
+             })
+        
+        return lista_review

@@ -20,7 +20,7 @@ async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
         id = post_id,
         text_post=text_post,
         photo = photo,
-        time_of_posting=time_of_post
+        time_of_posting=time_of_post.isoformat()
 
 
     )
@@ -37,7 +37,9 @@ async def get_posts_by_userId(user_id:UUID,session):
         result =await session.run(
             """
             MATCH (u:User{id:$user_id})-[:CREATE_POST]->(p:Post)
-            RETURN u.username as username,u.user_photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting
+            OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
+            
+            RETURN  u.username as username,u.photo as user_photo,p.id as id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,COUNT(lp) as number_of_likes
             """,
             user_id=str(user_id)
 
@@ -49,9 +51,11 @@ async def get_posts_by_userId(user_id:UUID,session):
             posts.append({
                     "username":r["username"],
                     "user_photo":r["user_photo"],
+                    "id":r["id"],
                     "text_post":r["text_post"],
                     "photo":r["photo"],
-                    "time_of_posting":r["time_of_posting"]
+                    "time_of_posting":r["time_of_posting"],
+                    "number_of_likes":r["number_of_likes"]
     
             })
         return posts

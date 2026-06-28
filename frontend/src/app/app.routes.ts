@@ -4,6 +4,7 @@ import { Login } from './component/login/login';
 import { Feed } from './component/feed/feed';
 import { Profile } from './profile/profile';
 import { ListOfFollowers } from './component/list-of-followers/list-of-followers';
+import { UserPosts } from './component/user-posts/user-posts';
 
 export const routes: Routes = [
     {
@@ -25,6 +26,10 @@ export const routes: Routes = [
     {
         path:'list-of-followers/:id',
         component:ListOfFollowers
+    },
+    {
+        path:'getPostByUser/:id',
+        component:UserPosts
     }
     
 ];

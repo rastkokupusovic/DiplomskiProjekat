@@ -5,11 +5,13 @@ import { NeumberOfFollowers, NumberOfFollowing, UserModel } from '../models/user
 import { ActivatedRoute, Router } from '@angular/router';
 import { ListOfFollowers } from '../component/list-of-followers/list-of-followers';
 import { ListOfFollowing } from '../component/list-of-following/list-of-following';
+import { UserPosts } from '../component/user-posts/user-posts';
+import { ReviewsByUser } from '../component/reviews-by-user/reviews-by-user';
 
 @Component({
   selector: 'app-profile',
   standalone:true,
-  imports: [CommonModule,ListOfFollowers,ListOfFollowing],
+  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -24,6 +26,8 @@ export class Profile implements OnInit {
   number_of_following= signal<NumberOfFollowing | number>(0);
   popUpFollowers:boolean=false
   popUpFollowing:boolean=false
+  showPostsByUser:boolean=false
+  showReviewsByUser:boolean=false
   userId!:string | null 
   ngOnInit(): void {
   
@@ -35,12 +39,40 @@ export class Profile implements OnInit {
   openPopUp(){
     this.popUpFollowers=true
     this.popUpFollowing=false
+    this.showPostsByUser=false
+    this.showReviewsByUser=false
   }
   openPopUpFollowing(){
     this.popUpFollowing=true
     this.popUpFollowers=false
+    this.showPostsByUser=false
+    this.showReviewsByUser=false
   }
-  
+  showPosts(){
+    if(this.showPostsByUser==false){
+      this.showPostsByUser=true
+      this.popUpFollowers=false
+      this.popUpFollowing=false
+      this.showReviewsByUser=false
+    }
+    else{
+      this.showPostsByUser=false
+      
+    }
+  }
+  showReviews(){
+    if(this.showReviewsByUser==false){
+      this.showReviewsByUser=true
+      this.popUpFollowers=false
+      this.popUpFollowing=false
+      this.showPostsByUser=false
+    
+    }
+    else{
+      this.showReviewsByUser=false
+
+    }
+  }
   get_my_informations(){
      const token = localStorage.getItem("access_token")
      this.userId=this.route.snapshot.paramMap.get('id')

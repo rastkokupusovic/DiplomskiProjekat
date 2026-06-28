@@ -22,8 +22,12 @@
     flex-direction: column;
 }
 .dole{
-    background-color: black;
+    background-color: rgb(207, 204, 204);
     display: flex;
+    justify-content: center;
+
+    gap:10px;
+    height: 25px;
 }
 .ime_prezime{
     text-align: left;

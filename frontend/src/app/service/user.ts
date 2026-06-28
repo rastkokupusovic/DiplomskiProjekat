@@ -1,8 +1,9 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, } from '../models/user';
 import { Observable } from 'rxjs';
 import {jwtDecode} from 'jwt-decode';
+import { ReviewResponse } from '../models/reviews';
 @Injectable({
   providedIn: 'root',
 })
@@ -14,7 +15,7 @@ export class User {
   apiUser:string="http://127.0.0.1:8080/users"
   login(userLogin:UserLogin):Observable<any>{
 
-       
+        
         return this.http.post(this.apiLogin,userLogin)
     }
  
@@ -55,4 +56,17 @@ export class User {
     });
     return this.http.get<FollowingList[]>(this.apiUser+`/get_following?user_id=${userId}`,{headers})
   }
+    getPostsByUser(userId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<PostModel[]>(this.apiUser+`/get_post_by_userId?user_id=${userId}`,{headers})
+  }
+  getReviewsByUser(userId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<ReviewResponse[]>(this.apiUser+`/get_reviews_by_user?user_id=${userId}`,{headers})
+  }
 }
+

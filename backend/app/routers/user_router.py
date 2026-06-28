@@ -119,7 +119,7 @@ async def create_review(review:CreateReview,book_id:UUID,current_user=Depends(ge
       }
 @router.get("/get_reviews_by_user")
 async def get_reviews_byUser(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-    return {"reviews":await get_reviews_by_user(user_id,session)}
+    return await get_reviews_by_user(user_id,session)
 @router.get("/how_much_he_have_read")
 async def count_have_read(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
       return {
@@ -136,9 +136,8 @@ async def new_post(post:CreatePost,current_user=Depends(get_current_user),sessio
 
 @router.get("/get_post_by_userId")
 async def get_posts_by_user_id(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-            return {
-                   "posts":await get_posts_by_userId(user_id,session)
-            }
+            return await get_posts_by_userId(user_id,session)
+            
 @router.get("/get_post_by_following_users")
 async def get_posts_by_following(user_id=Depends(get_current_user),session=Depends(db.get_session)):
             return {

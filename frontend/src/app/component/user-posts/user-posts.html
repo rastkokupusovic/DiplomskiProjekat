@@ -1,0 +1,44 @@
+<div class="sve" *ngFor="let post of listPosts()">
+    <div>
+        <div class="photo_username">
+
+            <div>{{post.user_photo}}</div>
+            <div>{{post.username}}</div>
+            <div>{{post.time_of_posting }}</div>
+
+
+           
+        </div>
+           <hr class="line">
+        <div class="post">
+            <div class="text_post">
+                {{post.text_post}}
+                  <hr class="line">
+            </div>
+            <div class="photo_post" *ngIf="post.photo!=null">
+                    {{post.photo}} 
+            </div>
+        <div>
+                 <hr class="line">
+            Likes: {{post.number_of_likes}}
+        </div>    
+
+        </div>
+
+
+
+
+
+
+    </div>
+    <div>
+
+    </div>
+
+
+
+
+
+
+
+</div>
