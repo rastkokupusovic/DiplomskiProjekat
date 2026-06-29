@@ -1,7 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel } from '../models/user';
 import { Observable } from 'rxjs';
+import { StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
 import { ReviewResponse } from '../models/reviews';
 @Injectable({
@@ -68,5 +69,31 @@ export class User {
     });
     return this.http.get<ReviewResponse[]>(this.apiUser+`/get_reviews_by_user?user_id=${userId}`,{headers})
   }
+  likePost(postId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.post<PostModel[]>(this.apiUser+`/like_post?post_id=${postId}`,{},{headers})
+  }
+    liked(postId:string,token:string){
+       const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<LikedModel>(this.apiLogin+`/is_liked?post_id=${postId}`,{headers})
+  }
+    getStatusOfBooks(userId:string,token:string){
+        const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+      return this.http.get<StatusBooks[]>(this.apiUser+`/get_status_of_books?user_id=${userId}`,{headers})
+    }
+
+    getPostsByFollowing(token:string){
+       const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<PostModel[]>(this.apiUser+`/get_post_by_following_users`,{headers})
+    }
 }
+ 
 

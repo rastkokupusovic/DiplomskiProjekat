@@ -1,5 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { PostModel } from '../../models/user';
+import { LikedModel, PostModel } from '../../models/user';
 import { User } from '../../service/user';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -16,10 +16,11 @@ export class UserPosts implements OnInit{
   }
   ngOnInit(): void {
     this.getAllPosts()
-    this.userId
+    
   }
   userId!:string | null
   listPosts=signal<PostModel[] | null>(null)
+  isLike!:LikedModel | null
   getAllPosts(){
 
      const token = localStorage.getItem("access_token")
@@ -34,4 +35,33 @@ export class UserPosts implements OnInit{
         
         }
   }
-}
+  likePost(id:string | null){
+    const token = localStorage.getItem("access_token")
+
+     if (token != null ){
+            this.userService.likePost(id!,token).subscribe(res=>{
+                        this.listPosts.set(res)
+                        console.log(res)
+                        this.getAllPosts()
+            })
+
+        
+        }
+   
+  }
+  isLiked(id:string){
+    const token = localStorage.getItem("access_token")
+
+     if (token != null ){
+            this.userService.liked(id!,token).subscribe(res=>{
+                        this.isLike=res
+                        console.log(res)
+                      
+            })
+
+        
+        }
+  }
+ 
+  }
+

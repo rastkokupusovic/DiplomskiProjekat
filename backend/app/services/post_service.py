@@ -39,7 +39,7 @@ async def get_posts_by_userId(user_id:UUID,session):
             MATCH (u:User{id:$user_id})-[:CREATE_POST]->(p:Post)
             OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
             
-            RETURN  u.username as username,u.photo as user_photo,p.id as id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,COUNT(lp) as number_of_likes
+            RETURN  u.id as user_id,u.username as username,u.photo as user_photo,p.id as id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,COUNT(lp) as number_of_likes
             """,
             user_id=str(user_id)
 
@@ -49,6 +49,7 @@ async def get_posts_by_userId(user_id:UUID,session):
         posts=[]
         async for r in result:
             posts.append({
+                    "user_id":r["user_id"],
                     "username":r["username"],
                     "user_photo":r["user_photo"],
                     "id":r["id"],
@@ -66,7 +67,8 @@ async def following_user_posts(user_id:UUID,session):
             MATCH (u:User{id:$user_id})-[:FOLLOWING]->(u2:User)
             WITH u,u2
             MATCH (u2)-[:CREATE_POST]->(p:Post)
-            RETURN u2.username as username,u2.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting
+            OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
+            RETURN u2.username as username,u2.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.id as id,count(lp) as number_of_likes
             ORDER by p.time_of_posting DESC
           """,
           user_id=str(user_id)
@@ -74,15 +76,34 @@ async def following_user_posts(user_id:UUID,session):
         posts=[]
         async for r in result:
             posts.append({
+                    "id":r["id"],
                     "username":r["username"],
                     "user_photo":r["user_photo"],
                     "text_post":r["text_post"],
                     "photo":r["photo"],
-                    "time_of_posting":r["time_of_posting"]
+                    "time_of_posting":r["time_of_posting"],
+                    "number_of_likes":r["number_of_likes"]
     
             })
         return posts
-
+async def post_liked_by_user(user_id:UUID,post_id,session):
+      result=await session.run(
+            """
+        MATCH (u:User{id:$user_id})-[lp:LIKE_POST]->(p:Post{id:$post_id})
+        RETURN u.id as user_id,p.id as post_id
+      """,
+            user_id=str(user_id),
+            post_id=str(post_id)
+      )
+      
+      record = await result.single()
+      if record is not None:
+            return True
+      else:
+            return False
+      
+     
+      
 async def like_post(user_id:UUID,post_id:UUID,session):
         
         valid = await session.run(

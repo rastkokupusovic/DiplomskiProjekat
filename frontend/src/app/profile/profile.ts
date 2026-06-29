@@ -7,11 +7,12 @@ import { ListOfFollowers } from '../component/list-of-followers/list-of-follower
 import { ListOfFollowing } from '../component/list-of-following/list-of-following';
 import { UserPosts } from '../component/user-posts/user-posts';
 import { ReviewsByUser } from '../component/reviews-by-user/reviews-by-user';
+import { Statistic } from '../component/statistic/statistic';
 
 @Component({
   selector: 'app-profile',
   standalone:true,
-  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser],
+  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser,Statistic],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -28,6 +29,7 @@ export class Profile implements OnInit {
   popUpFollowing:boolean=false
   showPostsByUser:boolean=false
   showReviewsByUser:boolean=false
+  showStatisticByUser:boolean=false
   userId!:string | null 
   ngOnInit(): void {
   
@@ -41,12 +43,14 @@ export class Profile implements OnInit {
     this.popUpFollowing=false
     this.showPostsByUser=false
     this.showReviewsByUser=false
+      this.showStatisticByUser=false
   }
   openPopUpFollowing(){
     this.popUpFollowing=true
     this.popUpFollowers=false
     this.showPostsByUser=false
     this.showReviewsByUser=false
+      this.showStatisticByUser=false
   }
   showPosts(){
     if(this.showPostsByUser==false){
@@ -54,6 +58,7 @@ export class Profile implements OnInit {
       this.popUpFollowers=false
       this.popUpFollowing=false
       this.showReviewsByUser=false
+        this.showStatisticByUser=false
     }
     else{
       this.showPostsByUser=false
@@ -66,10 +71,25 @@ export class Profile implements OnInit {
       this.popUpFollowers=false
       this.popUpFollowing=false
       this.showPostsByUser=false
-    
+        this.showStatisticByUser=false
     }
     else{
       this.showReviewsByUser=false
+
+    }
+  }
+     showStatistic(){
+    if(this.showStatisticByUser==false){
+      this.showReviewsByUser=false
+      this.popUpFollowers=false
+      this.popUpFollowing=false
+      this.showPostsByUser=false
+      this.showStatisticByUser=true
+      console.log("statistika")
+      console.log(this.showStatisticByUser);
+    }
+    else{
+      this.showStatisticByUser=false
 
     }
   }

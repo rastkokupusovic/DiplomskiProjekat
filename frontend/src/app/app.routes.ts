@@ -5,6 +5,8 @@ import { Feed } from './component/feed/feed';
 import { Profile } from './profile/profile';
 import { ListOfFollowers } from './component/list-of-followers/list-of-followers';
 import { UserPosts } from './component/user-posts/user-posts';
+import { Statistic } from './component/statistic/statistic';
+import { PostOfFollowing } from './component/post-of-following/post-of-following';
 
 export const routes: Routes = [
     {
@@ -30,6 +32,14 @@ export const routes: Routes = [
     {
         path:'getPostByUser/:id',
         component:UserPosts
+    },
+    {
+        path:'getStatisticByUser/:id',
+        component:Statistic
+    },
+    {
+        path:'getPostByFollowing',
+        component:PostOfFollowing
     }
     
 ];

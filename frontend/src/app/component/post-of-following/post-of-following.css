@@ -1,0 +1,20 @@
+.sve{
+    display: flex;
+    width: 400px;
+    border: 3px solid  #d8d7d7;
+    margin-top: 10px;
+      
+}
+.post{
+
+}
+
+.photo_username{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.line{
+    width: 400px;
+}

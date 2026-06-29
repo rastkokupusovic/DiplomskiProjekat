@@ -7,3 +7,13 @@ export interface BookModel {
     photo:string
     genre:string
 }
+export interface BookModelStatus{
+    name:string,
+    id:string
+}
+
+export interface StatusBooks{
+    status:string
+    books:BookModelStatus[]
+    number:number
+}

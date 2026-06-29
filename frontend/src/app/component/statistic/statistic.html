@@ -1,0 +1,22 @@
+<div class="sve">
+<div class="statuse">
+<div  class="status" *ngFor="let status of list_books()">
+            
+             {{status.status}}
+
+</div>
+</div>
+<div class="books">
+            
+                    
+              <div class = "book "*ngFor="let status of list_books()">
+                <div *ngFor="let book of status.books">
+  
+                    {{book.name}}
+            
+                </div>
+            </div>
+        </div>
+    </div>
+
+

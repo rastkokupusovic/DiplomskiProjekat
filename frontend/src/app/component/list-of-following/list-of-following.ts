@@ -39,6 +39,9 @@ export class ListOfFollowing implements OnInit{
  
           }
   }
+
+  
+
   goToProfile(id:string){
        this.router.navigate([`/profile/${id}`])    
   }

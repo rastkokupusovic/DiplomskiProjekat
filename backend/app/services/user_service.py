@@ -238,25 +238,26 @@ async def connection_with_book(id:UUID,book_id:UUID,status:BookStatus,session):
                 "user":record['username'],
                 "book":record["name"]
         }
-async def status_of_books(username:str,session):
+async def status_of_books(id:UUID,session):
        
         result = await session.run(
-                """
-                MATCH(u:User{username:$username})-[r:CONNECTION]->(b:Book)
-                RETURN r.status as status,collect(b.name) as books,count(b) as number
-                """,
-                username=username
+                 """
+    MATCH (u:User {id: $id})-[r:CONNECTION]->(b:Book)
+    RETURN r.status AS status,
+           collect({name: b.name, id: b.id}) AS books,
+           count(b) AS number
+    """,
+                id=str(id)
         )
-        record = await result.values()
-        dikt={}
-        for r in record:
-                dikt[r[0]]={
-                       "books": r[1],
-                        "number":r[2]
-                }
+        lista_status=[]
+        async for record in result:
+                lista_status.append({
+                "status": record["status"],
+                "books": record["books"],
+                "number": record["number"]
+    })
 
-        return dikt
-
+        return lista_status
 
 async def how_much_he_read(user_id:UUID,session):
      

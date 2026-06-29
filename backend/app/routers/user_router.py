@@ -9,7 +9,7 @@ from app.models.book_status import BookStatus
 from app.services.review_service import create_review_to_book,get_reviews_by_user
 from app.services.post_service import (
 create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
-create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin)
+create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin,post_liked_by_user)
 from app.services.user_service import (
     registration,
     get_users,
@@ -106,10 +106,9 @@ async def change_status(book_id:UUID,status:BookStatus,current_user=Depends(get_
             "status":await connection_with_book(current_user,book_id,status,session)
       }
 @router.get("/get_status_of_books")
-async def status_books(username:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-      return {
-            "status":await status_of_books(username,session)
-      }
+async def status_books(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+       return await status_of_books(user_id,session)
+      
 @router.post("/add_review_to_book")
 async def create_review(review:CreateReview,book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
       return {
@@ -140,9 +139,8 @@ async def get_posts_by_user_id(user_id:UUID,session=Depends(db.get_session),curr
             
 @router.get("/get_post_by_following_users")
 async def get_posts_by_following(user_id=Depends(get_current_user),session=Depends(db.get_session)):
-            return {
-                   "posts":await following_user_posts(user_id,session)
-            }
+            return await following_user_posts(user_id,session)
+            
 @router.get("/get_followers")
 async def get_followers_list(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return await list_of_followers(user_id,session)
@@ -154,9 +152,8 @@ async def get_following_list(user_id:UUID,session=Depends(db.get_session),curren
       
 @router.post("/like_post")
 async def likePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
-       return {
-              "like_post":await like_post(user_id,post_id,session)
-       }
+       return  await like_post(user_id,post_id,session)
+       
 @router.delete("/unlike_post")
 async def unlikePost(post_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
        return {
@@ -207,3 +204,7 @@ async def DeleteCommentByAdmin(comment_id:UUID,current_role = Depends(get_admin)
        return {
               "deleted":await delete_comment_by_admin(comment_id,session)
        }
+@router.get("/is_liked")
+async def post_liked(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+       return await post_liked_by_user(current_user,post_id,session)
+       

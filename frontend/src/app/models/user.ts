@@ -45,6 +45,7 @@ export interface FollowingList{
     
 }
 export interface PostModel{
+    id:string,
     username:string,
     user_photo:string | null
     text_post:string
@@ -53,4 +54,7 @@ export interface PostModel{
     number_of_likes:number
 
 
+}
+export interface LikedModel{
+    status:boolean
 }
