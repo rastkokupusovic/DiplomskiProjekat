@@ -171,9 +171,8 @@ async def create_comment_to_c(comment:CreateComment,comment_id:UUID,current_user
        }
 @router.get("/get_comments_for_post")
 async def get_comments(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-       return {
-              "comments":await read_comments_for_post(post_id,session)
-       }
+       return  await read_comments_for_post(post_id,session)
+       
 @router.post("/like_comment")
 async def likeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
        return {

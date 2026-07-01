@@ -1,0 +1,39 @@
+<div class="sve">
+    <div class="napisi_komentar">
+      <div>
+        <input type="text" placeholder="Add a comment..." class="komentar_napisi">
+      </div>
+      <div>
+        <button class="add_comment">Add</button>
+      </div>
+    </div>
+    <div>
+    <div class="komentar" *ngFor="let comment of list_comments()">
+
+          <div class="glavni_kom">
+           <div class="photo_username"><div class="photo">{{comment.user_photo}}</div><div>{{comment.username}}</div></div>
+           <div class="tekst">{{comment.text}}</div> 
+
+            <div class="more" (click)="viewMore(comment.main_comment_id)" *ngIf="comment.comments.length!=0" > {{currentCommentId==comment.main_comment_id ? '' : 'view more'}}</div>
+          </div> 
+        
+        <div *ngIf="comment.comments.length!=0">
+           
+                <div *ngIf="currentCommentId==comment.main_comment_id">
+                <div class="podkomentar"*ngFor="let comments of comment.comments">
+                   <div class="photo_username"><div class="photo">{{comments.photo}}</div><div class="username">{{comments.username}}</div></div>
+                    <div class="kom">{{comments.text}}</div>
+               
+                </div>
+                  <div (click)="viewLess()" class="showLess">
+                    Show less
+                  </div>
+         
+                </div>
+                </div>
+        </div>
+        
+    </div>
+
+
+</div>

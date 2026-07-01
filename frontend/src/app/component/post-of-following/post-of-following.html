@@ -1,28 +1,37 @@
 <div class="sve" *ngFor="let post of list_posts()">
     <div>
-        <div class="photo_username">
-
+        <div class="photo_username_time">
+            <div class="photo_username">
             <div>{{post.user_photo}}</div>
-            <div>{{post.username}}</div>
-            <div>{{post.time_of_posting }}</div>
+            <div (click)="goToProfile(post.user_id)">{{post.username}}</div>
+            </div>
+            <div>{{post.time_of_posting   | date:'yyyy-MM-dd HH:mm'}}</div>
 
 
            
         </div>
-           <hr class="line">
+        
         <div class="post">
             <div class="text_post">
                 {{post.text_post}}
-                  <hr class="line">
+            
             </div>
             <div class="photo_post" *ngIf="post.photo!=null">
                     {{post.photo}} 
             </div>
         <div>
-                 <hr class="line">
-           <p (click)="likePost(post.id)"> Likes:</p> {{post.number_of_likes}} 
-        </div>    
-  
+        <div class="kom_lajk">
+           <div (click)="likePost(post.id)"> 👍 ({{post.number_of_likes}}) </div> 
+        <div class="komentar" (click)="getCommentsByPost(post.id)">
+            💬  ({{post.number_of_comments}})
+        </div>
+        </div>
+    </div>
+        
+        <div *ngIf="show_comments==true">
+            <div *ngIf="current_post==post.id">
+            <app-comments [postId]="post.id"></app-comments>
+                </div>
         </div>
 
 

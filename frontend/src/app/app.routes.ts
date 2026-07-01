@@ -7,6 +7,7 @@ import { ListOfFollowers } from './component/list-of-followers/list-of-followers
 import { UserPosts } from './component/user-posts/user-posts';
 import { Statistic } from './component/statistic/statistic';
 import { PostOfFollowing } from './component/post-of-following/post-of-following';
+import { Comments } from './component/comments/comments';
 
 export const routes: Routes = [
     {
@@ -40,6 +41,10 @@ export const routes: Routes = [
     {
         path:'getPostByFollowing',
         component:PostOfFollowing
+    },
+    {
+        path:'getCommentByPost/:postId',
+        component:Comments
     }
     
 ];

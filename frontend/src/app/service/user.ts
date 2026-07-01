@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
 import { ReviewResponse } from '../models/reviews';
+import { Comment } from '../models/comment';
 @Injectable({
   providedIn: 'root',
 })
@@ -93,6 +94,13 @@ export class User {
       'Authorization':`Bearer ${token}`
     });
     return this.http.get<PostModel[]>(this.apiUser+`/get_post_by_following_users`,{headers})
+    }
+
+    getCommentsByPost(postId:string,token:string){
+       const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.get<Comment[]>(this.apiUser+`/get_comments_for_post?post_id=${postId}`,{headers})
     }
 }
  

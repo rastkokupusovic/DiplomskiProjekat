@@ -51,7 +51,9 @@ export interface PostModel{
     text_post:string
     photo:string
     time_of_posting:string,
-    number_of_likes:number
+    number_of_likes:number,
+    number_of_comments:number,
+    user_id:string
 
 
 }

@@ -1,0 +1,18 @@
+export interface CommentOfCommentRead{
+    comment_id:string | null
+    text:string | null
+    time:string | null
+    username:string | null
+    photo:string | null
+    user_photo:string | null
+}
+
+export interface Comment{
+    main_comment_id:string
+    text:string
+    time:string
+    username:string
+    photo:string
+    user_photo:string
+    comments:CommentOfCommentRead[]
+}

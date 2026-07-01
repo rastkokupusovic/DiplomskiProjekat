@@ -64,13 +64,20 @@ async def get_posts_by_userId(user_id:UUID,session):
 async def following_user_posts(user_id:UUID,session):
         result = await session.run(
           """
-            MATCH (u:User{id:$user_id})-[:FOLLOWING]->(u2:User)
-            WITH u,u2
+            MATCH (u:User {id: $user_id})-[:FOLLOWING]->(u2:User)
             MATCH (u2)-[:CREATE_POST]->(p:Post)
+
             OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
-            RETURN u2.username as username,u2.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.id as id,count(lp) as number_of_likes
-            ORDER by p.time_of_posting DESC
-          """,
+
+            OPTIONAL MATCH (p)<-[:COMMENT_TO]-(c:Comment)
+            OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+
+            WITH 
+            u2,p,COUNT(DISTINCT lp) AS number_of_likes,(COUNT(DISTINCT c) + COUNT(DISTINCT c2)) AS total_comments
+
+            RETURN u2.id as user_id,u2.username AS username,u2.photo AS user_photo,p.text_post AS text_post,p.photo AS photo,p.time_of_posting AS time_of_posting,p.id AS id,number_of_likes,total_comments
+            ORDER BY p.time_of_posting DESC
+            """,
           user_id=str(user_id)
         )
         posts=[]
@@ -82,7 +89,9 @@ async def following_user_posts(user_id:UUID,session):
                     "text_post":r["text_post"],
                     "photo":r["photo"],
                     "time_of_posting":r["time_of_posting"],
-                    "number_of_likes":r["number_of_likes"]
+                    "number_of_likes":r["number_of_likes"],
+                    "number_of_comments":r['total_comments'],
+                    "user_id":r["user_id"]
     
             })
         return posts
@@ -193,7 +202,7 @@ async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None
             post_id=str(post_id),
             comment_id=str(comment_id),
             text_com=text_com,
-            time_of_posting=time_of_post,
+            time_of_posting=time_of_post.isoformat(),
             photo=photo
       )
       record =await result.single()
@@ -230,6 +239,7 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
       print(record)
 
       return {
+      
             "text_post":record["text_com"],
             "username":record["username"],
             "user_photo":record["user_photo"],
@@ -239,38 +249,44 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
       }
 
 async def read_comments_for_post(post_id:UUID,session):
-        result = await session.run(
+            result = await session.run(
             """
                 MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
-                WITH c,p,u
-                MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
-                RETURN c.text_com as main_text_come,c.time_of_posting as main_comment_time_of_posting,u.username as username,u.photo as photo,collect({text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo}) as list_of_comments
-
+                OPTIONAL MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
+                WITH c, u, c2, u2
+                ORDER BY c2.time_of_posting ASC
+                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo} END)  as list_of_comments 
+               
+                WITH c, u, list_of_comments
+                ORDER BY c.time_of_posting DESC
+                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments
             """,
             post_id=str(post_id)
-       )
-        record= await result.data()
+      )
+            record= await result.data()
 
-        dikt={}
+            lista = []
 
-        for r in record:
-                dikt[r["main_text_come"]]={
-                      "time":r["main_comment_time_of_posting"],
-                      "username":r["username"],
-                      "photo":r["photo"],
-                      "comments":[
-                            {
-                                  "text":c["text_com"],
-                                  "time":c["time_of_posting"],
-                                  "username":c["username"],
-                                  "photo":c["photo"]
-                            }
-                      
-                      for c in r["list_of_comments"]
-                      ]
-                }
+            for r in record:
+                  lista.append({
+            "main_comment_id":r["main_comment_id"],
+            "text": r["main_text_com"],
+            "time": r["main_comment_time_of_posting"],
+            "username": r["username"],
+            "user_photo": r["photo"],
+        "comments": [
+            {
+                "comment_id":c["comment_id"],
+                "text": c["text_com"],
+                "time": c["time_of_posting"],
+                "username": c["username"],
+                "photo": c["photo"]
+            }
+            for c in r["list_of_comments"]
+        ]
+    })
 
-        return dikt
+            return lista
 
 
 async def delete_post(post_id:UUID,user_id:UUID,session):
@@ -339,3 +355,26 @@ async def delete_comment_by_admin(comment_id:UUID,session):
 
       )
       return result
+
+async def count_comments_by_post(post_id,session):
+      result = await session.run(
+            """
+            
+            MATCH(c:Comment)-[cp:COMMENT_TO]->(p:Post{id:$post_id})
+            OPTIONAL MATCH (c2:Comment)-[cc:TO_COMMENT*..5]->(c)
+            RETURN p.id as id,(COUNT(DISTINCT c)+COUNT(DISTINCT c2)) as total_comments
+      
+            """,
+
+            post_id=str(post_id)
+            
+      )
+      record = await result.data()
+      lista=[]
+      for r in record:
+            lista.append({
+                  "postId":r['id'],
+                  "count":r['total_comments']
+            })
+
+      return lista
