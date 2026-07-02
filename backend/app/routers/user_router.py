@@ -175,9 +175,8 @@ async def get_comments(post_id:UUID,session=Depends(db.get_session),current_user
        
 @router.post("/like_comment")
 async def likeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
-       return {
-              "like_comment":await like_comment(user_id,comment_id,session)
-       }
+       return  await like_comment(user_id,comment_id,session)
+       
 @router.delete("/unlike_comment")
 async def unlikeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
        return {

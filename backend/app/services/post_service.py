@@ -253,13 +253,14 @@ async def read_comments_for_post(post_id:UUID,session):
             """
                 MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
                 OPTIONAL MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
-                WITH c, u, c2, u2
+                OPTIONAL MATCH (u)-[lc:LIKE_COMMENT]->(c)
+                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes
                 ORDER BY c2.time_of_posting ASC
-                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo} END)  as list_of_comments 
+                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo} END)  as list_of_comments,number_of_likes
                
-                WITH c, u, list_of_comments
+                WITH c, u, list_of_comments,number_of_likes
                 ORDER BY c.time_of_posting DESC
-                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments
+                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments,number_of_likes
             """,
             post_id=str(post_id)
       )
@@ -274,13 +275,15 @@ async def read_comments_for_post(post_id:UUID,session):
             "time": r["main_comment_time_of_posting"],
             "username": r["username"],
             "user_photo": r["photo"],
+             "number_of_likes":r["number_of_likes"],
         "comments": [
             {
                 "comment_id":c["comment_id"],
                 "text": c["text_com"],
                 "time": c["time_of_posting"],
                 "username": c["username"],
-                "photo": c["photo"]
+                "photo": c["photo"],
+                 "number_of_likes":r["number_of_likes"]
             }
             for c in r["list_of_comments"]
         ]

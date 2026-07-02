@@ -41,6 +41,15 @@ export class Comments implements OnInit {
   viewLess(){
       this.currentCommentId=null
   }    
-      
+    
+    likeComment(commentId:string | null){
+      const token = localStorage.getItem("access_token")
+      if (token!=null){
+        this.userService.likeComment(commentId,token).subscribe(res=>{
+            console.log("Lajkovano"+res)
+                  this.getCommentsByPost()
+        })
+      }
+    }
     }    
 

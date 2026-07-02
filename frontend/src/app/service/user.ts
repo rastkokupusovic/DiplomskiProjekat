@@ -5,7 +5,8 @@ import { Observable } from 'rxjs';
 import { StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
 import { ReviewResponse } from '../models/reviews';
-import { Comment } from '../models/comment';
+import { Comment, CommentModel } from '../models/comment';
+import { CreatePost } from '../component/create-post/create-post';
 @Injectable({
   providedIn: 'root',
 })
@@ -102,6 +103,18 @@ export class User {
     });
     return this.http.get<Comment[]>(this.apiUser+`/get_comments_for_post?post_id=${postId}`,{headers})
     }
+    createPost(text_post:string,photo:string | null,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+    return this.http.post<CreatePost>(this.apiUser+'/create_post',{text_post,photo},{headers})
+    }
+      likeComment(comment_id:string | null,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.post<CommentModel>(this.apiUser+`/like_comment?comment_id=${comment_id}`,{},{headers})
+  }
 }
  
 

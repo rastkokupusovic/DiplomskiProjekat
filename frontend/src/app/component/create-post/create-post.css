@@ -1,0 +1,41 @@
+.mesto_inputa{
+  
+    background-color: antiquewhite;
+    border-radius: 25px;
+     width: 350px;
+    height: 50px;
+     
+}
+.input_klasa{
+    width: 350px;
+    height: 300px;
+    border-radius: 25px;
+}
+
+.sve{
+    display: flex;
+    border: 3px solid  #0c0505;
+    background-color: grey;
+    flex-direction: column;    
+    justify-content:space-between ;
+    align-items: center;
+    width: 400px;
+    height: 350px;
+   
+}
+.input{
+    width: 350px;
+    height: 100px;
+
+}
+.dugme{
+    width: 400px;
+    margin-bottom: 10px;
+    border-radius: 200px;
+}
+.header_model{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+      width: 100%;
+}

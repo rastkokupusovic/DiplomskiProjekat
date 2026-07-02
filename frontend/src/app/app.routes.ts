@@ -8,6 +8,7 @@ import { UserPosts } from './component/user-posts/user-posts';
 import { Statistic } from './component/statistic/statistic';
 import { PostOfFollowing } from './component/post-of-following/post-of-following';
 import { Comments } from './component/comments/comments';
+import { CreatePost } from './component/create-post/create-post';
 
 export const routes: Routes = [
     {
@@ -45,6 +46,10 @@ export const routes: Routes = [
     {
         path:'getCommentByPost/:postId',
         component:Comments
+    },
+    {
+        path:'createPost',
+        component:CreatePost
     }
     
 ];

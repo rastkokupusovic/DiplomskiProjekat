@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { User } from '../../service/user';
 import {jwtDecode} from 'jwt-decode';
+import { PostOfFollowing } from '../post-of-following/post-of-following';
+import { CreatePost } from '../create-post/create-post';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-feed',
-  imports: [],
+  imports: [PostOfFollowing,CreatePost,CommonModule],
   templateUrl: './feed.html',
   styleUrl: './feed.css',
 })
@@ -16,7 +19,8 @@ export class Feed  implements OnInit{
      this.get_my_informations()
   }
   
-get_my_informations(){
+  createPostModel:boolean=false
+   get_my_informations(){
      const token = localStorage.getItem("access_token")
      if (token != null ){
       const decoded = this.userService.getDecodedAccessToken(token)
@@ -27,6 +31,13 @@ get_my_informations(){
        })  
     }
     }
+
+    createModelPost(){
+      if (this.createPostModel===false){
+            this.createPostModel=true
+      }
+
+  } 
 }
 
 

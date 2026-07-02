@@ -13,8 +13,9 @@
           <div class="glavni_kom">
            <div class="photo_username"><div class="photo">{{comment.user_photo}}</div><div>{{comment.username}}</div></div>
            <div class="tekst">{{comment.text}}</div> 
-
+              <div (click)="likeComment(comment.main_comment_id)"> 👍  ({{comment.number_of_likes}})</div> 
             <div class="more" (click)="viewMore(comment.main_comment_id)" *ngIf="comment.comments.length!=0" > {{currentCommentId==comment.main_comment_id ? '' : 'view more'}}</div>
+            
           </div> 
         
         <div *ngIf="comment.comments.length!=0">
@@ -23,7 +24,7 @@
                 <div class="podkomentar"*ngFor="let comments of comment.comments">
                    <div class="photo_username"><div class="photo">{{comments.photo}}</div><div class="username">{{comments.username}}</div></div>
                     <div class="kom">{{comments.text}}</div>
-               
+                       <div (click)="likeComment(comments.comment_id)"> 👍({{comment.number_of_likes}}) </div> 
                 </div>
                   <div (click)="viewLess()" class="showLess">
                     Show less

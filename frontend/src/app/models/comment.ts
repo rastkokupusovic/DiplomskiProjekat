@@ -5,6 +5,7 @@ export interface CommentOfCommentRead{
     username:string | null
     photo:string | null
     user_photo:string | null
+    number_of_likes:number | null
 }
 
 export interface Comment{
@@ -15,4 +16,16 @@ export interface Comment{
     photo:string
     user_photo:string
     comments:CommentOfCommentRead[]
+    number_of_likes:number
 }
+
+export interface CommentModel{
+    comment_id:string
+    text:string
+    time:string
+    username:string
+    photo:string
+    user_photo:string
+    number_of_likes:number
+}
+

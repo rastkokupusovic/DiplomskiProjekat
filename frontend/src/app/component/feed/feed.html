@@ -6,15 +6,17 @@
 
     <div class="sredina">
             <div class="gornji_deo">
-                
+                     <input class="input_klasa" type="text" placeholder="Type..."(click)="createModelPost()">
+            </div>
             
             <div class="pisi_objavu">
-
-            </div>
+                 <div *ngIf="createPostModel==true">
+            <app-create-post (closePopUp)="createPostModel=false"></app-create-post>
+                </div> 
             </div>
             <div class="donji_deo">
                 <div class="objave">
-
+                        <app-post-of-following></app-post-of-following>
                 </div>
             </div>
 
@@ -23,5 +25,5 @@
     <div class="desna_strana">
 
     </div>
-
+  
 </div>

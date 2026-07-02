@@ -55,6 +55,7 @@ export class PostOfFollowing implements OnInit{
    
   
       }
+  
   getCommentsByPost(postId:string | null){
     this.current_post=postId
     if(this.show_comments==false){

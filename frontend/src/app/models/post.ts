@@ -8,3 +8,7 @@ export interface NumberofCommenets{
         total_comments:number  
 
 }
+export interface CreatePost{
+        text_post:string
+        photo:string | null
+}
