@@ -2,7 +2,7 @@ from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
-from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name,get_all_books
+from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name,get_all_books,get_book_by_id
 from app.services.review_service import get_reviews_by_book
 from app.db.db import db
 
@@ -11,7 +11,7 @@ router= APIRouter(prefix="/books",tags=["books"])
 
 @router.post("/create_book")
 async def create_book(book:CreateBook,session=Depends(db.get_session)):
-    created=await add_book(book.name,book.author,book.year_released,book.average_rating,book.page_count,book.photo,book.genre,session)
+    created=await add_book(book.name,book.author,book.year_released,book.average_rating,book.page_count,book.photo,book.genre,book.description,session)
     return {"created":created}
 @router.get("/get_books_by_author")
 async def get_books(author:str,session=Depends(db.get_session)):
@@ -31,7 +31,7 @@ async def get_sum(book_id:UUID,session=Depends(db.get_session)):
     return await sum_of_reviews(book_id,session)
 @router.get("/get_reviews_by_book")
 async def get_reviews_byBook(book_id:UUID,session=Depends(db.get_session)):
-    return {"reviews":await get_reviews_by_book(book_id,session)}
+    return await get_reviews_by_book(book_id,session)
 @router.get("/get_book_by_rating")
 async def get_books_by_rating(lower_value:float,higher_value:float,session=Depends(db.get_session)):
         return {"books":await get_book_by_rating(lower_value,higher_value,session)}
@@ -41,3 +41,6 @@ async def get_books_by_name(name:str,session=Depends(db.get_session)):
 @router.get("/get_all_books")
 async def get_all_book(session=Depends(db.get_session)):
         return {"books":await get_all_books(session)}
+@router.get("/get_book_by_id")
+async def get_books_by_id(book_id:UUID,session=Depends(db.get_session)):
+        return await get_book_by_id(book_id,session)

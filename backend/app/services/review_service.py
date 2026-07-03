@@ -65,25 +65,49 @@ async def get_reviews_by_book(book_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User)-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$book_id})
-                RETURN u.username as username,r.rate as rate,r.description as description,b.name as name
+                RETURN u.username as username,r.rate as rate,r.description as description,b.name as name,b.id as id
 
               """,
               book_id=str(book_id)
  
         )
-        dikt={}
+        list_of_reviews=[]
         
-        record = await result.values()
+        record = await result.data()
 
         if not record:
             return None
+        
         for r in record:
-            dikt[r[0]]={
-                 "rate":r[1],
-                 "description":r[2],
-                 "name":r[3]
-            }
-        return dikt
+             list_of_reviews.append({
+                  "username":r["username"],
+                  "rate":r["rate"],
+                   "description":r["description"],
+                    "id":r["id"],
+                    "name":r["name"]
+             })
+        return list_of_reviews
+async def get_reviews_by_user_for_one_book(user_id:UUID,book_id:UUID,session):
+            result= await session.run(
+                  """
+                  MATCH(u:User{id:$user_id})-[CREATED_REVIEW]-(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$book_id})
+                    RETURN u.username as username,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
+
+                  """,
+                  user_id=str(user_id),
+                  book_id=str(book_id)
+            )
+            if result is None:
+                  return None
+            record=await result.single()
+            return {
+                  'username':record['username'],
+                  'rate':record['rate'],
+                  'description':record['description'],
+                  'name':record['name'],
+                  'review_id':record['review_id'],
+                  'book_id':record['book_id']
+             }
 
 async def get_reviews_by_user(user_id:UUID,session):
         result =await session.run(

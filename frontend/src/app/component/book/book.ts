@@ -3,6 +3,7 @@ import { Component, OnInit,signal } from '@angular/core';
 import { BookService } from '../../service/book.service';
 import { BookModel } from '../../models/book';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   
@@ -13,7 +14,7 @@ import { CommonModule } from '@angular/common';
 })
 export class Book implements OnInit{
 
-  constructor(private bookService:BookService){
+  constructor(private bookService:BookService,private router:Router){
      
     }
      bookList = signal<BookModel[]>([]);
@@ -24,4 +25,9 @@ export class Book implements OnInit{
             console.log(result)
         })
     }
+
+  clickBookProfile(bookId:string){
+        this.router.navigate([`/getBook/${bookId}`])
+            
+  }
 }

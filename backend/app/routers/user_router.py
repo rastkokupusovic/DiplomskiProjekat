@@ -6,7 +6,7 @@ from app.models.post import CreatePost
 from app.models.review import CreateReview
 from app.models.comment import CreateComment
 from app.models.book_status import BookStatus
-from app.services.review_service import create_review_to_book,get_reviews_by_user
+from app.services.review_service import create_review_to_book,get_reviews_by_user,get_reviews_by_user_for_one_book
 from app.services.post_service import (
 create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
 create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin,post_liked_by_user)
@@ -27,8 +27,9 @@ from app.services.user_service import (
     list_of_followers,
     list_following,
     like_comment,
+    status_of_book_byUser,
     unlike_comment,
-    
+
     
 )
 from app.auth.auth import (
@@ -111,11 +112,9 @@ async def status_books(user_id:UUID,session=Depends(db.get_session),current_user
       
 @router.post("/add_review_to_book")
 async def create_review(review:CreateReview,book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
-      return {
+      return await  create_review_to_book(current_user,review.description,review.rate,book_id,session)
 
-            "review":await  create_review_to_book(current_user,review.description,review.rate,book_id,session)
-
-      }
+      
 @router.get("/get_reviews_by_user")
 async def get_reviews_byUser(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
     return await get_reviews_by_user(user_id,session)
@@ -205,4 +204,9 @@ async def DeleteCommentByAdmin(comment_id:UUID,current_role = Depends(get_admin)
 @router.get("/is_liked")
 async def post_liked(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return await post_liked_by_user(current_user,post_id,session)
-       
+@router.get("/get_review_by_book")
+async def get_review_by_book_user(book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await  get_reviews_by_user_for_one_book(current_user,book_id,session)
+@router.get("/get_status_by_book_and_user")
+async def get_status_by_book_and_user(book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await   status_of_book_byUser(book_id,current_user,session)

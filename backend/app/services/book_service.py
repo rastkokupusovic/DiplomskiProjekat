@@ -1,14 +1,14 @@
 from app.db.db import db
 from datetime import date,datetime
 import uuid
+from uuid import UUID
 
 
-
-async def add_book(name:str,author:str,year_released:str,average_rating:float,page_count:str,photo:str,genre:str,session):
+async def add_book(name:str,author:str,year_released:str,average_rating:float,page_count:str,photo:str,genre:str,description: str,session):
     book_id = str(uuid.uuid4())
     result = await session.run(
         """
-        CREATE(b:Book{id:$id,name:$name,author:$author,year_released:$year_released,average_rating:$average_rating,page_count:$page_count,photo:$photo,genre:$genre})
+        CREATE(b:Book{id:$id,name:$name,author:$author,year_released:$year_released,average_rating:$average_rating,page_count:$page_count,photo:$photo,genre:$genre,description:$description})
         RETURN b
         """,
         id=book_id,
@@ -18,7 +18,8 @@ async def add_book(name:str,author:str,year_released:str,average_rating:float,pa
         average_rating=average_rating,
         page_count=page_count,
         photo=photo,
-        genre=genre
+        genre=genre,
+        description=description
     )
     record=await result.single()
     book = record['b']
@@ -29,7 +30,7 @@ async def get_all_books(session):
         """
         MATCH(b:Book)
         RETURN b.id as id,b.name as name,b.author as author,b.year_released as year_released,
-        b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre
+        b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre,b.description as description
         """
     )
     books = []
@@ -41,7 +42,8 @@ async def get_all_books(session):
             "average_rating":record["average_rating"],
             "page_count":record["page_count"],
             "photo":record["photo"],
-            "genre":record["genre"]
+            "genre":record["genre"],
+            "description":record["description"]
         })
     return books
 async def get_books_by_author(author:str,session):
@@ -98,7 +100,7 @@ async def get_book_by_rating(lower_value:float,higher_value:float,session):
         """
         MATCH(b:Book)
         WHERE b.average_rating >= $lower_value AND b.average_rating<=$higher_value
-        RETURN b.name as name,b.author as author,b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre
+        RETURN b.name as name,b.author as author,b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre,b.description as description
         """,
         lower_value=lower_value,
         higher_value=higher_value
@@ -114,7 +116,8 @@ async def get_book_by_rating(lower_value:float,higher_value:float,session):
             "average_rating":record["average_rating"],
             "page_count":record["page_count"],
             "photo":record["photo"],
-            "genre":record["genre"]
+            "genre":record["genre"],
+            "description":record["description"]
         })
     return books
 
@@ -122,7 +125,7 @@ async def get_book_by_name(name:str,session):
     result = await session.run(
         """
         MATCH(b:Book{name:$name})
-        RETURN b.name as name,b.author as author,b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre
+        RETURN b.name as name,b.author as author,b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre,b.description as description
         """,
         name=name
 
@@ -136,6 +139,31 @@ async def get_book_by_name(name:str,session):
             "average_rating":record["average_rating"],
             "page_count":record["page_count"],
             "photo":record["photo"],
-            "genre":record["genre"]
+            "genre":record["genre"],
+            "description":record["description"]
         })
     return books
+
+async def get_book_by_id(bookId:UUID,session):
+    result = await session.run(
+        """
+        MATCH(b:Book{id:$bookId})
+        RETURN b.id as id,b.name as name,b.author as author,b.average_rating as average_rating,b.page_count as page_count,b.photo as photo,b.genre as genre,b.description as description
+        """,
+        bookId=str(bookId)
+
+    )
+
+    record=await result.single()
+
+
+    return {
+        "id": record["id"],
+        "name": record["name"],
+        "author": record["author"],
+        "average_rating": record["average_rating"],
+        "page_count": record["page_count"],
+        "photo": record["photo"],
+        "genre": record["genre"],
+        "description": record["description"]
+    }

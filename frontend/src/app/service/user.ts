@@ -2,10 +2,10 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel } from '../models/user';
 import { Observable } from 'rxjs';
-import { StatusBooks } from '../models/book'
+import { BookStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
 import { ReviewResponse } from '../models/reviews';
-import { Comment, CommentModel } from '../models/comment';
+import { Comment, CommentModel, CreateComment } from '../models/comment';
 import { CreatePost } from '../component/create-post/create-post';
 @Injectable({
   providedIn: 'root',
@@ -115,6 +115,28 @@ export class User {
     });
     return this.http.post<CommentModel>(this.apiUser+`/like_comment?comment_id=${comment_id}`,{},{headers})
   }
+  createComment(text_com:string,photo:string | null,post_id:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post<CreateComment>(this.apiUser+`/post_comment_to_post?post_id=${post_id}`,{text_com,photo},{headers})
 }
- 
+  get_review_by_book_user(book_id:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<ReviewResponse>(this.apiUser+`/get_review_by_book?book_id=${book_id}`,{headers})
+}
 
+  get_status_by_book_user(book_id:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<BookStatus>(this.apiUser+`/get_status_by_book_and_user?book_id=${book_id}`,{headers})
+} 
+    CreateReview(){
+    
+  }
+
+  }
+  

@@ -20,6 +20,7 @@ export class ListOfFollowers implements OnInit{
   }
   @Output() closePopUp =new EventEmitter()
   profile:boolean=true
+  
   list_of_followers=signal<FollowersList[]>([])
   model:boolean=false
   ngOnInit(): void {

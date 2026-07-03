@@ -392,3 +392,22 @@ async def unlike_comment(user_id:UUID,comment_id:UUID,session):
         return {
                 "username":record["username"]
         }
+async def status_of_book_byUser(book_id:UUID,user_id:UUID,session):
+       
+        result = await session.run(
+                 """
+    MATCH (u:User {id: $user_id})-[r:CONNECTION]->(b:Book{id:$book_id})
+    RETURN r.status AS status,u.id as user_id,b.id as book_id
+    """,
+                user_id=str(user_id),
+                book_id=str(book_id)
+        )
+       
+        record=await result.single()
+        if record is None:
+                return None
+        return {
+                "status":record["status"],
+                "user_id":record["user_id"],
+                "book_id":record["book_id"]
+        }

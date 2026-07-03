@@ -10,6 +10,7 @@ class CreateBook(BaseModel):
     page_count:str
     photo:str
     genre:str
+    description:str
 
 class ReadBook(BaseModel):
 
@@ -20,7 +21,7 @@ class ReadBook(BaseModel):
     page_count:str
     photo:str
     genre:str
-
+    description:str
 class GetBook(BaseModel):
     id:UUID
     name:str
@@ -30,3 +31,4 @@ class GetBook(BaseModel):
     page_count:str
     photo:str
     genre:str
+    description:str

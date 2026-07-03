@@ -9,6 +9,7 @@ import { Statistic } from './component/statistic/statistic';
 import { PostOfFollowing } from './component/post-of-following/post-of-following';
 import { Comments } from './component/comments/comments';
 import { CreatePost } from './component/create-post/create-post';
+import { BookPage } from './component/book-page/book-page';
 
 export const routes: Routes = [
     {
@@ -50,6 +51,10 @@ export const routes: Routes = [
     {
         path:'createPost',
         component:CreatePost
+    },
+    {
+        path:'getBook/:bookId',
+        component:BookPage
     }
     
 ];

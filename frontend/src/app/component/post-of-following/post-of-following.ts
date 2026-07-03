@@ -7,10 +7,11 @@ import { CurrentPost, NumberofCommenets } from '../../models/post';
 import { PostService } from '../../service/post.service';
 import { Subscribable } from 'rxjs';
 import { Router } from '@angular/router';
+import { CreateComment } from '../create-comment/create-comment';
 
 @Component({
   selector: 'app-post-of-following',
-  imports: [CommonModule,Comments],
+  imports: [CommonModule,Comments,CreateComment],
   templateUrl: './post-of-following.html',
   styleUrl: './post-of-following.css',
 })
@@ -28,6 +29,8 @@ export class PostOfFollowing implements OnInit{
   show_comments=false
   current_post!:string | null;
   current_post2!:CurrentPost | null
+  current_post3!:string | null
+   createCommentModel:boolean=false
   
   getPosts(){
           const token = localStorage.getItem("access_token")
@@ -69,6 +72,12 @@ export class PostOfFollowing implements OnInit{
   goToProfile(id:string){
        this.router.navigate([`/profile/${id}`])    
   }
-    
+   createModelComment(postId:string | null){
+         this.current_post3=postId
+      if (this.createCommentModel===false){
+            this.createCommentModel=true
+      }
+
+  }    
 }
 

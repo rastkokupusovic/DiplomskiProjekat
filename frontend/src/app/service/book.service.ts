@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BookModel } from '../models/book';
+import { Book } from '../component/book/book';
+import { ReviewResponse } from '../models/reviews';
 
 @Injectable({
   providedIn: 'root',
@@ -10,8 +12,16 @@ export class BookService {
  constructor(private http:HttpClient){
 
  }
+    
+    apiBook:string="http://127.0.0.1:8080/books"
     getBook():Observable<BookModel[]>{
           return this.http.get<BookModel[]>("http://127.0.0.1:8080/books/get_all_books")
 
+    }
+    getBookById(id:string){
+          return this.http.get<BookModel>(this.apiBook+`/get_book_by_id?book_id=${id}`)
+    }
+    getReviewsByBookId(id:string){
+      return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_book?book_id=${id}`)
     }
 }

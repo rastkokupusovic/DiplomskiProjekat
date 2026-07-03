@@ -1,0 +1,61 @@
+<div class="sve">
+    <div class="leva_strana">
+    <div class="gore">
+        <div class="naslov_godina_autor_zanr" *ngIf="book()">
+            <div class="naslov_rating">
+                <div class="naslov">{{book()?.name}}</div>    
+                <div class="rating">
+                    <div class="avg_rating"><div>Average Rating</div> <div>{{book()?.average_rating}}/10</div></div>
+                    <div class="your_rating"><div>Your rating</div><div>{{review()?.rate}}/10</div></div>
+                </div>
+            </div>
+            <div class="genre_author_page_count">
+                <div>{{book()?.genre}}</div>
+                <div>{{book()?.author}}</div>
+                <div>{{book()?.page_count}}</div>
+            </div>
+            
+            
+        </div>
+        
+        <div class="photos">
+                
+                <div class="photo">
+                       {{book()?.photo}} 
+                </div>
+              
+
+        </div>
+        <div class="deskripcija">
+            {{book()?.description}}
+        </div>
+        
+       
+    
+    
+    </div>
+
+     <div class="all_reviews" *ngFor="let review of listReviews()">
+            
+        <div class="podnaslov">
+                        Reviews
+                    </div>
+        <div class = "review">
+                    
+                    <div class="informacije">
+                    <div class="username"><div>User:</div>{{review.username}}</div>
+                    <div class="rate"><div>Rate:</div>{{review.rate}}/10</div>
+                    <div class="description"><div>Description:</div>{{review.description}}</div>
+                    </div>
+                </div>
+        </div>
+        </div>
+        <div class="status_button">
+            <div class="status">
+                <div class="your_status"><div>Your Status<div>{{status()?.status}}</div></div>
+            </div>
+        </div>
+        <div *ngIf="status()?.status==`done`">
+                    <button class="give_review">Give a review</button>
+                </div>
+</div>

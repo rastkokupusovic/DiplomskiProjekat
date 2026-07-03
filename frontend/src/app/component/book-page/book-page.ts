@@ -1,0 +1,65 @@
+import { Component, OnInit, signal } from '@angular/core';
+import { BookService } from '../../service/book.service';
+import { ActivatedRoute } from '@angular/router';
+import { BookModel, BookStatus } from '../../models/book';
+import { CommonModule } from '@angular/common';
+import { ReviewResponse } from '../../models/reviews';
+import { User } from '../../service/user';
+
+@Component({
+  selector: 'app-book-page',
+  imports: [CommonModule],
+  templateUrl: './book-page.html',
+  styleUrl: './book-page.css',
+})
+export class BookPage  implements OnInit{
+  constructor(private bookService:BookService,private route:ActivatedRoute,private userService:User){
+
+  }
+  bookId!:string | null
+  book= signal<BookModel | null>(null)
+  listReviews=signal<ReviewResponse[] | null>(null)
+  review=signal<ReviewResponse | null>(null)
+  status=signal<BookStatus | null>(null)
+  ngOnInit(): void {
+      this.getBookInformation()
+      this.getBookReviews()
+      this.getReviewByUser()
+      this.getStatusByUser()
+  }
+  getBookInformation(){
+
+      this.bookId=this.route.snapshot.paramMap.get('bookId')    
+      console.log(this.bookId)
+      return this.bookService.getBookById(this.bookId!).subscribe(res=>{
+            this.book.set(res)
+            console.log(res)
+      })
+  }
+  getBookReviews(){
+      this.bookId=this.route.snapshot.paramMap.get('bookId')
+      return this.bookService.getReviewsByBookId(this.bookId!).subscribe(res=>{
+            this.listReviews.set(res)
+      })
+  }
+  getReviewByUser(){
+     const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.userService.get_review_by_book_user(this.bookId!,token).subscribe(res=>{
+             this.review.set(res)
+          })
+        }
+  
+  }
+  getStatusByUser(){
+     const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.userService.get_status_by_book_user(this.bookId!,token).subscribe(res=>{
+             this.status.set(res)
+          })
+        }
+  
+  }
+}

@@ -29,3 +29,8 @@ export interface CommentModel{
     number_of_likes:number
 }
 
+
+export interface CreateComment{
+        text:string
+        photo:string | null
+}

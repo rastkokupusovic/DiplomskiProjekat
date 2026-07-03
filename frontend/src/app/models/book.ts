@@ -6,14 +6,23 @@ export interface BookModel {
     page_count:string
     photo:string
     genre:string
+    description:string
 }
 export interface BookModelStatus{
     name:string,
     id:string
+    
 }
 
 export interface StatusBooks{
     status:string
     books:BookModelStatus[]
     number:number
+    description:string
+}
+
+export interface BookStatus{
+    status:string
+    user_id:string
+    book_id:string
 }

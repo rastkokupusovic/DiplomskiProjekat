@@ -20,18 +20,33 @@
                     {{post.photo}} 
             </div>
         <div>
-        <div class="kom_lajk">
-           <div (click)="likePost(post.id)"> 👍 ({{post.number_of_likes}}) </div> 
-        <div class="komentar" (click)="getCommentsByPost(post.id)">
+        <div class="kom_lajk_napisi">
+           <div class="kom_lajk">
+            <div (click)="likePost(post.id)"> 👍 ({{post.number_of_likes}}) </div> 
+       
+           <div class="komentar" (click)="getCommentsByPost(post.id)">
             💬  ({{post.number_of_comments}})
+           </div> 
         </div>
+        <div class="napisi_komentar">
+      <div>
+        <input  (click)="createModelComment(post.id)" type="text" placeholder="Add a comment..." class="komentar_napisi">
+      </div>
+    </div>
+        
         </div>
     </div>
         
         <div *ngIf="show_comments==true">
             <div *ngIf="current_post==post.id">
-            <app-comments [postId]="post.id"></app-comments>
+            <app-comments  [postId]="post.id"></app-comments>
                 </div>
+
+        </div>
+        <div *ngIf="createCommentModel==true" >
+            <div *ngIf="current_post3==post.id">
+            <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="post.id"> </app-create-comment>
+            </div>
         </div>
 
 

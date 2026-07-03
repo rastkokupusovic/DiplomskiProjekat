@@ -1,6 +1,6 @@
  <div class="lista-container">
     <div class="card" *ngFor="let book of bookList()">
-      
+            <div class="knjiga" (click)="clickBookProfile(book.id)">
                 <p class = "title">
                     Title  {{book.name}}
                 </p>
@@ -13,7 +13,7 @@
                 <p class = "page_count">
                     Page count {{book.page_count}}
                 </p>
-                
+            </div>    
     </div>
     
     </div>
