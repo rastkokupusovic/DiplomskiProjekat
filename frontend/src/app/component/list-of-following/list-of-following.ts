@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { User } from '../../service/user';
-import { FollowingList } from '../../models/user';
+import { FollowersList, FollowingList } from '../../models/user';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -19,6 +19,7 @@ export class ListOfFollowing implements OnInit{
   @Output() closePopUp =new EventEmitter()
   profile:boolean=true
   list_of_followings=signal<FollowingList[]>([])
+   list_of_followings_for_logged=signal<FollowingList[]>([])
   model:boolean=false
   ngOnInit(): void {
     this.model=true
@@ -50,6 +51,55 @@ export class ListOfFollowing implements OnInit{
         this.closePopUp.emit()
   
   }
-  
+    getAllFollowingsForLogged(){
+          const token = localStorage.getItem("access_token")
+            if (token != null ){
+               
+              this.userService.doesUserFollow(token).subscribe(res=>{
+                this.list_of_followings_for_logged.set(res)
+              
+                console.log("pratim",this.list_of_followings_for_logged())
+              })
+     
+              }
+    
+    }
+        doesLoggedUserFollow(user:FollowersList){
+                    for (let res of this.list_of_followings_for_logged()){
+                         if (user.username==res.username){
+                          
+                        return true
+                    }
+                    }
+                    
+                    return false
+          
+            }
+      startFollowing(userId:string){
+             const token = localStorage.getItem("access_token")
+            if (token != null ){
+               this.userService.startFollowing(userId,token).subscribe(res=>{
+                console.log(userId)
+          
+                this.getAllFollowingsForLogged()
+                return console.log(res)
+           
+    
+               })
+            }
+            }
+         stopFollowing(userId:string){
+             const token = localStorage.getItem("access_token")
+            if (token != null ){
+               this.userService.stopFollowing(userId,token).subscribe(res=>{
+                console.log(userId)  
+               
+                this.getAllFollowingsForLogged()
+                return console.log(res)
+          
+    
+               })
+            }
+            }
 
 }

@@ -10,22 +10,26 @@
     </div>
     
     <div *ngFor="let user of list_of_followings()" class="lista">
-            <div class="all">
+          <div class="all">
+                <div class="photo_name_button">
                 <div class="photo_name">
                     <div class="photo">
                         {{user.photo}}
                     </div>
                     <div class="username" (click)="goToProfile(user.id)" >    
-                        {{user.username}}
+                        {{user.username}} 
                     </div>
+                
+                       
+                    </div>
+                    <div *ngIf="doesLoggedUserFollow(user)==true">
+                        <button (click)="stopFollowing(user.id)">following</button>
+                    </div>
+                    <div *ngIf="doesLoggedUserFollow(user)==false">
+                        <button (click)="startFollowing(user.id)">follow</button>
 
                     </div>
-              
-                <div class="full_name">
-                        {{user.first_name}} {{user.last_name}}
-                
                     </div>
-                      </div>
                 </div>
           
             

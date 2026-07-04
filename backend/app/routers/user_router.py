@@ -29,6 +29,8 @@ from app.services.user_service import (
     like_comment,
     status_of_book_byUser,
     unlike_comment,
+    userFollowing,
+    userFollowingUser
 
     
 )
@@ -210,3 +212,9 @@ async def get_review_by_book_user(book_id:UUID,current_user=Depends(get_current_
 @router.get("/get_status_by_book_and_user")
 async def get_status_by_book_and_user(book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await   status_of_book_byUser(book_id,current_user,session)
+@router.get("/does_user_follow")
+async def does_user_follow(current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await list_following(current_user,session)
+@router.get("/does_user_follow_this_user")
+async def does_user_follow_this_user(user_id,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await userFollowingUser(current_user,user_id,session)

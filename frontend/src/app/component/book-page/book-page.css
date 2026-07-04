@@ -122,9 +122,14 @@
     gap: 40px;
     border: 1px solid black;
 }
-.give_review{
+.button{
     display: flex;
     width: 100%;
     height: 100%;
     border-radius: 10px;
+}
+.dole{
+    display: flex;
+    flex-direction: column;
+    gap:10px
 }

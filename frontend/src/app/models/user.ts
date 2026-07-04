@@ -60,3 +60,8 @@ export interface PostModel{
 export interface LikedModel{
     status:boolean
 }
+export interface DoesFollow{
+    current_user_id:string
+    other_user_id:string
+    isFollowing:boolean
+}

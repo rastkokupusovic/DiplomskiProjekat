@@ -7,3 +7,7 @@ export interface ReviewResponse{
     description:string
     name:string
 }
+export interface CreateReview{
+    rate:number,
+    description:string
+}

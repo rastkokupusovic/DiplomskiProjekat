@@ -34,12 +34,11 @@
     
     
     </div>
-
+        <div class="dole">
+            <div class="podnaslov">Reviews</div>
      <div class="all_reviews" *ngFor="let review of listReviews()">
             
-        <div class="podnaslov">
-                        Reviews
-                    </div>
+        
         <div class = "review">
                     
                     <div class="informacije">
@@ -50,12 +49,27 @@
                 </div>
         </div>
         </div>
+        </div>
         <div class="status_button">
             <div class="status">
                 <div class="your_status"><div>Your Status<div>{{status()?.status}}</div></div>
             </div>
         </div>
+        <div class="buttons">
         <div *ngIf="status()?.status==`done`">
-                    <button class="give_review">Give a review</button>
+                    <button (click)="createReviewModel()" class="button">Give a review</button>
                 </div>
+                <div>
+                    <button class="button" (click)="changeStatusToDone()">to done</button>
+                </div>
+                   <div>
+                    <button class="button" (click)="changeStatusToPlanning()">planning</button>
+                </div>
+                   <div>
+                    <button class="button" (click)="changeStatusToReading()">reading</button>
+                </div>
+                </div>
+        <div *ngIf="reviewModel==true">
+                <app-create-review [bookId]="book()!.id"></app-create-review>
+        </div>
 </div>

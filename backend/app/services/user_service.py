@@ -108,6 +108,7 @@ async def start_following(id1:UUID,id2:UUID,session):
                 """
                 MATCH(a:User {id:$id1})
                 MATCH(b:User {id:$id2})
+                WHERE a.id <>b.id
                 MERGE(a)-[:FOLLOWING]->(b)
                 RETURN a.username as a,b.username as b
                 """,
@@ -182,11 +183,11 @@ async def edit_details(details,current_user,session):
 async def stop_following(id1:UUID,id2:UUID,session):
         result = await session.run(
                 """
-                MATCH (u:User{id:$id1})-[r:FOLLOWING]-(u2:User{id:$id2})
+                MATCH (u:User{id:$id1})-[r:FOLLOWING]->(u2:User{id:$id2})
                 DELETE r
                 """,
-                id1=id1,
-                id2=id2
+                id1=str(id1),
+                id2=str(id2)
         )
         return {"deleted"}
 
@@ -221,7 +222,7 @@ async def connection_with_book(id:UUID,book_id:UUID,status:BookStatus,session):
                 MATCH (b:Book{id:$book_id})
                 MERGE (u)-[r:CONNECTION]->(b)
                 SET r.status = $status
-                RETURN u.username as username, b.name as name
+                RETURN u.username as username,u.id as user_id, b.name as name,b.id as book_id
                 """,
                 id=str(id),
                 book_id=str(book_id),
@@ -235,8 +236,10 @@ async def connection_with_book(id:UUID,book_id:UUID,status:BookStatus,session):
                 return None
 
         return {
-                "user":record['username'],
-                "book":record["name"]
+                "user_id":record["user_id"],
+                "username":record['username'],
+                "book_name":record["name"],
+                "book_id":record["book_id"]
         }
 async def status_of_books(id:UUID,session):
        
@@ -308,7 +311,7 @@ async def list_following(user_id,session):
         result = await session.run(
                 """
                         MATCH (u:User{id:$user_id})-[:FOLLOWING]->(u2:User)
-                        RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo
+                        RETURN u2.first_name as first_name,u2.last_name as last_name,u2.id as id,u2.username as username,u2.photo as photo
                 """,
                 user_id=str(user_id)
         )
@@ -322,7 +325,42 @@ async def list_following(user_id,session):
                       "photo":r["photo"],
               })
         return list_of_following
-
+async def userFollowing(user_id,session):
+        result = await session.run(
+                """  
+                     MATCH (u:User {id: $user_id})
+                     MATCH (u2:User)
+                     OPTIONAL MATCH (u)-[f:FOLLOWING]->(u2)
+                     RETURN u.id AS current_user_id,u2.id as other_user_id,
+                     CASE WHEN f IS NOT NULL THEN true ELSE false END AS isFollowing
+                """,
+                user_id=str(user_id)
+        )
+        list_of_following=[]
+        async for r in result:
+              list_of_following.append({
+                      "current_user_id":r["current_user_id"],
+                      "other_user_id":r["other_user_id"],
+                      "isFollowing":r["isFollowing"]
+                     
+              })
+        return list_of_following
+async def userFollowingUser(user_id,user_id2,session):
+        result = await session.run(
+                """  
+                     MATCH (u:User {id: $user_id})
+                     MATCH (u2 :User{id:$user_id2})
+                     OPTIONAL MATCH (u)-[f:FOLLOWING]->(u2)
+                     RETURN u.id AS current_user_id,u2.id as other_user_id,
+                     CASE WHEN f IS NOT NULL THEN true ELSE false END AS isFollowing
+                """,
+                user_id=str(user_id),
+                user_id2=str(user_id2)
+        )
+        record=await result.single() 
+        return { "current_user_id":record["current_user_id"],
+                 "other_user_id":record["other_user_id"], 
+                 "isFollowing":record["isFollowing"] }
 async def like_comment(user_id:UUID,comment_id:UUID,session):
         
         valid = await session.run(

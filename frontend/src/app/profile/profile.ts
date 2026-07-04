@@ -1,7 +1,7 @@
 import { Component, OnInit,signal,Input, Output, EventEmitter } from '@angular/core';
 import { User } from '../service/user';
 import { CommonModule } from '@angular/common';
-import { NeumberOfFollowers, NumberOfFollowing, UserModel } from '../models/user';
+import { DoesFollow, FollowingList, NeumberOfFollowers, NumberOfFollowing, UserModel } from '../models/user';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ListOfFollowers } from '../component/list-of-followers/list-of-followers';
 import { ListOfFollowing } from '../component/list-of-following/list-of-following';
@@ -30,12 +30,15 @@ export class Profile implements OnInit {
   showPostsByUser:boolean=false
   showReviewsByUser:boolean=false
   showStatisticByUser:boolean=false
+  following_user=signal<DoesFollow | null>(null)
   userId!:string | null 
   ngOnInit(): void {
   
     this.get_my_informations()
     this.get_number_of_followers()
     this.get_number_of_following()
+    this.getFollowingUser()
+    this.loggedUser()
   }
   
   openPopUp(){
@@ -99,6 +102,7 @@ export class Profile implements OnInit {
      if (token != null  && this.user!=undefined){
        this.userService.getInformation(this.userId!,token).subscribe(res=>{
            this.user.set(res)
+
           console.log(this.user)
        })  
     }
@@ -116,7 +120,19 @@ export class Profile implements OnInit {
      
 }
   }*/
-
+    loggedUser(){
+      const token = localStorage.getItem("access_token")
+     if (token != null ){
+      const decoded = this.userService.getDecodedAccessToken(token)
+      this.userId=this.route.snapshot.paramMap.get('id')
+      const id = decoded.sub
+      if (id==this.userId){
+        return true
+      }
+      
+     }
+      return false 
+    }
     get_number_of_followers(){
     const token = localStorage.getItem("access_token")
      if (token != null ){
@@ -143,4 +159,51 @@ export class Profile implements OnInit {
      
 }
   }
+  getFollowingUser(){
+      const token = localStorage.getItem("access_token")
+        if (token != null ){
+            this.userId=this.route.snapshot.paramMap.get('id')
+            console.log(this.userId) 
+            this.userService.doesUserFollowthisUser(this.userId!,token).subscribe(res=>{
+            this.following_user.set(res)
+            this.get_number_of_followers()
+            this.get_number_of_following()
+            console.log("pratim",this.following_user())
+            
+          })
+ 
+          }
+
+}
+   startFollowing(){
+         const token = localStorage.getItem("access_token")
+        if (token != null ){
+           this.userId=this.route.snapshot.paramMap.get('id')
+           this.userService.startFollowing(this.userId!,token).subscribe(res=>{
+            console.log(this.userId!)
+            this.getFollowingUser()
+            this.get_my_informations()
+            this.get_number_of_followers()
+            this.get_number_of_following()
+            return console.log(res)
+            
+
+           })
+        }
+        }
+     stopFollowing(){
+         const token = localStorage.getItem("access_token")
+        if (token != null ){
+           this.userId=this.route.snapshot.paramMap.get('id')
+           this.userService.stopFollowing(this.userId!,token).subscribe(res=>{
+            console.log(this.userId)
+            console.log("reagujeeeeeeeee")
+            this.get_my_informations()
+            this.getFollowingUser()
+            return console.log(res)
+      
+
+           })
+        }
+        }
 }

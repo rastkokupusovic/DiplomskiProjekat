@@ -55,3 +55,18 @@
     justify-self: center;
 
 }
+.mesto_dugmeta{
+    display: flex;
+    flex-direction: column;
+    margin-top: 14px;
+}
+.dugme{
+    background-color: aliceblue;
+    border-radius: 10px;
+    width: 100px;
+}
+.sve{
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+}

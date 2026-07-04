@@ -1,11 +1,40 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { User } from '../../service/user';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-create-review',
-  imports: [],
+  imports: [CommonModule,FormsModule],
   templateUrl: './create-review.html',
   styleUrl: './create-review.css',
 })
-export class CreateReview {
+export class CreateReview implements OnInit{
+  rate:number=0
+  description:string=''
+  model:boolean=false
+  @Output() closePopUp =new EventEmitter
+  @Input() bookId!:string | null
+  constructor(private userService:User){
 
+  }
+  ngOnInit(): void {
+    
+  }
+  newReview(){
+     const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.userService.createReview(this.bookId!,this.rate,this.description,token).subscribe(res=>{
+            console.log("Izvrseno je",res)
+          })
+        }
+  
+
+  }
+    popUpClose(){
+        this.model=false
+        this.closePopUp.emit()
+  
+  }
 }

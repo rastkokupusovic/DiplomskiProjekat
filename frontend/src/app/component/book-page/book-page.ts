@@ -1,14 +1,15 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { BookService } from '../../service/book.service';
 import { ActivatedRoute } from '@angular/router';
-import { BookModel, BookStatus } from '../../models/book';
+import { BookModel, BookStatus, ChangeStatus } from '../../models/book';
 import { CommonModule } from '@angular/common';
 import { ReviewResponse } from '../../models/reviews';
 import { User } from '../../service/user';
+import { CreateReview } from '../create-review/create-review';
 
 @Component({
   selector: 'app-book-page',
-  imports: [CommonModule],
+  imports: [CommonModule,CreateReview],
   templateUrl: './book-page.html',
   styleUrl: './book-page.css',
 })
@@ -21,6 +22,8 @@ export class BookPage  implements OnInit{
   listReviews=signal<ReviewResponse[] | null>(null)
   review=signal<ReviewResponse | null>(null)
   status=signal<BookStatus | null>(null)
+  reviewModel:boolean=false
+  status_to_done=signal<ChangeStatus | null>(null)
   ngOnInit(): void {
       this.getBookInformation()
       this.getBookReviews()
@@ -61,5 +64,38 @@ export class BookPage  implements OnInit{
           })
         }
   
+  }
+  createReviewModel(){
+      this.reviewModel=true
+  }
+  changeStatusToDone(){
+       const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.userService.changeStatusOfBookToDone(this.bookId!,token).subscribe(res=>{
+             this.status_to_done.set(res)
+                 this.getStatusByUser()
+          })
+        }
+  }
+   changeStatusToPlanning(){
+       const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.userService.changeStatusOfBookToPlanningToRead(this.bookId!,token).subscribe(res=>{
+             this.status_to_done.set(res)
+                 this.getStatusByUser()
+          })
+        }
+  }
+   changeStatusToReading(){
+       const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.userService.changeStatusOfBookToReading(this.bookId!,token).subscribe(res=>{
+             this.status_to_done.set(res)
+                 this.getStatusByUser()
+          })
+        }
   }
 }

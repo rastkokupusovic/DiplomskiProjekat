@@ -61,3 +61,8 @@
     margin-left: 40px;
     color: grey;
 }
+.photo_name_button{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}

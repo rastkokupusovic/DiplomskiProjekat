@@ -1,10 +1,10 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow } from '../models/user';
 import { Observable } from 'rxjs';
-import { BookStatus, StatusBooks } from '../models/book'
+import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
-import { ReviewResponse } from '../models/reviews';
+import { CreateReview, ReviewResponse } from '../models/reviews';
 import { Comment, CommentModel, CreateComment } from '../models/comment';
 import { CreatePost } from '../component/create-post/create-post';
 @Injectable({
@@ -134,9 +134,56 @@ export class User {
       })
       return this.http.get<BookStatus>(this.apiUser+`/get_status_by_book_and_user?book_id=${book_id}`,{headers})
 } 
-    CreateReview(){
-    
+    createReview(book_id:string,rate:number,description:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post<CreateReview>(this.apiUser+`/add_review_to_book?book_id=${book_id}`,{rate,description},{headers})
   }
+    changeStatusOfBookToDone(book_id:string,token:string){
+       const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post<ChangeStatus>(this.apiUser+`/change_status_of_book?book_id=${book_id}&status=done`,{},{headers})
+    }
+     changeStatusOfBookToPlanningToRead(book_id:string,token:string){
+       const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post<ChangeStatus>(this.apiUser+`/change_status_of_book?book_id=${book_id}&status=planning_to_read`,{},{headers})
+    }
+     changeStatusOfBookToReading(book_id:string,token:string){
+       const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post<ChangeStatus>(this.apiUser+`/change_status_of_book?book_id=${book_id}&status=reading`,{},{headers})
+    }
+    doesUserFollow(token:string){
+          const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+        return this.http.get<FollowingList[]>(this.apiUser+`/does_user_follow`,{headers})
+    }
+    startFollowing(user_id:string,token:string){
+       const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post(this.apiUser+`/follow?user_to_follow=${user_id}`,{},{headers})
+    }
+    stopFollowing(user_id:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.delete(this.apiUser+`/stop_following?user_to_stop_following=${user_id}`,{headers})
+    }
+    doesUserFollowthisUser(user_id:string,token:string){
+          const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+        return this.http.get<DoesFollow>(this.apiUser+`/does_user_follow_this_user?user_id=${user_id}`,{headers})
+    }
+    }
+  
 
-  }
+
   

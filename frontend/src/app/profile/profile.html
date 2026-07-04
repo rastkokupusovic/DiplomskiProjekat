@@ -1,4 +1,5 @@
-<div>
+<div class="sve">
+        <div>
         <div class="gore">
             <div class = "slika"><p>Slika</p></div>
             <div class = "informacije" *ngIf="user">
@@ -16,24 +17,29 @@
              </div>
             </div>
 
+            <div class=mesto_dugmeta *ngIf="loggedUser()==false">
+                <div *ngIf="following_user()?.isFollowing==true">
+                        
+                        <button class="dugme" (click)="stopFollowing()">Following</button>
+                </div>
+                   <div *ngIf="following_user()?.isFollowing==false">
+                        <button class="dugme" (click)="startFollowing()">Follow</button>
+                </div>
+                        
+            </div>
+
         </div>
 
         <div class="dole">
                 <div (click)="showStatistic()">Statistic</div>
                 <div (click)="showPosts()">Posts</div>
                 <div (click)="showReviews()">Reviews</div>
-                
-              
-
-                
-                        
         </div>
                 <div  class = "popUp" *ngIf="popUpFollowers==true"><app-list-of-followers (closePopUp)="popUpFollowers=false"></app-list-of-followers></div>
                  <div  class = "popUp" *ngIf="popUpFollowing==true"><app-list-of-following (closePopUp)="popUpFollowing=false"></app-list-of-following></div>
                  
                  <div  class = "popUp" *ngIf="showPostsByUser==true">
                         <app-user-posts></app-user-posts>
-
                 </div>
                 <div  class = "popUp" *ngIf="showReviewsByUser==true">
                         <app-reviews-by-user></app-reviews-by-user> </div>
@@ -41,5 +47,6 @@
                  <div  class = "popUp" *ngIf="showStatisticByUser==true">
                         <app-statistic></app-statistic>        
                 </div>
-   
+                </div>
 
+<div>

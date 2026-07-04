@@ -1,1 +1,27 @@
-<p>create-review works!</p>
+<div>
+    <div class="sve">
+        
+        
+                <div class="header_model">
+                        <div>dsds</div>
+                        <div>Create Post</div>
+                        <div class="iks"><p (click)="popUpClose()">X</div>
+                        
+                </div>
+                <div><input type="number" placeholder="rate" max="10" [(ngModel)]="rate"></div>
+
+               <div>
+                <textarea   type="text" placeholder="description..." class="input" [(ngModel)]="description"></textarea>
+               </div> 
+               <div>
+                 <button class="dugme" (click)="newReview()">
+                        create post
+                </button>
+               </div>
+              
+         
+      
+
+    </div>
+</div>
+

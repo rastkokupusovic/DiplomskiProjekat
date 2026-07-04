@@ -26,3 +26,9 @@ export interface BookStatus{
     user_id:string
     book_id:string
 }
+export interface ChangeStatus{
+    user_id:string
+    book_id:string
+    username:string
+    book_name:string
+}
