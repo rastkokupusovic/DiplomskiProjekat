@@ -12,9 +12,10 @@ class UserCreate(BaseModel):
     birth_date:date
     role:Role
     password:str = Field(min_length=6)
+    password2:str
     photo:str
     bio:str
-    is_active:bool
+
 
 
 

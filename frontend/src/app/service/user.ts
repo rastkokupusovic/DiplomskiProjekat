@@ -1,12 +1,13 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow } from '../models/user';
-import { Observable } from 'rxjs';
+import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
 import { CreateReview, ReviewResponse } from '../models/reviews';
 import { Comment, CommentModel, CreateComment } from '../models/comment';
 import { CreatePost } from '../component/create-post/create-post';
+import { Registration } from '../component/registration/registration';
 @Injectable({
   providedIn: 'root',
 })
@@ -181,6 +182,9 @@ export class User {
          'Authorization':`Bearer ${token}`
       })
         return this.http.get<DoesFollow>(this.apiUser+`/does_user_follow_this_user?user_id=${user_id}`,{headers})
+    }
+    registration(first_name:string,last_name:string,username:string,gmail:string,birth_date:string,role:string,password:string,password2:string,photo:string,bio:string){
+      return this.http.post<Registration>(this.apiUser+'/registration',{first_name,last_name,username,gmail,birth_date,role,password,password2,photo,bio},{})
     }
     }
   

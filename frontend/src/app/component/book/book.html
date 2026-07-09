@@ -1,4 +1,21 @@
- <div class="lista-container">
+<div class="sve">
+<div class="search">
+    <div class="title_author"><div><input type="text" placeholder="search by title..." [(ngModel)]="name"></div>
+       
+
+        <div><input type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
+        <div><input type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
+        <div><input type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
+    </div>
+     <div>
+         <div><button (click)="searchBook()">search</button></div>
+    </div>
+    <div>
+
+    </div>
+    </div>
+<div class="lista-container">
+  
     <div class="card" *ngFor="let book of bookList()">
             <div class="knjiga" (click)="clickBookProfile(book.id)">
                 <p class = "title">
@@ -14,6 +31,9 @@
                     Page count {{book.page_count}}
                 </p>
             </div>    
-    </div>
+            
+   
+        </div>
     
-    </div>
+</div>
+</div>

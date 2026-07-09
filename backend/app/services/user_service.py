@@ -7,10 +7,11 @@ from time import timezone
 import uuid
 from app.auth.auth import hash_password,verify_password
 async def registration(first_name:str,last_name:str,username:str,gmail:str,
-                       birth_date:date,role:Role,password:str,
-                       photo:str,bio:str,is_active:bool,session):
+                       birth_date:date,role:Role,password:str,password2,
+                       photo:str,bio:str,session):
           
             hash=hash_password(password)
+            is_active=True
             joining_date =  datetime.now().astimezone()    
             user_id=str(uuid.uuid4())
             valid_email = await session.run(
@@ -35,6 +36,8 @@ async def registration(first_name:str,last_name:str,username:str,gmail:str,
                    raise HTTPException(400,"this username existing in database")
             if await validation_password(password)==False:
                    raise HTTPException(400,"You need one upper and lower character and one digit and special characater")
+            if password!=password2:
+                   raise HTTPException(400,"You need same password")
             result = await session.run(
                     """CREATE (u:User {id:$id,first_name:$first_name,last_name:$last_name,username:$username,gmail:$gmail,birth_date:$birth_date,role:$role,password:$password,photo:$photo,bio:$bio,joining_date:$joining_date,is_active:$is_active})
                     RETURN u"""

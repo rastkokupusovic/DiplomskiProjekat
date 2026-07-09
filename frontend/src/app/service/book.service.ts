@@ -24,4 +24,8 @@ export class BookService {
     getReviewsByBookId(id:string){
       return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_book?book_id=${id}`)
     }
-}
+    getBooksByName(name:string,author:string,lower_value:number,higher_value:number){
+      return this.http.get<BookModel[]>(this.apiBook+`/get_book_by_name_and_author?lower_value=${lower_value}&higher_value=${higher_value}&name=${name}&author=${author}`)
+    }
+   
+  } 

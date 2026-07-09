@@ -10,6 +10,7 @@ import { PostOfFollowing } from './component/post-of-following/post-of-following
 import { Comments } from './component/comments/comments';
 import { CreatePost } from './component/create-post/create-post';
 import { BookPage } from './component/book-page/book-page';
+import { Registration } from './component/registration/registration';
 
 export const routes: Routes = [
     {
@@ -55,6 +56,10 @@ export const routes: Routes = [
     {
         path:'getBook/:bookId',
         component:BookPage
+    },
+    {
+        path:'registration',
+        component:Registration
     }
     
 ];

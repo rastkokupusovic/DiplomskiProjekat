@@ -15,6 +15,18 @@ export interface UserModel{
    bio:string
    is_active:boolean
 }
+export interface Registration{
+   first_name:string,
+   last_name:string,
+   username:string,
+   gmail:string,
+   birth_date:string,
+   role:Role,
+   password:string,
+   password2:string
+   photo:string,
+   bio:string
+}
 export interface UserLogin {
     username:string
     password:string

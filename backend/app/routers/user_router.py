@@ -47,7 +47,7 @@ router= APIRouter(prefix="/users",tags=["users"])
 
 @router.post("/registration")
 async def create_user(user:UserCreate,session=Depends(db.get_session)):
-    created = await registration(user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.photo,user.bio,user.is_active,session)
+    created = await registration(user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.password2,user.photo,user.bio,session)
     return {"createad":created}
 @router.get("/users")  
 async def get_list_users(session=Depends(db.get_session)):
@@ -162,9 +162,8 @@ async def unlikePost(post_id:UUID,user_id=Depends(get_current_user),session=Depe
        }
 @router.post("/post_comment_to_post")
 async def create_comment_to_post(comment:CreateComment,post_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
-       return {
-              "comment":await create_comment(current_user,post_id,comment.text_com,comment.photo,session)
-       }
+       return await create_comment(current_user,post_id,comment.text_com,comment.photo,session)
+       
 @router.post("/post_comment_to_comment")
 async def create_comment_to_c(comment:CreateComment,comment_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return {
