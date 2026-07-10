@@ -29,6 +29,7 @@
 .search{
     display: flex;
     flex-direction: row;
+    width: 100%;
     gap:30px;
 }
 .title_author{

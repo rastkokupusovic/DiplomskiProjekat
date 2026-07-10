@@ -2,10 +2,18 @@
 <div class="search">
     <div class="title_author"><div><input type="text" placeholder="search by title..." [(ngModel)]="name"></div>
        
-
+        
         <div><input type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
         <div><input type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
         <div><input type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
+          <div>
+              <select [(ngModel)]="selectedGenre">
+
+               <option *ngFor="let g of genres()" [ngValue]="g.genre">
+                     {{ g.genre }} ({{g.count}})
+                 </option>
+            </select>
+            </div>
     </div>
      <div>
          <div><button (click)="searchBook()">search</button></div>

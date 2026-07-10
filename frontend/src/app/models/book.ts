@@ -32,3 +32,7 @@ export interface ChangeStatus{
     username:string
     book_name:string
 }
+export interface Genres{
+    genre:string
+    count:number
+}

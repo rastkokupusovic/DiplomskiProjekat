@@ -135,9 +135,10 @@ async def get_book_by_rating(lower_value:float,higher_value:float,session):
         })
     return books
 
-async def get_book_by_name_or_author(session,lower_value:float | None=0,higher_value:float | None=10,name: str|None = None,author:str | None = None):
+async def get_book_by_name_or_author(session,lower_value:float | None=0,higher_value:float | None=10,name: str|None = None,author:str | None = None,genre:str | None=None):
     name = name or ""
     author = author or ""
+    genre = genre or ""
     lower_value = 0 if lower_value is None else lower_value
     higher_value = 10 if higher_value is None else higher_value
     result = await session.run(
@@ -145,7 +146,8 @@ async def get_book_by_name_or_author(session,lower_value:float | None=0,higher_v
         MATCH (b:Book)
         WHERE ($name = "" OR toLower(b.name) CONTAINS toLower($name))
           AND ($author = "" OR toLower(b.author) CONTAINS toLower($author))
-          AND  b.average_rating >=$lower_value AND b.average_rating<=$higher_value
+          AND  (b.average_rating >=$lower_value AND b.average_rating<=$higher_value)
+          AND ($genre = "" OR toLower(b.genre) CONTAINS toLower($genre))
         RETURN b.id AS id,
                b.name AS name,
                b.author AS author,
@@ -158,7 +160,9 @@ async def get_book_by_name_or_author(session,lower_value:float | None=0,higher_v
         name=name,
         author=author,
         lower_value=lower_value,
-        higher_value=higher_value
+        higher_value=higher_value,
+        genre=genre
+    
     )
 
     books = []
@@ -175,6 +179,22 @@ async def get_book_by_name_or_author(session,lower_value:float | None=0,higher_v
         })
 
     return books
+async def get_all_genres(session):
+    result = await session.run(
+        """
+        MATCH(b:Book)
+        RETURN b.genre as genre,COUNT(*) as count
+        """
+    )
+    list_genres=[]
+    async for r in result:
+        list_genres.append(
+            {
+                "genre":r['genre'],
+                "count":r['count']
+            }
+        )
+    return list_genres
 async def get_book_by_id(bookId:UUID,session):
     result = await session.run(
         """

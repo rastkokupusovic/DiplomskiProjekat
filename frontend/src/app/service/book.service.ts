@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BookModel } from '../models/book';
+import { BookModel, Genres } from '../models/book';
 import { Book } from '../component/book/book';
 import { ReviewResponse } from '../models/reviews';
 
@@ -24,8 +24,10 @@ export class BookService {
     getReviewsByBookId(id:string){
       return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_book?book_id=${id}`)
     }
-    getBooksByName(name:string,author:string,lower_value:number,higher_value:number){
-      return this.http.get<BookModel[]>(this.apiBook+`/get_book_by_name_and_author?lower_value=${lower_value}&higher_value=${higher_value}&name=${name}&author=${author}`)
+    getBooksByName(name:string,author:string,lower_value:number,higher_value:number,genre:string){
+      return this.http.get<BookModel[]>(this.apiBook+`/get_book_by_name_and_author?lower_value=${lower_value}&higher_value=${higher_value}&name=${name}&author=${author}&genre=${genre}`)
     }
-   
+    getAllGenres(){
+      return this.http.get<Genres[]>(this.apiBook+`/all_genres`)
+    }
   } 

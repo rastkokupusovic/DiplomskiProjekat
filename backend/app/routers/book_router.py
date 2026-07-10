@@ -2,7 +2,7 @@ from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
-from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id
+from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres
 from app.services.review_service import get_reviews_by_book
 from app.db.db import db
 
@@ -34,11 +34,14 @@ async def get_reviews_byBook(book_id:UUID,session=Depends(db.get_session)):
 async def get_books_by_rating(lower_value:float,higher_value:float,session=Depends(db.get_session)):
         return await get_book_by_rating(lower_value,higher_value,session)
 @router.get("/get_book_by_name_and_author")
-async def get_books_by_name(lower_value:float | None=0,higher_value:float | None=10,name:str | None = None,author:str | None =None ,session=Depends(db.get_session)):
-       return await get_book_by_name_or_author(session,lower_value,higher_value,name,author)
+async def get_books_by_name(lower_value:float | None=0,higher_value:float | None=10,name:str | None = None,author:str | None =None,genre:str | None=None ,session=Depends(db.get_session)):
+       return await get_book_by_name_or_author(session,lower_value,higher_value,name,author,genre)
 @router.get("/get_all_books")
 async def get_all_book(session=Depends(db.get_session)):
         return {"books":await get_all_books(session)}
 @router.get("/get_book_by_id")
 async def get_books_by_id(book_id:UUID,session=Depends(db.get_session)):
         return await get_book_by_id(book_id,session)
+@router.get("/all_genres")
+async def get_all_genre(session=Depends(db.get_session)):
+      return await get_all_genres(session)

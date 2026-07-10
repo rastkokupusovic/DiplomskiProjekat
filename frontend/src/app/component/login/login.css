@@ -1,0 +1,15 @@
+.sve{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+}
+.username_password{
+    display: flex;
+    flex-direction: column;
+    gap:10px
+}
+.dugme{
+    display: flex;
+    align-items: center;
+}
