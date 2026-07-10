@@ -30,7 +30,8 @@ from app.services.user_service import (
     status_of_book_byUser,
     unlike_comment,
     userFollowing,
-    userFollowingUser
+    userFollowingUser,
+    change_password
 
     
 )
@@ -217,3 +218,6 @@ async def does_user_follow(current_user=Depends(get_current_user),session=Depend
 @router.get("/does_user_follow_this_user")
 async def does_user_follow_this_user(user_id,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await userFollowingUser(current_user,user_id,session)
+@router.post("/change_password")
+async def newPassword(newPassword,newPassword2,current_password,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await change_password(current_user,current_password,newPassword,newPassword2,session)

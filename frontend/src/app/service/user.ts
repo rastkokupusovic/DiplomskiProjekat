@@ -186,6 +186,13 @@ export class User {
     registration(first_name:string,last_name:string,username:string,gmail:string,birth_date:string,role:string,password:string,password2:string,photo:string,bio:string){
       return this.http.post<Registration>(this.apiUser+'/registration',{first_name,last_name,username,gmail,birth_date,role,password,password2,photo,bio},{})
     }
+    newPassword(newPassword:string,newPassword2:string,current_password:string,token:string){
+       const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post(this.apiUser+`/change_password?newPassword=${newPassword}&newPassword2=${newPassword2}&current_password=${current_password}`,{},{headers})
+    }
+
     }
   
 

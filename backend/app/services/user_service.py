@@ -452,3 +452,41 @@ async def status_of_book_byUser(book_id:UUID,user_id:UUID,session):
                 "user_id":record["user_id"],
                 "book_id":record["book_id"]
         }
+async def change_password(current_user,current_password,newPassword,newPassword2,session):
+        
+        result = await session.run(
+                """
+                MATCH(u:User{id:$current_user})
+                RETURN u.password as password
+                """,
+                current_user=current_user
+        )
+        password=await result.single()
+
+        
+        if not verify_password(current_password, password["password"]):
+                        raise HTTPException(401,"current password is not correct")
+        if await validation_password(newPassword)==False:
+                   raise HTTPException(400,"You need one upper and lower character and one digit and special characater")
+        if await validation_password(newPassword2)==False:
+                   raise HTTPException(400,"You need one upper and lower character and one digit and special characater")
+        if newPassword!=newPassword2:
+                raise HTTPException(401,"u need to put two times good")
+        newPassword=hash_password(newPassword)
+        result = await session.run(
+                """
+                MATCH(u:User{id:$current_user})
+                SET u.password=$newPassword
+                RETURN u.password as password
+                """,
+                current_user=current_user,
+                newPassword=newPassword
+
+
+        )
+
+        rec=await result.single()
+
+        return {
+                "new_password":rec["password"]
+        }
