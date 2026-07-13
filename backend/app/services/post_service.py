@@ -38,7 +38,7 @@ async def get_posts_by_userId(user_id:UUID,session):
             """
             MATCH (u:User{id:$user_id})-[:CREATE_POST]->(p:Post)
             OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
-            
+            WHERE u2.is_active = true
             RETURN  u.id as user_id,u.username as username,u.photo as user_photo,p.id as id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,COUNT(lp) as number_of_likes
             """,
             user_id=str(user_id)
@@ -74,7 +74,7 @@ async def following_user_posts(user_id:UUID,session):
 
             WITH 
             u2,p,COUNT(DISTINCT lp) AS number_of_likes,(COUNT(DISTINCT c) + COUNT(DISTINCT c2)) AS total_comments
-
+            WHERE u2.is_active = true
             RETURN u2.id as user_id,u2.username AS username,u2.photo AS user_photo,p.text_post AS text_post,p.photo AS photo,p.time_of_posting AS time_of_posting,p.id AS id,number_of_likes,total_comments
             ORDER BY p.time_of_posting DESC
             """,

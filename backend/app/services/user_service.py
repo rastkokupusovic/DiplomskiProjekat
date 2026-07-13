@@ -72,6 +72,7 @@ async def get_users(session):
 async def get_user(user_id,session):
         result = await session.run(
                 """MATCH(u:User{id:$user_id})
+                   WHERE u.is_active=true
                    RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio,u.role as role
                 
                 """,
@@ -91,6 +92,16 @@ async def get_user(user_id,session):
         }
 async def authenticate(username:str,password: str,session):
     
+        result  = await session.run(
+            "MATCH(u:User {username:$username}) RETURN u.id  as id,u.password as password,u.role as role,u.is_active as is_active",
+             username = username
+        )
+        record = await result.single()
+
+        if record['is_active']==False:
+                raise HTTPException(401,"nije aktivan nalog")
+
+
         result  = await session.run(
             "MATCH(u:User {username:$username}) RETURN u.id  as id,u.password as password,u.role as role",
              username = username
@@ -113,15 +124,17 @@ async def start_following(id1:UUID,id2:UUID,session):
                 MATCH(b:User {id:$id2})
                 WHERE a.id <>b.id
                 MERGE(a)-[:FOLLOWING]->(b)
-                RETURN a.username as a,b.username as b
+                RETURN a.username as a,b.username as b,a.is_active as a_is_active,b.is_active as b_is_active
                 """,
                 id1=str(id1),
                 id2=str(id2)
         )
         record = await result.single()
-
         if not record:
                 return None
+        if record['a_is_active']==False or record['b_is_active']==False:
+                raise HTTPException(401,"user mora biti aktivan")
+     
         
         return {
                 "user1":record["a"],
@@ -198,6 +211,7 @@ async def number_of_following(id:UUID,session):
         result = await session.run(
                 """
                 MATCH (u:User{id:$id})-[ :FOLLOWING]->( uk:User)
+                WHERE uk.is_active = true
                 RETURN count(*)
                 """,
                 id=str(id)
@@ -210,6 +224,7 @@ async def number_of_followers(id:UUID,session):
         result = await session.run(
                 """
                 MATCH (u:User)-[ :FOLLOWING]->( uk:User{id:$id})
+                WHERE u.is_active = true
                 RETURN count(*) as count
                 """,
                 id=str(id)
@@ -294,6 +309,7 @@ async def list_of_followers(user_id,session):
         result = await session.run(
                 """
                         MATCH (u:User)-[:FOLLOWING]->(u2:User{id:$user_id})
+                        WHERE u.is_active=true
                         RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo
                 """,
                 user_id=str(user_id)
@@ -314,6 +330,7 @@ async def list_following(user_id,session):
         result = await session.run(
                 """
                         MATCH (u:User{id:$user_id})-[:FOLLOWING]->(u2:User)
+                        WHERE u2.is_active = true
                         RETURN u2.first_name as first_name,u2.last_name as last_name,u2.id as id,u2.username as username,u2.photo as photo
                 """,
                 user_id=str(user_id)
@@ -334,6 +351,7 @@ async def userFollowing(user_id,session):
                      MATCH (u:User {id: $user_id})
                      MATCH (u2:User)
                      OPTIONAL MATCH (u)-[f:FOLLOWING]->(u2)
+                     WHERE u2.is_active = true
                      RETURN u.id AS current_user_id,u2.id as other_user_id,
                      CASE WHEN f IS NOT NULL THEN true ELSE false END AS isFollowing
                 """,
@@ -489,4 +507,32 @@ async def change_password(current_user,current_password,newPassword,newPassword2
 
         return {
                 "new_password":rec["password"]
+        }
+async def deactivation(current_user,session):
+        result = await session.run(
+                """
+                MATCH(u:User{id:$current_user})
+                SET u.is_active = false
+                RETURN u.username as username
+                """,
+                current_user=current_user
+        )
+        record=await result.single()
+        return {
+                "username":record["username"]
+        }
+
+async def is_user_active(id,session):
+        result = await session.run(
+                """
+                MATCH(u:User{id:$id})
+                RETURN u.id as id,u.is_active as is_active
+                """,
+                id = str(id)
+        )
+        record=await result.single()
+
+        return {
+                "id":record['id'],
+                "is_active":record['is_active']
         }

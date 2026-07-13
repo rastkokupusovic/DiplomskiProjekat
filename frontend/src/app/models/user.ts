@@ -77,3 +77,7 @@ export interface DoesFollow{
     other_user_id:string
     isFollowing:boolean
 }
+export interface UserActive{
+    id:string
+    is_active:boolean
+}

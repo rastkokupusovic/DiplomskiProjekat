@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive } from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -192,7 +192,9 @@ export class User {
       })
       return this.http.post(this.apiUser+`/change_password?newPassword=${newPassword}&newPassword2=${newPassword2}&current_password=${current_password}`,{},{headers})
     }
-
+    isUserActive(user_id:string){
+        return this.http.get<UserActive>(this.apiUser+`/active_user?user_id=${user_id}`)
+    }
     }
   
 

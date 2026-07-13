@@ -1,7 +1,7 @@
 import { Component, OnInit,signal,Input, Output, EventEmitter } from '@angular/core';
 import { User } from '../service/user';
 import { CommonModule } from '@angular/common';
-import { DoesFollow, FollowingList, NeumberOfFollowers, NumberOfFollowing, UserModel } from '../models/user';
+import { DoesFollow, FollowingList, NeumberOfFollowers, NumberOfFollowing, UserActive, UserModel } from '../models/user';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ListOfFollowers } from '../component/list-of-followers/list-of-followers';
 import { ListOfFollowing } from '../component/list-of-following/list-of-following';
@@ -31,6 +31,7 @@ export class Profile implements OnInit {
   showReviewsByUser:boolean=false
   showStatisticByUser:boolean=false
   following_user=signal<DoesFollow | null>(null)
+  is_active=signal<UserActive | null>(null)
   userId!:string | null 
   ngOnInit(): void {
   
@@ -39,6 +40,7 @@ export class Profile implements OnInit {
     this.get_number_of_following()
     this.getFollowingUser()
     this.loggedUser()
+    this.isUserActiv()
   }
   
   openPopUp(){
@@ -97,8 +99,9 @@ export class Profile implements OnInit {
     }
   }
   get_my_informations(){
-     const token = localStorage.getItem("access_token")
-     this.userId=this.route.snapshot.paramMap.get('id')
+    
+    const token = localStorage.getItem("access_token")
+    this.userId=this.route.snapshot.paramMap.get('id')
      if (token != null  && this.user!=undefined){
        this.userService.getInformation(this.userId!,token).subscribe(res=>{
            this.user.set(res)
@@ -205,5 +208,13 @@ export class Profile implements OnInit {
 
            })
         }
+        }
+        isUserActiv(){
+          this.userId=this.route.snapshot.paramMap.get('id')
+          this.userService.isUserActive(this.userId!).subscribe(res=>{
+                this.is_active.set(res)
+                console.log(this.is_active)
+                
+          })
         }
 }
