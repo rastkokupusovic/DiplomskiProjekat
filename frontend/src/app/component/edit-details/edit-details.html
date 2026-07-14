@@ -1,0 +1,36 @@
+<div class="sve">
+    <div>
+    <div>
+       <div> First Name</div>
+        <input [(ngModel)]="user().first_name">
+    </div>
+     <div>
+       <div> Last Name</div>
+        <input [(ngModel)]="user().last_name">
+    </div>
+     <div>
+       <div>Username</div>
+        <input [(ngModel)]="user().username">
+    </div>
+     <div>
+        <div>Gmail</div>
+        <input [(ngModel)]="user().gmail">
+    </div>
+     <div>
+      <div>  Bio</div>
+        <input [(ngModel)]="user().bio">
+    </div>
+     <div>
+       <div> photo</div>
+        <input [(ngModel)]="user().photo">
+    </div>
+     <div>
+        <div>role</div>
+        <input [(ngModel)]="user().role" disabled>
+    </div>
+    </div>
+     <div>
+        <button class="edit" (click)="  editInformation()">edit</button>
+    </div>
+    
+</div>

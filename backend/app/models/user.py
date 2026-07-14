@@ -55,4 +55,5 @@ class UserLogin(BaseModel):
 
 class Following(BaseModel):
     username:str
-    
+class PasswordD(BaseModel):
+    password:str

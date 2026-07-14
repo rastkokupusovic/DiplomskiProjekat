@@ -1,4 +1,4 @@
-enum Role {
+export enum Role {
     ADMIN,
     USER
 }
@@ -81,4 +81,14 @@ export interface DoesFollow{
 export interface UserActive{
     id:string
     is_active:boolean
+}
+export interface UserModelEdit{
+   first_name:string,
+   last_name:string,
+   username:string,
+   gmail:string,
+   birth_date:string,
+   role:Role,
+   photo:string,
+   bio:string
 }

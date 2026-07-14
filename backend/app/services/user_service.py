@@ -47,12 +47,12 @@ async def registration(first_name:str,last_name:str,username:str,gmail:str,
                     last_name=last_name,
                     username=username,
                     gmail=gmail,
-                    birth_date=birth_date,
+                    birth_date=birth_date.isoformat(),
                     role=role, 
                     password=hash,
                     photo=photo,
                     bio=bio,
-                    joining_date=joining_date,
+                    joining_date=joining_date.isoformat(),
                     is_active=is_active
 
             )
@@ -88,6 +88,7 @@ async def get_user(user_id,session):
         "gmail": record["gmail"],
         "birth_date": record["birth_date"],
         "photo": record["photo"],
+        "role":record["role"],
         "bio": record["bio"]
         }
 async def authenticate(username:str,password: str,session):
@@ -180,7 +181,7 @@ async def edit_details(details,current_user,session):
                 last_name = details.last_name,
                 username = details.username,
                 gmail = details.gmail,
-                birth_date= details.birth_date,
+                birth_date= details.birth_date.isoformat(),
                 photo= details.photo,
                 bio = details.bio
         )
@@ -508,7 +509,22 @@ async def change_password(current_user,current_password,newPassword,newPassword2
         return {
                 "new_password":rec["password"]
         }
-async def deactivation(current_user,session):
+async def deactivation(current_user,password,session):
+        
+
+        result = await session.run(
+                """
+                MATCH(u:User{id:$current_user})
+                RETURN u.username as username,u.password as password
+                """,
+                current_user=current_user
+        )
+
+        record=await result.single()
+
+        if not verify_password(password,record["password"]):
+             raise HTTPException(401,"password is not correct")
+        
         result = await session.run(
                 """
                 MATCH(u:User{id:$current_user})
@@ -517,7 +533,8 @@ async def deactivation(current_user,session):
                 """,
                 current_user=current_user
         )
-        record=await result.single()
+        
+
         return {
                 "username":record["username"]
         }

@@ -1,6 +1,6 @@
 from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
-from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetails
+from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetails,PasswordD
 from app.models.book import CreateBook,ReadBook,GetBook
 from app.models.post import CreatePost
 from app.models.review import CreateReview
@@ -224,9 +224,9 @@ async def does_user_follow_this_user(user_id,current_user=Depends(get_current_us
 @router.post("/change_password")
 async def newPassword(newPassword,newPassword2,current_password,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await change_password(current_user,current_password,newPassword,newPassword2,session)
-@router.post("/deacativation_account")
-async def deactivation_acount(current_user=Depends(get_current_user),session=Depends(db.get_session)):
-       return await deactivation(current_user,session)
+@router.post("/deactivation_account")
+async def deactivation_acount(dp:PasswordD,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await deactivation(current_user,dp.password,session)
 @router.get("/active_user")
 async def active_user(user_id:UUID,session=Depends(db.get_session)):
        return await is_user_active(user_id,session)

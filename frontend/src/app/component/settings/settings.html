@@ -1,12 +1,35 @@
 <div class="sve">
 
     <div class="leva_strana">
-   leva_strana
-
+        <button class="dugme" (click)="editDetailsModel()">
+            Your informations
+        </button>
+        <button class="dugme" (click)="changePasswordButton()">
+            Change Password
+        </button>
+        <button class="dugme" (click)=" deactivationModel()">
+            Deactivation Account
+        </button>
+    </div>
+    <div>
+        <hr class="linija">
     </div>
       
     <div class="desna_strana">
-        desna_strana
+        <div class="modeli">
+        <div *ngIf="changePasswordModel==true">
+                <app-change-password></app-change-password>
+        </div>
+        <div *ngIf="editProfileModel==true">
+                <app-edit-details></app-edit-details>
+        </div>
+        <div *ngIf="deactivationAccountModel==true">
+             <app-deactivation-account></app-deactivation-account>
+        </div>
+
+        
+        </div>
+
     </div>
 
 

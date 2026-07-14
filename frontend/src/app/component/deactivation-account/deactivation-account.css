@@ -1,0 +1,11 @@
+.sve{
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+    gap:10px
+}
+.gore{
+    display: flex;
+    flex-direction: column;
+    gap:5px
+}

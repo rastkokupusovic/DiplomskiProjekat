@@ -13,6 +13,7 @@ import { BookPage } from './component/book-page/book-page';
 import { Registration } from './component/registration/registration';
 import { ChangePassword } from './component/change-password/change-password';
 import { Settings } from './component/settings/settings';
+import { EditDetails } from './component/edit-details/edit-details';
 
 export const routes: Routes = [
     {
@@ -69,5 +70,9 @@ export const routes: Routes = [
     },
         {path:'settings',
          component:Settings
-        }
+        },
+    {
+        path:'edit-details',
+        component:EditDetails
+    }
 ];

@@ -1,0 +1,39 @@
+.sve{
+    display: flex;
+    flex-direction: row;
+    gap: 23px;
+    justify-content: center;
+    background-color: rgb(245, 245, 245);
+    height: 100%;
+    margin-top: 4px;
+    align-items: cen;
+}
+.leva_strana{
+    display: flex;
+    background-color: rgb(245, 245, 245);
+    flex-direction: column;
+    height: 200px;
+    width:17%;
+    gap:10px
+}
+.desna_strana{
+    display: flex;
+    background-color: rgb(245, 245, 245);
+    width: 45%;
+    
+}
+.dugme{
+    display:flex;
+    width: 100%;
+    border:none;
+    background-color: rgb(245, 245, 245);
+}
+
+.modeli{
+    display: flex;
+}
+.linija{
+    width: 2px;
+    height: 300px;
+    background-color: black;
+}

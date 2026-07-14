@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit } from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -197,6 +197,18 @@ export class User {
     }
     activateAccount(username:string,password:string){
       return this.http.post<UserLogin>(this.apiUser+`/activation_account`,{username,password},{})
+    }
+    editDetails(first_name:string,last_name:string,username:string,gmail:string,birth_date:string,photo:string,bio:string,token:string){
+        const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+        return this.http.patch<UserModelEdit>(this.apiUser+`/update_details`,{first_name,last_name,username,gmail,birth_date,photo,bio},{headers})
+    }
+    deactivationAccount(password:string,token:string){
+          const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post(this.apiUser+'/deactivation_account',{password},{headers})
     }
     }
   
