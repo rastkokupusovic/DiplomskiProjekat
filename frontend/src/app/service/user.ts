@@ -22,7 +22,7 @@ export class User {
         
         return this.http.post(this.apiLogin,userLogin)
     }
- 
+     
    getDecodedAccessToken(token:any): any {
       return jwtDecode(token)
     }
@@ -194,6 +194,9 @@ export class User {
     }
     isUserActive(user_id:string){
         return this.http.get<UserActive>(this.apiUser+`/active_user?user_id=${user_id}`)
+    }
+    activateAccount(username:string,password:string){
+      return this.http.post<UserLogin>(this.apiUser+`/activation_account`,{username,password},{})
     }
     }
   

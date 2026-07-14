@@ -30,6 +30,7 @@ export interface Registration{
 export interface UserLogin {
     username:string
     password:string
+    
 }
 export interface LoginResponse{
     access_token:string

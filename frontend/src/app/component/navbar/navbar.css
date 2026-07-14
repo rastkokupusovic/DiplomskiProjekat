@@ -1,0 +1,6 @@
+.navbar{
+    display: flex;
+    background-color:#e4d1d1;
+    flex-direction: row;
+    justify-content: space-between;
+}

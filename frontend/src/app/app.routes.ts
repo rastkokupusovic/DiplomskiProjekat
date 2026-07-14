@@ -12,6 +12,7 @@ import { CreatePost } from './component/create-post/create-post';
 import { BookPage } from './component/book-page/book-page';
 import { Registration } from './component/registration/registration';
 import { ChangePassword } from './component/change-password/change-password';
+import { Settings } from './component/settings/settings';
 
 export const routes: Routes = [
     {
@@ -65,6 +66,8 @@ export const routes: Routes = [
     {
         path:'change-password',
         component:ChangePassword
-    }
-    
+    },
+        {path:'settings',
+         component:Settings
+        }
 ];

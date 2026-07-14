@@ -8,7 +8,7 @@
 
              <div class="followers"><p (click)="openPopUp()">Followers: {{number_of_followers()}}</p></div>
              <div class = "following" (click)="openPopUpFollowing()"><p>Following: {{number_of_following()}}</p></div>
-        
+                
         
              </div>
              <div class="donje_informacije">
@@ -26,6 +26,10 @@
                         <button class="dugme" (click)="startFollowing()">Follow</button>
                 </div>
                         
+            </div>
+
+            <div class="settings" *ngIf="loggedUser()==true">
+                <img class="settings_photo" (click)="goToSettings()" src="photos/settings.png">
             </div>
 
         </div>

@@ -4,11 +4,12 @@ import { User } from '../../service/user';
 import { LoginResponse, UserModel } from '../../models/user';
 import {jwtDecode} from 'jwt-decode';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   standalone:true,
   selector: 'app-login',
-  imports: [FormsModule],
+  imports: [FormsModule,CommonModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -20,6 +21,7 @@ export class Login {
     constructor(private userService:User,private router:Router){
 
     }
+    modelForActivating:boolean=false
      loginbody = {
       username:this.username,
       password:this.password
@@ -31,14 +33,33 @@ export class Login {
       this.loginbody.username=this.username
       this.loginbody.password=this.password
       console.log(this.loginbody)
-      this.userService.login(this.loginbody).subscribe((res:LoginResponse)=>{
+      this.userService.login(this.loginbody).subscribe({
+         next:(res:LoginResponse)=> {
           this.login=res
           localStorage.setItem("username",this.username)
           localStorage.setItem("access_token",res.access_token)
           this.router.navigate(['/feed'])
-          
+         },
+         error:(err)=>{
+            if(err.error.detail=="This account is not active"){
+              console.log("nijeeee aktivann")
+              this.modelForActivating=true
+            }
+         }
            
     })
-        
-      }
   }
+
+    activateUser(){
+        this.userService.activateAccount(this.username,this.password).subscribe(res=>{
+            console.log(res)
+            this.LogIn()
+        }
+            
+        )
+    }
+
+
+
+      }
+    

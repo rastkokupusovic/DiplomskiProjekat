@@ -33,7 +33,8 @@ from app.services.user_service import (
     userFollowingUser,
     change_password,
     deactivation,
-    is_user_active
+    is_user_active,
+    activation
 
     
 )
@@ -229,3 +230,6 @@ async def deactivation_acount(current_user=Depends(get_current_user),session=Dep
 @router.get("/active_user")
 async def active_user(user_id:UUID,session=Depends(db.get_session)):
        return await is_user_active(user_id,session)
+@router.post("/activation_account")
+async def activation_account(user: UserLogin,session=Depends(db.get_session)):
+       return await activation(user.username,user.password,session)

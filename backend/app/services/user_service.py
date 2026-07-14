@@ -99,7 +99,7 @@ async def authenticate(username:str,password: str,session):
         record = await result.single()
 
         if record['is_active']==False:
-                raise HTTPException(401,"nije aktivan nalog")
+                raise HTTPException(403,"This account is not active")
 
 
         result  = await session.run(
@@ -535,4 +535,28 @@ async def is_user_active(id,session):
         return {
                 "id":record['id'],
                 "is_active":record['is_active']
+        }
+
+async def activation(username,password,session):
+        result  = await session.run(
+            """MATCH(u:User {username:$username}) 
+            RETURN u.id  as id,u.password as password,u.role as role""",
+             username = username
+        )
+        record  = await result.single()
+       
+        if not record:
+             return None
+        if not verify_password(password,record["password"]):
+             return None
+        result  = await session.run(
+            """MATCH(u:User {username:$username}) 
+            SET u.is_active=true
+            RETURN u.id  as id,u.password as password,u.role as role""",
+             username = username
+        )
+        
+        return {
+                "id":record['id'],
+                "role":record["role"]
         }

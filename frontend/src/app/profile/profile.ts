@@ -217,4 +217,7 @@ export class Profile implements OnInit {
                 
           })
         }
+        goToSettings(){
+            this.router.navigate([`/settings`]) 
+        }
 }
