@@ -1,6 +1,18 @@
 .navbar{
     display: flex;
-    background-color:#e4d1d1;
+    background-color:#f1f0f0;
     flex-direction: row;
     justify-content: space-between;
+    height: 50px
+}
+.more{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(234, 237, 240);
+    gap:3px;
+    font-size: small;
+}
+.slika_more{
+    display: flex;
+    flex-direction: row;
 }

@@ -26,8 +26,11 @@
 
 }
 .desna_strana{
+    display: flex;
+    flex-direction: column;
+    
     background-color:rgb(255, 255, 255);
-
+    justify-content:space-evenly;
     width:25%;
 }
 .objave{
@@ -64,4 +67,8 @@
     background: white;
     
     
+}
+.suggestions{
+    display: flex;
+    padding-top: 30px;
 }

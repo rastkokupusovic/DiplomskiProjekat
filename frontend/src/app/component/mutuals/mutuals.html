@@ -1,0 +1,45 @@
+<div class="komplet">
+        <div class="naslov">
+            Following Suggestion
+        </div>
+    <div *ngFor="let user of listMutuals()">
+           <div class="all">
+                <div class="photo_name_full_name">
+
+            
+                <div class="photo_name">
+                    <div class="photo">
+                        {{user.photo}}
+                    </div>
+                    <div class="username" (click)="goToProfile(user.id)" >    
+                        {{user.username}} 
+                    </div> 
+                </div>
+                <div>
+
+                
+                <div class="full_name">
+                        {{user.first_name}} {{user.last_name}}
+                
+                    </div>
+                      
+                </div>
+                <div>
+                        </div>
+                    
+                </div>
+                <div class="mutuals_dugme">
+                    <div class="mutuals">
+                    {{user.count_mutuals}} mutuals
+
+                </div>
+                    <div>
+                        <button (click)="startFollowing(user.id)" class="follow-dugme">Follow</button>
+                    </div>
+                </div>
+               
+    </div>
+
+
+
+</div>

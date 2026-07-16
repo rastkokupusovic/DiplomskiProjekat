@@ -30,4 +30,5 @@ export class BookService {
     getAllGenres(){
       return this.http.get<Genres[]>(this.apiBook+`/all_genres`)
     }
+  
   } 

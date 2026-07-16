@@ -71,8 +71,9 @@ export class ListOfFollowers implements OnInit{
     doesLoggedUserFollow(user:FollowersList){
                 for (let res of this.list_of_followings()){
                      if (user.username==res.username){
-                      
+                    console.log(this.list_of_followings)
                     return true
+
                 }
                 }
                 

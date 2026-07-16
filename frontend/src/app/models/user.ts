@@ -92,3 +92,11 @@ export interface UserModelEdit{
    photo:string,
    bio:string
 }
+export interface MutualsModel{
+    id:string,
+    first_name:string,
+    last_name:string,
+    username:string,
+    count_mutuals:number,
+    photo:string
+}

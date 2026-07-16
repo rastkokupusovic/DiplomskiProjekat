@@ -1,11 +1,18 @@
 <div class="navbar">
-    <div>
+    <div class="name" (click)="goToFeed()">
        Ime sajta
     </div>
-    <div>
-         <div>
+    <div class="slika_more">
+
+         <div class="more" *ngIf="userOptions == true">
+                <div class="profile" (click)="goToProfile()">Profile</div>
+                <div class="settings" (click)="goToSettings()">Settings</div>
+                <div class="logout">logout</div>
+         </div>
+         <div (click)="userOptionsModal()">
            slika
          </div>
+        
     </div>
 
 </div>

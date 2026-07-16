@@ -14,6 +14,7 @@ import { Registration } from './component/registration/registration';
 import { ChangePassword } from './component/change-password/change-password';
 import { Settings } from './component/settings/settings';
 import { EditDetails } from './component/edit-details/edit-details';
+import { Mutuals } from './component/mutuals/mutuals';
 
 export const routes: Routes = [
     {
@@ -74,5 +75,9 @@ export const routes: Routes = [
     {
         path:'edit-details',
         component:EditDetails
+    },
+    {
+        path:'mutuals',
+        component:Mutuals
     }
 ];

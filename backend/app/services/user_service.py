@@ -577,3 +577,29 @@ async def activation(username,password,session):
                 "id":record['id'],
                 "role":record["role"]
         }
+async def following_of_follower(current_user,session):
+        result = await session.run(
+                """
+                MATCH
+                (u:User{id:$current_user})-[f:FOLLOWING]->(u2:User)-[f2:FOLLOWING]->(u3:User)
+                WHERE u<>u3 AND u3<>u2
+                AND NOT EXISTS {
+                       MATCH (u)-[:FOLLOWING]->(u3:User) 
+                }
+                RETURN u3.first_name as first_name,u3.last_name as last_name,u3.id as id,u3.username as username,u3.photo as photo,COUNT(DISTINCT f2) as count_mutuals
+                ORDER BY count_mutuals DESC
+                """,
+                current_user=current_user
+        )
+        record=await result.data()
+        list_mutuals=[]
+        for r in record:
+                list_mutuals.append({
+                        'id':r['id'],
+                        'first_name':r['first_name'],
+                        'last_name':r['last_name'],
+                        'username':r['username'],
+                        'count_mutuals':r['count_mutuals'],
+                        'photo':r['photo']
+                })
+        return list_mutuals

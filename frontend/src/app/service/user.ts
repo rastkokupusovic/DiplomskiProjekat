@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel } from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -8,6 +8,7 @@ import { CreateReview, ReviewResponse } from '../models/reviews';
 import { Comment, CommentModel, CreateComment } from '../models/comment';
 import { CreatePost } from '../component/create-post/create-post';
 import { Registration } from '../component/registration/registration';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -209,6 +210,12 @@ export class User {
          'Authorization':`Bearer ${token}`
       })
       return this.http.post(this.apiUser+'/deactivation_account',{password},{headers})
+    }
+      getMutuals(token:string){
+        const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<MutualsModel[]>(this.apiUser+`/mutuals`,{headers})
     }
     }
   

@@ -34,7 +34,8 @@ from app.services.user_service import (
     change_password,
     deactivation,
     is_user_active,
-    activation
+    activation,
+    following_of_follower
 
     
 )
@@ -233,3 +234,6 @@ async def active_user(user_id:UUID,session=Depends(db.get_session)):
 @router.post("/activation_account")
 async def activation_account(user: UserLogin,session=Depends(db.get_session)):
        return await activation(user.username,user.password,session)
+@router.get("/mutuals")
+async def mutuals(current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await following_of_follower(current_user,session)

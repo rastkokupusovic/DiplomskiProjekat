@@ -24,7 +24,7 @@ export class ListOfFollowing implements OnInit{
   ngOnInit(): void {
     this.model=true
     this.getAllFollowings()
-    
+    this.getAllFollowingsForLogged()
   }
 
   getAllFollowings(){
@@ -67,7 +67,7 @@ export class ListOfFollowing implements OnInit{
         doesLoggedUserFollow(user:FollowersList){
                     for (let res of this.list_of_followings_for_logged()){
                          if (user.username==res.username){
-                          
+                        console.log(this.list_of_followings_for_logged())  
                         return true
                     }
                     }

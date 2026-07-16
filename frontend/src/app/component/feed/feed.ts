@@ -4,9 +4,10 @@ import {jwtDecode} from 'jwt-decode';
 import { PostOfFollowing } from '../post-of-following/post-of-following';
 import { CreatePost } from '../create-post/create-post';
 import { CommonModule } from '@angular/common';
+import { Mutuals } from '../mutuals/mutuals';
 @Component({
   selector: 'app-feed',
-  imports: [PostOfFollowing,CreatePost,CommonModule],
+  imports: [PostOfFollowing,CreatePost,CommonModule,Mutuals],
   templateUrl: './feed.html',
   styleUrl: './feed.css',
 })
