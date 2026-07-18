@@ -5,9 +5,11 @@ import { PostOfFollowing } from '../post-of-following/post-of-following';
 import { CreatePost } from '../create-post/create-post';
 import { CommonModule } from '@angular/common';
 import { Mutuals } from '../mutuals/mutuals';
+import { TopReader } from '../top-reader/top-reader';
+import { PopularBooks } from '../popular-books/popular-books';
 @Component({
   selector: 'app-feed',
-  imports: [PostOfFollowing,CreatePost,CommonModule,Mutuals],
+  imports: [PostOfFollowing,CreatePost,CommonModule,Mutuals,TopReader,PopularBooks],
   templateUrl: './feed.html',
   styleUrl: './feed.css',
 })

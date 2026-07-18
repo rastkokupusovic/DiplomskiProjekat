@@ -15,6 +15,8 @@ import { ChangePassword } from './component/change-password/change-password';
 import { Settings } from './component/settings/settings';
 import { EditDetails } from './component/edit-details/edit-details';
 import { Mutuals } from './component/mutuals/mutuals';
+import { TopReader } from './component/top-reader/top-reader';
+import { PopularBooks } from './component/popular-books/popular-books';
 
 export const routes: Routes = [
     {
@@ -79,5 +81,13 @@ export const routes: Routes = [
     {
         path:'mutuals',
         component:Mutuals
+    },
+    {
+        path:'topReaders',
+        component:TopReader
+    },
+    {
+        path:'popularBooks',
+        component:PopularBooks
     }
 ];

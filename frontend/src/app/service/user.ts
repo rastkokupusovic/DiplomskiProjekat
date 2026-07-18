@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel } from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -217,8 +217,13 @@ export class User {
       })
       return this.http.get<MutualsModel[]>(this.apiUser+`/mutuals`,{headers})
     }
+        getTopReaders(token:string){
+        const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<TopReadersModel[]>(this.apiUser+`/top_readers_books`,{headers})
+    }
     }
   
 
 
-  

@@ -295,6 +295,27 @@ async def how_much_he_read(user_id:UUID,session):
 
         return record
 
+async def top_readers(session):
+        result=await session.run(
+                """
+                MATCH (u:User)-[r:CONNECTION{status:"done"}]-(b:Book)
+                RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo,COUNT(b) as count
+                ORDER BY count DESC
+                LIMIT 3
+                """
+        )
+        record=await result.data()
+        top_list=[]
+        for  r in record:
+                top_list.append({
+                        "first_name":r['first_name'],
+                        "last_name":r['last_name'],
+                        "id":r['id'],
+                        "username":r['username'],
+                        "photo":r['photo'],
+                        "count":r['count']
+                })
+        return top_list
 
 
 async def validation_password(password):
@@ -603,3 +624,4 @@ async def following_of_follower(current_user,session):
                         'photo':r['photo']
                 })
         return list_mutuals
+

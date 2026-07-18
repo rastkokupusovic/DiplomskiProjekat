@@ -218,3 +218,45 @@ async def get_book_by_id(bookId:UUID,session):
         "genre": record["genre"],
         "description": record["description"]
     }
+async def popular_books(session):
+        result=await session.run(
+                """
+                MATCH (u:User)-[r:CONNECTION{status:"reading"}]-(b:Book)
+                RETURN  b.name as name,b.author as author,b.photo as photo,b.id as id, COUNT(r) as count
+                ORDER BY count DESC
+                LIMIT 3
+                """
+        )
+        record=await result.data()
+        top_list=[]
+        for  r in record:
+                top_list.append({
+                        "id":r['id'],
+                        "name":r['name'],
+                        "author":r['author'],
+                        "photo":r["photo"],
+                        "count":r['count']
+                })
+        return top_list
+
+async def books_with_best_rating(session):
+    result = await session.run(
+        """
+            MATCH(b:Book)
+            ORDER BY b.average_rating DESC
+            LIMIT 3
+            RETURN  b.name as name,b.author as author,b.photo as photo,b.id as id,b.average_rating as average_rating
+        """
+    )
+    record=await result.data()
+    top_list=[]
+    for  r in record:
+                top_list.append({
+                        "id":r['id'],
+                        "name":r['name'],
+                        "author":r['author'],
+                        "photo":r["photo"],
+                        "average_rating":r["average_rating"]
+                })
+    return top_list
+    

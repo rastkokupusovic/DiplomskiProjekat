@@ -12,7 +12,7 @@
     background-color: rgb(255, 255, 255);
 
     
-    width: 25%;
+    flex: 1;
 }
 
 .sredina{
@@ -21,7 +21,7 @@
     background-color:rgb(255, 255, 255);
 
     
-    width: 55%;
+    flex: 3;
     
 
 }
@@ -31,7 +31,7 @@
     
     background-color:rgb(255, 255, 255);
     justify-content:space-evenly;
-    width:25%;
+    flex: 1;
 }
 .objave{
     display: flex;
@@ -47,7 +47,7 @@
     
 }
 .mesto_inputa{
-  
+    display: flex;
     background-color: antiquewhite;
     border-radius: 25px;
      width: 350px;
@@ -55,6 +55,7 @@
      
 }
 .input_klasa{
+    
     width: 350px;
     height: 50px;
     border-radius: 25px;
@@ -70,5 +71,9 @@
 }
 .suggestions{
     display: flex;
-    padding-top: 30px;
+    width: 100%;
+    
+}
+.top_reader{
+    margin-left: 3px;
 }

@@ -100,3 +100,14 @@ export interface MutualsModel{
     count_mutuals:number,
     photo:string
 }
+export interface TopReadersModel{
+    id:string,
+    first_name:string,
+    last_name:string,
+    username:string,
+    count:number,
+    photo:string
+}
+
+
+

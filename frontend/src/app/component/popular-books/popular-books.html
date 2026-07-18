@@ -1,0 +1,24 @@
+<div class="komplet">
+        <div class="naslov">
+            Popular Books Now
+        </div>
+    <div *ngFor="let book of list_books()">
+           <div class="all">
+                <div class="photo_name_full_name">
+
+            
+                <div class="photo_name">
+                    <div class="photo" (click)="goToBook(book.id)">
+                        {{book.name}}
+                    </div>
+                    <div class="username">    
+                        {{book.author}} 
+                    </div> 
+                </div>
+                <div>
+
+                
+         
+
+
+</div>

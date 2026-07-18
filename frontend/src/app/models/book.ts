@@ -36,3 +36,10 @@ export interface Genres{
     genre:string
     count:number
 }
+export interface PopularBooksModel{
+    id:string,
+    name:string,
+    author:string,
+    photo:string,
+    count:number
+}

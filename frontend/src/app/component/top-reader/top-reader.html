@@ -1,0 +1,43 @@
+<div class="komplet">
+        <div class="naslov">
+            Top Readers
+        </div>
+    <div *ngFor="let user of listReader()">
+           <div class="all">
+                <div class="photo_name_full_name">
+
+            
+                <div class="photo_name">
+                    <div class="photo">
+                        {{user.photo}}
+                    </div>
+                    <div class="username" (click)="goToProfile(user.id)" >    
+                        {{user.username}} 
+                    </div> 
+                </div>
+                <div>
+
+                
+                <div class="full_name">
+                        {{user.first_name}} {{user.last_name}}
+                
+                    </div>
+                      
+                </div>
+                <div>
+                        </div>
+                    
+                </div>
+                <div class="mutuals_dugme">
+                    <div class="mutuals">
+                    {{user.count}} books
+
+                </div>
+                    
+                </div>
+               
+    </div>
+
+
+
+</div>

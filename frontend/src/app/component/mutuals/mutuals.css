@@ -38,6 +38,7 @@
 }
 .mutuals{
     font-size: x-small;
+    display: flex;
 }
 .komplet{
     display: flex;
@@ -46,12 +47,18 @@
     margin-top: 10px;
     border-radius: 15px;
     background-color: #f3f1f1;
-    width: 250px;
+    width: 100%;
+    max-width: 250px;
     gap:3px;
     overflow: hidden;
+    margin-left: 10px;
 }
 
 .naslov{
     display: flex;
     justify-content: center;
+}
+.mutuals_dugme{
+    display: flex;
+    flex-direction: column;
 }
