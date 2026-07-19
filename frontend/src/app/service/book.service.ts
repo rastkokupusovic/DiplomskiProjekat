@@ -1,7 +1,7 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BookModel, Genres, PopularBooksModel } from '../models/book';
+import { BookModel, Genres, HighestRatingBooksModel, PopularAuthorsModel, PopularBooksModel } from '../models/book';
 import { Book } from '../component/book/book';
 import { ReviewResponse } from '../models/reviews';
 
@@ -35,6 +35,18 @@ export class BookService {
          'Authorization':`Bearer ${token}`
       })
       return this.http.get<PopularBooksModel[]>(this.apiBook+`/popular_books`,{headers})
+    }
+    getHeighestRatingBooks(token:string){
+          const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<HighestRatingBooksModel[]>(this.apiBook+`/highest_rating`,{headers})
+    }
+     getPopularAuthors(token:string){
+      const headers = new HttpHeaders({
+        'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<PopularAuthorsModel[]>(this.apiBook+`/popular_authors`,{headers})
     }
     }
   

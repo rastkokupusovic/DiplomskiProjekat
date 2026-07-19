@@ -259,4 +259,31 @@ async def books_with_best_rating(session):
                         "average_rating":r["average_rating"]
                 })
     return top_list
-    
+async def popular_authors(session):
+    result=await session.run(
+        """
+        MATCH(u:User)-[r:CONNECTION{status:"reading"}]-(b:Book)
+        RETURN
+        b.author as author,
+        COUNT(r) as count,
+        COLLECT({
+        id:b.id,
+        name:b.name,
+        photo:b.photo}) as books
+        ORDER BY count DESC
+        LIMIT 3
+        """
+
+
+    )
+    record = await result.data()
+
+    top_list=[]
+    for r in record:
+         top_list.append({
+              "author":r["author"],
+              "count":r["count"],
+              
+         })         
+
+    return top_list

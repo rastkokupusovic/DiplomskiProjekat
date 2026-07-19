@@ -5,11 +5,14 @@ import { BookModel, Genres } from '../../models/book';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { HighestRating } from '../highest-rating/highest-rating';
+import { PopularAuthors } from '../popular-authors/popular-authors';
+import { PopularBooks } from '../popular-books/popular-books';
 
 @Component({
   
   selector: 'app-book',
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,HighestRating,PopularAuthors,PopularBooks],
   templateUrl: './book.html',
   styleUrl: './book.css',
 })

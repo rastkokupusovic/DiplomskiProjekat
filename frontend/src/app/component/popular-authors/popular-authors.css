@@ -1,0 +1,64 @@
+.photo_name_full_name{
+    display: flex;
+    flex-direction: column;
+  
+    gap: 1px;
+    margin-bottom: 10px;
+}
+.all{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+    background-color: white;
+    justify-content: space-between;
+    width: 250px;
+}
+.photo_name{
+    display: flex;
+    flex-direction: row;
+  
+    gap: 15px;
+    height: 22px;
+}
+.photo{
+    
+    border-radius: 20px;
+
+    align-items: center;
+    font-size: smaller;
+}
+.username{
+  font-size:medium
+    
+}
+.full_name{
+    font-size: x-small;
+    margin-left: 40px;
+    color: grey;
+}
+.mutuals{
+    font-size: x-small;
+    display: flex;
+}
+.komplet{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid  #c9c1c1;
+    margin-top: 10px;
+    border-radius: 15px;
+    background-color: #f3f1f1;
+    width: 100%;
+    max-width: 250px;
+    gap:3px;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+.naslov{
+    display: flex;
+    justify-content: center;
+}
+.mutuals_dugme{
+    display: flex;
+    flex-direction: column;
+}

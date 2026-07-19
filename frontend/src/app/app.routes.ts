@@ -17,6 +17,8 @@ import { EditDetails } from './component/edit-details/edit-details';
 import { Mutuals } from './component/mutuals/mutuals';
 import { TopReader } from './component/top-reader/top-reader';
 import { PopularBooks } from './component/popular-books/popular-books';
+import { HighestRating } from './component/highest-rating/highest-rating';
+import { PopularAuthors } from './component/popular-authors/popular-authors';
 
 export const routes: Routes = [
     {
@@ -89,5 +91,13 @@ export const routes: Routes = [
     {
         path:'popularBooks',
         component:PopularBooks
+    },
+    {
+        path:'highestRating',
+        component:HighestRating
+    },
+    {
+        path:'getPopularAuthors',
+        component:PopularAuthors
     }
 ];

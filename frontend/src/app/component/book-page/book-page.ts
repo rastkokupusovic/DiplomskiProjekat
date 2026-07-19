@@ -6,10 +6,11 @@ import { CommonModule } from '@angular/common';
 import { ReviewResponse } from '../../models/reviews';
 import { User } from '../../service/user';
 import { CreateReview } from '../create-review/create-review';
+import { HighestRating } from '../highest-rating/highest-rating';
 
 @Component({
   selector: 'app-book-page',
-  imports: [CommonModule,CreateReview],
+  imports: [CommonModule,CreateReview,HighestRating],
   templateUrl: './book-page.html',
   styleUrl: './book-page.css',
 })

@@ -23,8 +23,9 @@
     </div>
     </div>
 <div class="lista-container">
-  
-    <div class="card" *ngFor="let book of bookList()">
+    <div class="lista-sidebar">
+  <div class="lista-card">
+        <div class="card" *ngFor="let book of bookList()">
             <div class="knjiga" (click)="clickBookProfile(book.id)">
                 <p class = "title">
                     Title  {{book.name}}
@@ -42,6 +43,20 @@
             
    
         </div>
+          
+  </div>
     
+        <div class="desna_strana">
+                    <div class="heighestRank">
+                    <app-highest-rating></app-highest-rating>
+            </div>
+            <div class="heighestRank">
+                    <app-popular-authors></app-popular-authors>
+            </div>
+              <div class="heighestRank">
+                    <app-popular-books></app-popular-books>
+            </div>
+        </div>
+    </div>
 </div>
 </div>

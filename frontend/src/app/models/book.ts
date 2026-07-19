@@ -43,3 +43,14 @@ export interface PopularBooksModel{
     photo:string,
     count:number
 }
+export interface HighestRatingBooksModel{
+    id:string,
+    name:string,
+    author:string,
+    photo:string,
+    average_rating:number
+}
+export interface PopularAuthorsModel{
+    author:string,
+    count:number
+}
