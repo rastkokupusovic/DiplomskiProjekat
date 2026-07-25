@@ -1,42 +1,44 @@
+
 .sve{
     display: flex;
     flex-direction: row;
     height: 100%;
     width: 100%;
-  
+    min-width: 0;
 
 }
 
 
 .leva_strana{
     background-color: rgb(255, 255, 255);
-
-    
     flex: 1;
+    min-width: 0;
+   
 }
 
 .sredina{
-    display: flex;
-    flex-direction: column;
-    background-color:rgb(255, 255, 255);
-
-    
-    flex: 3;
-    
-
+    display:flex;
+    flex-direction:column;
+    flex:3;
+    min-width:0;
+  
 }
 .desna_strana{
     display: flex;
     flex-direction: column;
     
+    min-width: 0;
     background-color:rgb(255, 255, 255);
     justify-content:space-evenly;
-    flex: 1;
+    flex:1;
+
+
 }
 .objave{
-    display: flex;
-    justify-content: center;
-    
+    display:flex;
+    justify-content:center;
+    width:100%;
+    min-width: 0;
 }
 
 .gornji_deo{
@@ -44,6 +46,7 @@
     height: 150px;
     justify-content: center;
     align-items: center;
+    
     
 }
 .mesto_inputa{
@@ -55,8 +58,8 @@
      
 }
 .input_klasa{
-    
-    width: 350px;
+    width: 100%;
+    max-width: 350px;
     height: 50px;
     border-radius: 25px;
 }
@@ -76,4 +79,16 @@
 }
 .top_reader{
     margin-left: 3px;
+}
+@media (max-width:800px) {
+        .desna_strana{
+            display: none;
+        }
+        .leva_strana{
+            display: none;
+        }
+}
+app-post-of-following{
+    display: block;
+    width: 100%;
 }

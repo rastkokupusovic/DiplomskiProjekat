@@ -1,4 +1,4 @@
-<div class="navbar">
+<div class="navbar" *ngIf="isLogged==true">
     <div class="name" (click)="goToFeed()">
        Ime sajta
     </div>
@@ -7,7 +7,7 @@
          <div class="more" *ngIf="userOptions == true">
                 <div class="profile" (click)="goToProfile()">Profile</div>
                 <div class="settings" (click)="goToSettings()">Settings</div>
-                <div class="logout">logout</div>
+                <div class="logout" (click)="logout()">logout</div>
          </div>
          <div (click)="userOptionsModal()">
            slika

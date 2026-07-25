@@ -7,6 +7,9 @@ async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
     
     post_id = str(uuid.uuid4())
     time_of_post= datetime.now().astimezone()
+    if len(text_post)>250 or len(text_post)<1:
+          raise HTTPException(400,'Post need to have lower then 250 characters')
+
     result = await session.run (
         """
         MATCH(u:User{id:$user_id})
@@ -24,6 +27,7 @@ async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
 
 
     )
+
     record = await result.single()
     return {
         "username":record["username"],

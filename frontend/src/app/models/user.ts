@@ -108,6 +108,3 @@ export interface TopReadersModel{
     count:number,
     photo:string
 }
-
-
-

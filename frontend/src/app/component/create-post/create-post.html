@@ -10,8 +10,18 @@
                 </div>
               
                <div>
-                <textarea    type="text" placeholder="Type..." class="input" [(ngModel)]="text_post"></textarea>
-               </div> 
+                <div>
+                           <textarea    type="text" placeholder="Type..." class="input" required maxlength="255" [(ngModel)]="text_post" name="text_post" #name="ngModel"></textarea>
+                </div>
+
+                      <div>
+                        <div *ngIf="name.invalid && name.touched">
+                                Greskaa
+                        </div>
+                      </div>
+                </div>
+                  
+                 
                <div>
                  <button class="dugme" (click)="newPost()">
                         create post

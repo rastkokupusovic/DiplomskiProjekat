@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Book } from '../book/book';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -10,8 +10,11 @@ import { User } from '../../service/user';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar {
-
+export class Navbar implements OnInit{
+ngOnInit(): void {
+  this.isLoggedIn()
+}
+isLogged:boolean=false
   constructor(private router:Router,private userService:User){
 
   }
@@ -51,5 +54,13 @@ openBooksPage(){
         }
 }
 
+    logout(){
+      localStorage.clear()
+      this.router.navigate(['/login'])
+    }
+    isLoggedIn(){
+    this.isLogged=this.userService.isLogged()
+    console.log(this.isLogged)
+   }
 
-}
+} 

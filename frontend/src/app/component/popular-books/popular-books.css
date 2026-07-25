@@ -1,3 +1,6 @@
+* {
+    box-sizing: border-box;
+}
 .photo_name_full_name{
     display: flex;
     flex-direction: column;
@@ -11,7 +14,10 @@
     gap:10px;
     background-color: white;
     justify-content: space-between;
-    width: 250px;
+    width: 100%;
+    padding: 5px;
+    max-width: 250px;
+
 }
 .photo_name{
     display: flex;
@@ -51,7 +57,7 @@
     max-width: 250px;
     gap:3px;
     overflow: hidden;
-    margin-left: 10px;
+
 }
 
 .naslov{

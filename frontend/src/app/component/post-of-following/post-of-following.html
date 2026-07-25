@@ -1,3 +1,4 @@
+<div class="posts">
 <div class="sve" *ngFor="let post of list_posts()">
     <div>
         <div class="photo_username_time">
@@ -19,7 +20,8 @@
             <div class="photo_post" *ngIf="post.photo!=null">
                     {{post.photo}} 
             </div>
-        <div>
+            </div>
+    
         <div class="kom_lajk_napisi">
            <div class="kom_lajk">
             <div (click)="likePost(post.id)"> 👍 ({{post.number_of_likes}}) </div> 
@@ -34,8 +36,7 @@
       </div>
     </div>
         
-        </div>
-    </div>
+       
         
         <div *ngIf="show_comments==true">
             <div *ngIf="current_post==post.id">
@@ -57,7 +58,7 @@
     </div>
     <div>
 
-    </div>
+ 
 
 
 
@@ -67,3 +68,4 @@
 
 </div>
 
+</div>

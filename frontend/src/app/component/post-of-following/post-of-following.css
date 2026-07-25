@@ -1,17 +1,31 @@
+
 .sve{
     display: flex;
-   
+    flex-direction: column;
+    width: 100%;
+
     border: 3px solid  #e4d1d1;
     margin-top: 10px;
     border-radius: 20px;
     background-color: #f3f1f1;
-   
+    padding: 15px;
       
+}
+.posts{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:600px;
+    min-width:0;
+    box-sizing:border-box;
+    margin:0 auto;
 }
 .post{
     display: flex;
     flex-direction: column;
-    
+    overflow-wrap: break-word;
+    width: 100%;
+    min-width: 0;
     
    
 }
@@ -19,29 +33,36 @@
 .photo_username{
     display: flex;
     flex-direction: row;
-    height: 50px;
-    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    gap:8px;
+    flex: 1;
 
 }
 .photo_username_time{
     display: flex;
     flex-direction: row;
-    justify-content: flex-start;
-    height: 50px;
-    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
+    gap:10px;
     width: 100%;
+    min-width: 0;
+    margin-bottom: 10px;
 
 }
 
 .line{
-    width: 400px;
+    max-width: 400px;
+    width: 100%;
 }
 .kom_lajk{
     display: flex;
     flex-direction: row;
 }
 .time_of_posting{
-    position: relative;
+    margin-left:auto;
+    flex-shrink:0;
+    
 }
 .kom_lajk_napisi{
     display: flex;
@@ -49,7 +70,8 @@
 }
 .komentar_napisi{
         border-radius: 10px;
-        width: 300px;
+        width: 100%;
+        max-width: 350px;
         height: 30px;    
     
     }   
@@ -58,6 +80,11 @@
     margin-left: 10px;
     display: flex;
     margin-bottom: 10px;
-    gap:30px
+    gap:30px;
+    width: 100%;
 
+}
+
+.text_post{
+    overflow-wrap:anywhere;
 }

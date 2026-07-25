@@ -17,6 +17,7 @@ export class Login {
     username:string = ''
     password:string=''
     login={}
+    errorMessage:string=''
     
     constructor(private userService:User,private router:Router){
 
@@ -41,9 +42,12 @@ export class Login {
           this.router.navigate(['/feed'])
          },
          error:(err)=>{
-            if(err.error.detail=="This account is not active"){
-              console.log("nijeeee aktivann")
+            if(err.status==403){
               this.modelForActivating=true
+            }else if(err.status==401){
+              console.log(401)
+              this.errorMessage='Username or password are not correct'
+           
             }
          }
            

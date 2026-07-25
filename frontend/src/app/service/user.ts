@@ -223,7 +223,15 @@ export class User {
       })
       return this.http.get<TopReadersModel[]>(this.apiUser+`/top_readers_books`,{headers})
     }
-   
+  
+    isLogged(){
+      const isLoogedIn =localStorage.getItem("access_token")
+      console.log(isLoogedIn)
+      if (isLoogedIn!=null){
+        return true
+      }
+      return false
+    }
     }
   
 

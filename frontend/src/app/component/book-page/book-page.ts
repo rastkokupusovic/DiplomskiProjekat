@@ -10,7 +10,7 @@ import { HighestRating } from '../highest-rating/highest-rating';
 
 @Component({
   selector: 'app-book-page',
-  imports: [CommonModule,CreateReview,HighestRating],
+  imports: [CommonModule,CreateReview],
   templateUrl: './book-page.html',
   styleUrl: './book-page.css',
 })

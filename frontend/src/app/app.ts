@@ -2,6 +2,8 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from './component/navbar/navbar';
 import { Footer } from './component/footer/footer';
+import { User } from './service/user';
+
 
 @Component({
   selector: 'app-root',
@@ -10,5 +12,7 @@ import { Footer } from './component/footer/footer';
   styleUrl: './app.css'
 })
 export class App {
+  isLoggedd:boolean=false
   protected readonly title = signal('frontend');
+ 
 }

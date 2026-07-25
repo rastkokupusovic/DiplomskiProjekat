@@ -110,9 +110,9 @@ async def authenticate(username:str,password: str,session):
         record  = await result.single()
        
         if not record:
-             return None
+                raise HTTPException(401, "username or password are not correct")
         if not verify_password(password,record["password"]):
-             return None
+              raise HTTPException(401, "username or password are not correct")
  
         return {
                 "id":record['id'],

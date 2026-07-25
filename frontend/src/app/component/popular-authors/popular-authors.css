@@ -11,7 +11,8 @@
     gap:10px;
     background-color: white;
     justify-content: space-between;
-    width: 250px;
+    width: 100%;
+    min-width: 0;
 }
 .photo_name{
     display: flex;
@@ -40,20 +41,18 @@
     font-size: x-small;
     display: flex;
 }
-.komplet{
+.komplet {
     display: flex;
     flex-direction: column;
-    border: 1px solid  #c9c1c1;
+    border: 1px solid #c9c1c1;
     margin-top: 10px;
     border-radius: 15px;
     background-color: #f3f1f1;
     width: 100%;
     max-width: 250px;
-    gap:3px;
+    box-sizing: border-box;
     overflow: hidden;
-    margin-left: 10px;
 }
-
 .naslov{
     display: flex;
     justify-content: center;
