@@ -28,6 +28,7 @@
 
     gap:10px;
     height: 25px;
+   
 }
 .ime_prezime{
     text-align: left;
@@ -69,6 +70,7 @@
     display: flex;
     height: 100%;
     flex-direction: column;
+    
 }
 .settings_photo{
     width: 20px;

@@ -1,9 +1,12 @@
+
 .gore{
     display: flex;
     gap:30px;
+    flex: 1;
     flex-direction: column;
-     border: 1px solid black;
-
+    border: 1px solid black;
+    border-radius: 30px;
+    padding: 15px;
 }
 .naslov_godina_autor_zanr{
     display: flex;
@@ -36,7 +39,7 @@
     height: 100%;
     flex-direction: row;
     justify-content: space-evenly;
-    
+    margin-top: 5px;    
 }
 .leva_strana{
     display: flex;
@@ -56,6 +59,8 @@
 .review{
     display: flex;
      border: 1px solid black;
+     border-radius: 10px;
+     padding: 10px;
 }
 .username{
     display: flex;
@@ -75,7 +80,7 @@
 .description{
     display: flex;
     flex-direction: row;
-    gap:4px
+    gap:4px;
 }
 .naslov_rating{
     display: flex;
@@ -132,4 +137,10 @@
     display: flex;
     flex-direction: column;
     gap:10px
+}
+.modal-review{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }

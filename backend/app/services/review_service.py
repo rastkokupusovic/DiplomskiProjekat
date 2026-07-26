@@ -76,7 +76,7 @@ async def get_reviews_by_book(book_id:UUID,session):
         record = await result.data()
 
         if not record:
-            return None
+            return []
         
         for r in record:
              list_of_reviews.append({

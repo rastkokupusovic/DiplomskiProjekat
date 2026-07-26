@@ -30,5 +30,5 @@ export class Statistic implements OnInit {
         })
    }   
 }
-
+  
   }

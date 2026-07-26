@@ -2,13 +2,14 @@
   
     background-color: antiquewhite;
     border-radius: 25px;
-     width: 350px;
-    height: 50px;
+    width: 320px;
+    height: 45px;
+    
      
 }
 .input_klasa{
-    width: 350px;
-    height: 300px;
+    width: 320px;
+    height: 220px;
     border-radius: 25px;
 }
 
@@ -19,18 +20,22 @@
     flex-direction: column;    
     justify-content:space-between ;
     align-items: center;
-    width: 400px;
-    height: 350px;
-    
-   
+    width: 100%;
+    max-width: 360px;
+    height: 100%;
+    max-height: 360px;
+    border-radius: 50px;
+   gap:10px
 }
 .input{
-    width: 350px;
-    height: 100px;
+    resize: none;
+    width: 320px;
+    height: 80px;
 
 }
 .dugme{
-    width: 400px;
+    width: 300px;
+    height: 40px;
     margin-bottom: 10px;
     border-radius: 200px;
 }
@@ -38,5 +43,20 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-      width: 100%;
+      width: 90%;
+}
+.iks{
+    cursor: pointer;
+    margin-left:auto;
+}
+.dugme:hover{
+    opacity: 0.7;
+}
+.naslov{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.knjiga{
+    color: bisque;
 }

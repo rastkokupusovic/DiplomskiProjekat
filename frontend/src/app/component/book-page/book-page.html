@@ -55,21 +55,27 @@
                 <div class="your_status"><div>Your Status<div>{{status()?.status}}</div></div>
             </div>
         </div>
+         
         <div class="buttons">
         <div *ngIf="status()?.status==`done`">
                     <button (click)="createReviewModel()" class="button">Give a review</button>
                 </div>
-                <div>
+                <div *ngIf="status()?.status!=`done`">
                     <button class="button" (click)="changeStatusToDone()">to done</button>
                 </div>
-                   <div>
+                   <div *ngIf="status()?.status!=`done`">
                     <button class="button" (click)="changeStatusToPlanning()">planning</button>
                 </div>
-                   <div>
+                   <div *ngIf="status()?.status!=`done`">
                     <button class="button" (click)="changeStatusToReading()">reading</button>
                 </div>
                 </div>
-        <div *ngIf="reviewModel==true">
-                <app-create-review [bookId]="book()!.id"></app-create-review>
+    
+</div>
+</div>
+<div class="modal-review">
+       <div *ngIf="reviewModel==true">
+                <app-create-review (closePopUp)="reviewModel=false"  [bookName]="book()!.name"  [bookId]="book()!.id" (reviewCreated)="addInList($event)"></app-create-review>
         </div>
+
 </div>

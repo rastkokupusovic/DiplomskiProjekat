@@ -15,6 +15,8 @@ export class CreateReview implements OnInit{
   model:boolean=false
   @Output() closePopUp =new EventEmitter
   @Input() bookId!:string | null
+  @Output() reviewCreated = new EventEmitter
+  @Input() bookName!:string | null
   constructor(private userService:User){
 
   }
@@ -27,6 +29,7 @@ export class CreateReview implements OnInit{
         if (token != null ){
           this.userService.createReview(this.bookId!,this.rate,this.description,token).subscribe(res=>{
             console.log("Izvrseno je",res)
+            this.reviewCreated.emit(res)
           })
         }
   

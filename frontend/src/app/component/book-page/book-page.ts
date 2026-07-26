@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, Output, signal } from '@angular/core';
 import { BookService } from '../../service/book.service';
 import { ActivatedRoute } from '@angular/router';
 import { BookModel, BookStatus, ChangeStatus } from '../../models/book';
@@ -20,16 +20,22 @@ export class BookPage  implements OnInit{
   }
   bookId!:string | null
   book= signal<BookModel | null>(null)
-  listReviews=signal<ReviewResponse[] | null>(null)
+  listReviews=signal<ReviewResponse[] | []>([])
   review=signal<ReviewResponse | null>(null)
   status=signal<BookStatus | null>(null)
   reviewModel:boolean=false
+  
   status_to_done=signal<ChangeStatus | null>(null)
   ngOnInit(): void {
       this.getBookInformation()
       this.getBookReviews()
       this.getReviewByUser()
       this.getStatusByUser()
+  }
+  addInList(review:ReviewResponse){
+
+      this.listReviews.update(currentReviews=>[review,...currentReviews]);
+   
   }
   getBookInformation(){
 

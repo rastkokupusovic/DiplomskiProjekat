@@ -2,6 +2,18 @@
     <div class="name" (click)="goToFeed()">
        Ime sajta
     </div>
+    <div class="home_books">
+
+      <div (click)="goToFeed()">
+        Home
+        
+       <hr class="linija" *ngIf="isFeed==true">
+      </div>
+      <div (click)="goToBooks()">
+        Books
+          <hr class="linija" *ngIf="isBookPage==true">
+      </div>
+    </div>
     <div class="slika_more">
 
          <div class="more" *ngIf="userOptions == true">

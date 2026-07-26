@@ -13,7 +13,10 @@ import { User } from '../../service/user';
 export class Navbar implements OnInit{
 ngOnInit(): void {
   this.isLoggedIn()
+
 }
+currentUrl:string=""
+
 isLogged:boolean=false
   constructor(private router:Router,private userService:User){
 
@@ -62,5 +65,16 @@ openBooksPage(){
     this.isLogged=this.userService.isLogged()
     console.log(this.isLogged)
    }
+   goToBooks(){
+     this.router.navigate(['/books'])
+     
+   }
+  get isBookPage(){
+  return this.router.url === '/books';
+}
 
+   get isFeed(){
+  return this.router.url === '/feed';
+}
+  
 } 

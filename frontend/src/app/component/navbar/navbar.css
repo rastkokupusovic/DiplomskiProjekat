@@ -3,7 +3,8 @@
     background-color:#f1f0f0;
     flex-direction: row;
     justify-content: space-between;
-    height: 50px
+    height: 50px;
+    align-items: center;
 }
 .more{
     display: flex;
@@ -15,4 +16,11 @@
 .slika_more{
     display: flex;
     flex-direction: row;
+}
+.home_books{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+   
+
 }
