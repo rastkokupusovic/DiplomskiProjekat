@@ -4,7 +4,7 @@
     <div class="komentar" *ngFor="let comment of list_comments()">
 
           <div class="glavni_kom">
-           <div class="photo_username"><div class="photo">{{comment.user_photo}}</div><div>{{comment.username}}</div></div>
+           <div class="photo_username"><div class="photo"></div><div>{{comment.username}}</div></div>
            <div class="tekst">{{comment.text}}</div> 
               <div (click)="likeComment(comment.main_comment_id)"> 👍  ({{comment.number_of_likes}})</div> 
             <div class="more" (click)="viewMore(comment.main_comment_id)" *ngIf="comment.comments.length!=0" > {{currentCommentId==comment.main_comment_id ? '' : 'view more'}}</div>

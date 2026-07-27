@@ -42,7 +42,11 @@
 
 }
 .photo{
-    border-radius: 1px;
+    border-radius: 7.5px;
+    height: 15px;
+    width: 15px;
+
+
     background-color: black;
 }
 .kom{

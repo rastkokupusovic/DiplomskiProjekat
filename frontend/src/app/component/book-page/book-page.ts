@@ -7,10 +7,11 @@ import { ReviewResponse } from '../../models/reviews';
 import { User } from '../../service/user';
 import { CreateReview } from '../create-review/create-review';
 import { HighestRating } from '../highest-rating/highest-rating';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-book-page',
-  imports: [CommonModule,CreateReview],
+  imports: [CommonModule,CreateReview,FormsModule],
   templateUrl: './book-page.html',
   styleUrl: './book-page.css',
 })
@@ -24,7 +25,8 @@ export class BookPage  implements OnInit{
   review=signal<ReviewResponse | null>(null)
   status=signal<BookStatus | null>(null)
   reviewModel:boolean=false
-  
+  rate:number=10
+  rates:number[]=[1,2,3,4,5,6,7,8,9,10]
   status_to_done=signal<ChangeStatus | null>(null)
   ngOnInit(): void {
       this.getBookInformation()
@@ -35,8 +37,10 @@ export class BookPage  implements OnInit{
   addInList(review:ReviewResponse){
 
       this.listReviews.update(currentReviews=>[review,...currentReviews]);
-   
-  }
+      this.getBookReviews()
+         this.getReviewByUser()
+       this.getBookInformation()
+      }
   getBookInformation(){
 
       this.bookId=this.route.snapshot.paramMap.get('bookId')    
@@ -50,6 +54,7 @@ export class BookPage  implements OnInit{
       this.bookId=this.route.snapshot.paramMap.get('bookId')
       return this.bookService.getReviewsByBookId(this.bookId!).subscribe(res=>{
             this.listReviews.set(res)
+            console.log(res)
       })
   }
   getReviewByUser(){
@@ -102,6 +107,18 @@ export class BookPage  implements OnInit{
           this.userService.changeStatusOfBookToReading(this.bookId!,token).subscribe(res=>{
              this.status_to_done.set(res)
                  this.getStatusByUser()
+          })
+        }
+  }
+  filterByRateReview(){
+      this.bookId=this.route.snapshot.paramMap.get('bookId')
+       const token = localStorage.getItem("access_token")
+       if (token != null ){
+          this.bookService.getReviewByRating(this.rate!,this.bookId!,token).subscribe(res=>{
+                 this.listReviews.set(res)
+                 console.log("ispisi")
+                 console.log(this.listReviews)
+              
           })
         }
   }

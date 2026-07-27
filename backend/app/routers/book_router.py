@@ -3,7 +3,7 @@ from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
 from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres,popular_books,books_with_best_rating,popular_authors
-from app.services.review_service import get_reviews_by_book
+from app.services.review_service import get_reviews_by_book,getReviewByRate
 from app.db.db import db
 from app.auth.auth import get_current_user
 router= APIRouter(prefix="/books",tags=["books"])
@@ -54,3 +54,6 @@ async def books_with_best_rating1(session=Depends(db.get_session),current_user=D
 @router.get("/popular_authors")
 async def get_popular_authors(session=Depends(db.get_session),current_user=Depends(get_current_user)):
       return await popular_authors(session)
+@router.get("/get_reviews_by_rating")
+async def get_review_by_rating(rate:int | None,bookId:UUID,session=Depends(db.session),current_user=Depends(get_current_user)):
+      return await getReviewByRate(rate,bookId,session)

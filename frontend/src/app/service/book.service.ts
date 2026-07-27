@@ -48,5 +48,11 @@ export class BookService {
       })
       return this.http.get<PopularAuthorsModel[]>(this.apiBook+`/popular_authors`,{headers})
     }
+    getReviewByRating(rate:number,bookId:string,token:string){
+       const headers = new HttpHeaders({
+        'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_rating?rate=${rate}&bookId=${bookId}`,{headers})
+    }
     }
   

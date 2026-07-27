@@ -36,16 +36,36 @@
     </div>
         <div class="dole">
             <div class="podnaslov">Reviews</div>
-     <div class="all_reviews" *ngFor="let review of listReviews()">
+     
+        <div class="filter">
+             <select [(ngModel)]="rate">
+
+               <option *ngFor="let r of rates" [ngValue]="r">
+                    {{r}}
+                 </option>
+            </select>
+   
+        <div>
+            <button (click)=" filterByRateReview()">Filter</button>
+        </div>
+             </div>
+        <div class="all_reviews" *ngFor="let review of listReviews()">
             
         
         <div class = "review">
                     
-                    <div class="informacije">
-                    <div class="username"><div>User:</div>{{review.username}}</div>
-                    <div class="rate"><div>Rate:</div>{{review.rate}}/10</div>
-                    <div class="description"><div>Description:</div>{{review.description}}</div>
+                     <div class="user_photo_username_rate">
+                        <div class="user_photo"></div>
+                    
+                    <div class="username">{{review.username}}</div>
+                    <div class="rate">{{review.rate}}/10</div>
+                      <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
                     </div>
+                    <div class="informacije">
+                   
+                    <div class="description">{{review.description}}</div>
+                    </div>
+                  
                 </div>
         </div>
         </div>

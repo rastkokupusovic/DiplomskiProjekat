@@ -30,6 +30,7 @@ export class CreateReview implements OnInit{
           this.userService.createReview(this.bookId!,this.rate,this.description,token).subscribe(res=>{
             console.log("Izvrseno je",res)
             this.reviewCreated.emit(res)
+            this.closePopUp.emit()
           })
         }
   

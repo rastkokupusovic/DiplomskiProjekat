@@ -13,12 +13,18 @@
                 <div><input type="number" placeholder="rate" required min="1" [(ngModel)]="rate"></div>
 
                <div>
-                <textarea   type="text" placeholder="description..." class="input" [(ngModel)]="description"></textarea>
-               </div> 
+                <textarea   type="text" placeholder="review..." class="input" [(ngModel)]="description"></textarea>
+                <div class="minimum_text">
+                      Minimum 200 char.  
+                </div>
+        </div> 
+                   
                <div>
                  <button class="dugme" (click)="newReview()">
                         create review
                 </button>
+            
+                
                </div>
               
          

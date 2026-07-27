@@ -3,6 +3,9 @@ import { NumberSymbol } from "@angular/common";
 export interface ReviewResponse{
     id:string
     username:string,
+    photo:string,
+    user_id:string,
+    time_of_post:string,
     rate:number,
     description:string
     name:string

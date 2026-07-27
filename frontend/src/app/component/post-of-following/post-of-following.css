@@ -88,3 +88,9 @@
 .text_post{
     overflow-wrap:anywhere;
 }
+.photo{
+    height: 20px;
+    width: 20px;
+    border-radius: 10px;
+    background-color: black;
+}
