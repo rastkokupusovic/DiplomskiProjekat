@@ -13,18 +13,33 @@
         Books
           <hr class="linija" *ngIf="isBookPage==true">
       </div>
+      <div>
+
+
+    <input placeholder="search" [(ngModel)]="full_name">
+    <button (click)="searchUser()">search</button>
+    <div class="search">
+         <div *ngFor="let u of listUsers()" class="userSearch">
+          <div class="slika"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
+        </div>
+    </div>
+   
+</div>
+
+    </div>
+    <div>
     </div>
     <div class="slika_more">
 
+        
+         <div  class = "slika"(click)="userOptionsModal()">
+           slika
+         </div>
          <div class="more" *ngIf="userOptions == true">
                 <div class="profile" (click)="goToProfile()">Profile</div>
                 <div class="settings" (click)="goToSettings()">Settings</div>
                 <div class="logout" (click)="logout()">logout</div>
          </div>
-         <div (click)="userOptionsModal()">
-           slika
-         </div>
-        
     </div>
 
 </div>

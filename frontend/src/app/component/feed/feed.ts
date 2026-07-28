@@ -38,6 +38,8 @@ export class Feed  implements OnInit{
     createModelPost(){
       if (this.createPostModel===false){
             this.createPostModel=true
+      }else{
+        this.createPostModel=false
       }
 
   } 

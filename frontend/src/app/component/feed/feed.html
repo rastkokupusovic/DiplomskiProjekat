@@ -6,11 +6,11 @@
 
     <div class="sredina">
             <div class="gornji_deo">
-                     <input class="input_klasa" type="text" placeholder="Type..."(click)="createModelPost()">
+                     <input class="input_klasa"  readonly type="text" placeholder="Type..."(click)="createModelPost()">
             </div>
             
             <div class="pisi_objavu">
-                 <div *ngIf="createPostModel==true">
+                 <div *ngIf="createPostModel==true" class="post_write">
             <app-create-post (closePopUp)="createPostModel=false"></app-create-post>
                 </div> 
             </div>

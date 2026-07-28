@@ -57,7 +57,7 @@
                      <div class="user_photo_username_rate">
                         <div class="user_photo"></div>
                     
-                    <div class="username">{{review.username}}</div>
+                    <div class="username" (click)="goToProfile(review.user_id)">{{review.username}}</div>
                     <div class="rate">{{review.rate}}/10</div>
                       <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
                     </div>
@@ -93,9 +93,9 @@
     
 </div>
 </div>
-<div class="modal-review">
-       <div *ngIf="reviewModel==true">
+<div class="modal-review" *ngIf="reviewModel==true">
+       
                 <app-create-review (closePopUp)="reviewModel=false"  [bookName]="book()!.name"  [bookId]="book()!.id" (reviewCreated)="addInList($event)"></app-create-review>
         </div>
 
-</div>
+

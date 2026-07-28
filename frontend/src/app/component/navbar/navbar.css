@@ -12,10 +12,16 @@
     background-color: rgb(234, 237, 240);
     gap:3px;
     font-size: small;
+    position: absolute;
+    top:100%;
+    left:0;
 }
 .slika_more{
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    margin-right: 10px;  
 }
 .home_books{
     display: flex;
@@ -23,4 +29,23 @@
     gap:10px;
    
 
+}
+.slika{
+    height: 20px;
+    width: 20px;
+    border-radius: 10px;
+    background-color: black;
+  
+}
+.search{
+    display: flex;
+    border: 1px solid  #c9c1c1;
+    flex-direction: column;
+    background-color: white;
+    gap:10px
+}
+.userSearch{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
 }

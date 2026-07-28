@@ -32,7 +32,7 @@
         </div>
         <div class="napisi_komentar">
       <div>
-        <input  (click)="createModelComment(post.id)" type="text" placeholder="Add a comment..." class="komentar_napisi">
+        <input  (click)="createModelComment(post.id)" readonly  type="text" placeholder="Add a comment..." class="komentar_napisi">
       </div>
     </div>
         
@@ -44,16 +44,6 @@
                 </div>
 
         </div>
-        <div *ngIf="createCommentModel==true" >
-            <div *ngIf="current_post3==post.id">
-            <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="post.id"> </app-create-comment>
-            </div>
-        </div>
-
-
-
-
-
 
     </div>
     <div>
@@ -69,3 +59,10 @@
 </div>
 
 </div>
+</div>
+
+<div *ngIf="createCommentModel==true" class="createComment">
+            <div>
+            <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="current_post3"> </app-create-comment>
+            </div>
+        </div>

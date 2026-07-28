@@ -1,6 +1,6 @@
 import { Component, OnInit, Output, signal } from '@angular/core';
 import { BookService } from '../../service/book.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BookModel, BookStatus, ChangeStatus } from '../../models/book';
 import { CommonModule } from '@angular/common';
 import { ReviewResponse } from '../../models/reviews';
@@ -16,7 +16,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './book-page.css',
 })
 export class BookPage  implements OnInit{
-  constructor(private bookService:BookService,private route:ActivatedRoute,private userService:User){
+  constructor(private bookService:BookService,private route:ActivatedRoute,private userService:User,private router:Router){
 
   }
   bookId!:string | null
@@ -80,6 +80,9 @@ export class BookPage  implements OnInit{
   createReviewModel(){
       this.reviewModel=true
   }
+  closeReviewModel(){
+    this.reviewModel=false
+  }
   changeStatusToDone(){
        const token = localStorage.getItem("access_token")
 
@@ -121,5 +124,8 @@ export class BookPage  implements OnInit{
               
           })
         }
+  }
+  goToProfile(user_id:string){
+    this.router.navigate([`/profile/${user_id}`])
   }
 }

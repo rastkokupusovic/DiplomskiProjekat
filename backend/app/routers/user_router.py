@@ -36,7 +36,8 @@ from app.services.user_service import (
     is_user_active,
     activation,
     following_of_follower,
-    top_readers
+    top_readers,
+    searchUser
 
     
 )
@@ -241,3 +242,6 @@ async def mutuals(current_user=Depends(get_current_user),session=Depends(db.get_
 @router.get("/top_readers_books")
 async def top_readers_books(session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return await top_readers(session)
+@router.get("/search_user")
+async def search_user(full_name:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+       return await searchUser(full_name,session)

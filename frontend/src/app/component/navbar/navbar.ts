@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Book } from '../book/book';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { User } from '../../service/user';
+import { UserModel } from '../../models/user';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-navbar',
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
@@ -15,6 +17,8 @@ ngOnInit(): void {
   this.isLoggedIn()
 
 }
+full_name:string = ""
+listUsers=signal<UserModel[] | []>([])
 currentUrl:string=""
 
 isLogged:boolean=false
@@ -60,6 +64,7 @@ openBooksPage(){
     logout(){
       localStorage.clear()
       this.router.navigate(['/login'])
+      this.userOptions=false
     }
     isLoggedIn(){
     this.isLogged=this.userService.isLogged()
@@ -76,5 +81,18 @@ openBooksPage(){
    get isFeed(){
   return this.router.url === '/feed';
 }
-  
+  searchUser(){
+      const token = localStorage.getItem("access_token")
+      
+        if (token != null ){
+          this.userService.searchUsers(this.full_name,token).subscribe(rs=>{
+              this.listUsers.set(rs)
+              console.log(rs)
+          })
+        
+        }
+    }
+     goToOtherProfile(id:string){
+       this.router.navigate([`/profile/${id}`])    
+  }
 } 

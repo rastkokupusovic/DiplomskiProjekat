@@ -625,3 +625,29 @@ async def following_of_follower(current_user,session):
                 })
         return list_mutuals
 
+async def searchUser(full_name:str,session):
+        result = await session.run(
+
+                """
+                MATCH(u:User)
+                WHERE toLower(u.first_name + " " + u.last_name) STARTS WITH $full_name or
+                toLower(u.last_name) STARTS WITH $full_name or
+                toLower(u.first_name) STARTS WITH $full_name
+                RETURN u.id as id,u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio,u.role as role
+                """,
+                full_name=full_name
+        )
+        user_list = []
+        record = await result.data()
+        for r in record:
+                user_list.append({
+                        "id":r["id"],
+                        "first_name": r["first_name"],
+                        "last_name": r["last_name"],
+                        "username": r["username"],
+                        "gmail": r["gmail"],
+                        "birth_date": r["birth_date"],
+                        "photo": r["photo"],
+                        "role":r["role"],
+                        "bio": r["bio"]})
+        return user_list

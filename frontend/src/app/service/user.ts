@@ -232,7 +232,17 @@ export class User {
       }
       return false
     }
+    
+    searchUsers(full_name:string,token:string){
+        const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<UserModel[]>(this.apiUser+`/search_user?full_name=${full_name}`,{headers})
     }
+  
+  
+  
+  }
   
 
 
