@@ -471,7 +471,7 @@ async def unlike_comment(user_id:UUID,comment_id:UUID,session):
         record = await result.single()
 
         return {
-                "username":record["username"]
+                "deleted"
         }
 async def status_of_book_byUser(book_id:UUID,user_id:UUID,session):
        

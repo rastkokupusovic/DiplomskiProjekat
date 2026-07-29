@@ -19,7 +19,7 @@ export class PostOfFollowing implements OnInit{
   constructor(private userService:User,private postService:PostService,private router:Router){
 
   }
-
+ 
   number_of_comments=signal<NumberofCommenets | null>(null)
   ngOnInit(): void {
     this.getPosts()
@@ -46,7 +46,7 @@ export class PostOfFollowing implements OnInit{
    likePost(id:string | null){
     const token = localStorage.getItem("access_token")
 
-     if (token != null ){
+     if (token != null){
             this.userService.likePost(id!,token).subscribe(res=>{
                         this.list_posts.set(res)
                         console.log(res)
@@ -58,6 +58,22 @@ export class PostOfFollowing implements OnInit{
    
   
       }
+    unlikePost(id:string | null){
+    const token = localStorage.getItem("access_token")
+
+     if (token != null){
+            this.userService.unlikePost(id!,token).subscribe(res=>{
+
+                        this.getPosts()
+            })
+
+        
+        }
+   
+  
+      }
+  
+     
   
   getCommentsByPost(postId:string | null){
     this.current_post=postId
@@ -78,6 +94,7 @@ export class PostOfFollowing implements OnInit{
             this.createCommentModel=true
       }
 
-  }    
+  }
+  
 }
 

@@ -1,26 +1,24 @@
+
+
 .sve{
     display: flex;
     gap: 20px;
     justify-content: center;
-    height: 100%;
-   
+    min-height: 100vh;
     align-items: center;
+    
    
 }
 .username_password{
     display: flex;
-    width: 90px;
-    margin-top: 10px;
-    flex-direction: column;
-    gap:10px;
-    padding-left: 9px;
-    background-color: gray;
+  flex-direction: column;
+  gap:10px;
+  width: 100%;
 }
 .div_dugmeta{
-    margin-top: 10px;
     display: flex;
     justify-content: space-between;
-    padding-left:115px;   
+    width: 100%;
 }
 .username_password_dugme{
         
@@ -28,7 +26,20 @@
         
         flex-direction: column;
         background-color: gray;
+        align-items:  center;
         width: 300px;
-        height: 600px
-    
+        height: 400px;
+        padding: 20px;
+        border-radius: 10px;
+        gap:20px;
+        justify-content: center;
+}
+.input{
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+}
+.dugme{
+    width: 100%;
+    border-radius:5px;
 }

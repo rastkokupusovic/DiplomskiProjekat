@@ -72,14 +72,14 @@ async def following_user_posts(user_id:UUID,session):
             MATCH (u2)-[:CREATE_POST]->(p:Post)
 
             OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
-
+            OPTIONAL MATCH (u)-[l:LIKE_POST]->(p)
             OPTIONAL MATCH (p)<-[:COMMENT_TO]-(c:Comment)
             OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
 
             WITH 
-            u2,p,COUNT(DISTINCT lp) AS number_of_likes,(COUNT(DISTINCT c) + COUNT(DISTINCT c2)) AS total_comments
+            u2,p,COUNT(DISTINCT lp) AS number_of_likes,(COUNT(DISTINCT c) + COUNT(DISTINCT c2)) AS total_comments, l is not NULL as isLiked
             WHERE u2.is_active = true
-            RETURN u2.id as user_id,u2.username AS username,u2.photo AS user_photo,p.text_post AS text_post,p.photo AS photo,p.time_of_posting AS time_of_posting,p.id AS id,number_of_likes,total_comments
+            RETURN u2.id as user_id,u2.username AS username,u2.photo AS user_photo,p.text_post AS text_post,p.photo AS photo,p.time_of_posting AS time_of_posting,p.id AS id,number_of_likes,total_comments,isLiked
             ORDER BY p.time_of_posting DESC
             """,
           user_id=str(user_id)
@@ -95,7 +95,8 @@ async def following_user_posts(user_id:UUID,session):
                     "time_of_posting":r["time_of_posting"],
                     "number_of_likes":r["number_of_likes"],
                     "number_of_comments":r['total_comments'],
-                    "user_id":r["user_id"]
+                    "user_id":r["user_id"],
+                    "isLiked":r['isLiked']
     
             })
         return posts
@@ -180,7 +181,7 @@ async def unlike_post(user_id:UUID,post_id:UUID,session):
             user_id=str(user_id),
             post_id=str(post_id)
       )
-      return result
+      return {'deleted'}
 async def count_likes(post_id:UUID,session):
         result = await session.run(
                 """
@@ -252,21 +253,27 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
             "comment_photo":record["photo"]
       }
 
-async def read_comments_for_post(post_id:UUID,session):
+async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
             result = await session.run(
             """
                 MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
                 OPTIONAL MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
-                OPTIONAL MATCH (u)-[lc:LIKE_COMMENT]->(c)
-                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes
+                OPTIONAL MATCH (:User)-[lc:LIKE_COMMENT]->(c)
+                OPTIONAL MATCH (current_user:User{id:$user_id})-[lk:LIKE_COMMENT]->(c)
+                
+                OPTIONAL MATCH(u2)-[lc2:LIKE_COMMENT]->(c2)
+                OPTIONAL MATCH (current_user)-[lk2:LIKE_COMMENT]->(c2)
+
+                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,COUNT(DISTINCT lc2) as comment_number_of_likes,lk2 IS NOT NULL AS comment_isLiked
                 ORDER BY c2.time_of_posting ASC
-                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo} END)  as list_of_comments,number_of_likes
+                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked} END)  as list_of_comments,number_of_likes,isLiked
                
-                WITH c, u, list_of_comments,number_of_likes
+                WITH c, u, list_of_comments,number_of_likes,isLiked
                 ORDER BY c.time_of_posting DESC
-                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments,number_of_likes
+                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments,number_of_likes,isLiked
             """,
-            post_id=str(post_id)
+            post_id=str(post_id),
+            user_id=str(user_id)
       )
             record= await result.data()
 
@@ -279,7 +286,8 @@ async def read_comments_for_post(post_id:UUID,session):
             "time": r["main_comment_time_of_posting"],
             "username": r["username"],
             "user_photo": r["photo"],
-             "number_of_likes":r["number_of_likes"],
+            "number_of_likes":r["number_of_likes"],
+            "isLiked":r['isLiked'],
         "comments": [
             {
                 "comment_id":c["comment_id"],
@@ -287,7 +295,8 @@ async def read_comments_for_post(post_id:UUID,session):
                 "time": c["time_of_posting"],
                 "username": c["username"],
                 "photo": c["photo"],
-                 "number_of_likes":r["number_of_likes"]
+                 "number_of_likes":c["number_of_likes"],
+                 "isLiked":c["isLiked"]
             }
             for c in r["list_of_comments"]
         ]

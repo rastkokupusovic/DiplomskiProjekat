@@ -79,11 +79,17 @@ export class User {
     });
     return this.http.post<PostModel[]>(this.apiUser+`/like_post?post_id=${postId}`,{},{headers})
   }
+  unlikePost(postId:string,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.delete<PostModel[]>(this.apiUser+`/unlike_post?post_id=${postId}`,{headers})
+  }
     liked(postId:string,token:string){
        const headers = new HttpHeaders({
       'Authorization':`Bearer ${token}`
     });
-    return this.http.get<LikedModel>(this.apiLogin+`/is_liked?post_id=${postId}`,{headers})
+    return this.http.get<LikedModel>(this.apiUser+`/is_liked?post_id=${postId}`,{headers})
   }
     getStatusOfBooks(userId:string,token:string){
         const headers = new HttpHeaders({
@@ -117,12 +123,27 @@ export class User {
     });
     return this.http.post<CommentModel>(this.apiUser+`/like_comment?comment_id=${comment_id}`,{},{headers})
   }
+     unlikeComment(comment_id:string | null,token:string){
+    const headers = new HttpHeaders({
+      'Authorization':`Bearer ${token}`
+    });
+    return this.http.delete<CommentModel>(this.apiUser+`/unlike_comment?comment_id=${comment_id}`,{headers})
+  }
+
+  
   createComment(text_com:string,photo:string | null,post_id:string,token:string){
       const headers  =new HttpHeaders({
          'Authorization':`Bearer ${token}`
       })
       return this.http.post<CreateComment>(this.apiUser+`/post_comment_to_post?post_id=${post_id}`,{text_com,photo},{headers})
 }
+    createCommentToComment(text_com:string,photo:string | null,comment_id:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.post<CreateComment>(this.apiUser+`/post_comment_to_comment?comment_id=${comment_id}`,{text_com,photo},{headers})
+}
+
   get_review_by_book_user(book_id:string,token:string){
       const headers  =new HttpHeaders({
          'Authorization':`Bearer ${token}`

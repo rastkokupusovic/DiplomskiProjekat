@@ -84,7 +84,7 @@ openBooksPage(){
   searchUser(){
       const token = localStorage.getItem("access_token")
       
-        if (token != null ){
+        if (token != null && this.full_name!=''){
           this.userService.searchUsers(this.full_name,token).subscribe(rs=>{
               this.listUsers.set(rs)
               console.log(rs)

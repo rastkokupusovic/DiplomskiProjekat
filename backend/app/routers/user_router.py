@@ -177,8 +177,8 @@ async def create_comment_to_c(comment:CreateComment,comment_id:UUID,current_user
               "comment":await create_comment_to_comment(current_user,comment.text_com,comment.photo,comment_id,session)
        }
 @router.get("/get_comments_for_post")
-async def get_comments(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-       return  await read_comments_for_post(post_id,session)
+async def ents(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+       return  await read_comments_for_post(post_id,current_user,session)
        
 @router.post("/like_comment")
 async def likeComment(comment_id:UUID,user_id=Depends(get_current_user),session=Depends(db.get_session)):
@@ -211,7 +211,7 @@ async def DeleteCommentByAdmin(comment_id:UUID,current_role = Depends(get_admin)
        }
 @router.get("/is_liked")
 async def post_liked(post_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-       return await post_liked_by_user(current_user,post_id,session)
+       return {"status":await  post_liked_by_user(current_user,post_id,session)}
 @router.get("/get_review_by_book")
 async def get_review_by_book_user(book_id:UUID,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await  get_reviews_by_user_for_one_book(current_user,book_id,session)

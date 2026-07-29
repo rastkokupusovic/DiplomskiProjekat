@@ -66,7 +66,8 @@ export interface PostModel{
     time_of_posting:string,
     number_of_likes:number,
     number_of_comments:number,
-    user_id:string
+    user_id:string,
+    isLiked:boolean
 
 
 }

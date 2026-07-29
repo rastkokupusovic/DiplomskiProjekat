@@ -76,3 +76,42 @@
 .showLess{
     font-size: 11px;
 }
+.crvena{
+    color: red;
+    
+    
+}
+.bela{
+    color: grey;
+}
+.komentar2{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:5px
+}
+.lajk_broj{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:5px
+}
+.more_reply{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+     font-size: 11px
+}
+.createComment {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+}

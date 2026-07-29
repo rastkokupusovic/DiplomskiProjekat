@@ -37,15 +37,35 @@
     background-color: black;
   
 }
-.search{
+.search_prikaz{
     display: flex;
     border: 1px solid  #c9c1c1;
+    top:100%;
+    left: 0;
+    width: 100%;
     flex-direction: column;
     background-color: white;
-    gap:10px
+    gap:10px;
+    position: absolute;
 }
 .userSearch{
     display: flex;
     flex-direction: row;
     gap: 5px;
+}
+.search{
+    display: flex;
+    position: relative;
+    gap: 10px;
+}
+.desno{
+    display: flex;
+    flex-direction: row;
+    gap:25px;
+    margin-right: 15px;
+}
+.input{
+    width: 180px;
+    border-radius: 90px;
+    padding: 2px;
 }

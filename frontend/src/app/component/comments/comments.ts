@@ -1,12 +1,13 @@
-import { Component, Input, OnInit, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
 import { ActivatedRoute, OutletContext } from '@angular/router';
 import { User } from '../../service/user';
 import { Comment } from '../../models/comment';
 import { CommonModule } from '@angular/common';
+import { CreateComment } from '../create-comment/create-comment';
 
 @Component({
   selector: 'app-comments',
-  imports: [CommonModule],
+  imports: [CommonModule,CreateComment],
   templateUrl: './comments.html',
   styleUrl: './comments.css',
 })
@@ -16,13 +17,25 @@ export class Comments implements OnInit {
   }
  
   @Input() postId!:string | null
-  list_comments=signal<Comment[] | null>(null)
+  
+  list_comments=signal<Comment[] | []>([])
   view:boolean=false
   currentCommentId!:string | null
+  currentComment!:string | null
+  createCommentModel:boolean=false
+  replyCommentId!:string | null
+  @Output() addedComment=new EventEmitter
   ngOnInit(): void {
       this.getCommentsByPost()
           }
 
+
+  add_comment(comment:Comment){
+    this.list_comments.update(current=>[comment,...current])
+     this.getCommentsByPost()
+    this.addedComment.emit()
+     
+  }
   getCommentsByPost(){
         const token = localStorage.getItem("access_token")
         console.log("iz komentara"+this.postId)
@@ -51,5 +64,29 @@ export class Comments implements OnInit {
         })
       }
     }
+     unlikeComment(id:string | null){
+    const token = localStorage.getItem("access_token")
+
+     if (token != null){
+            this.userService.unlikeComment(id!,token).subscribe(res=>{
+
+                        this.getCommentsByPost()
+            })
+
+        
+        }
+   
+  
+      }
+      createModelComment(comment_id:string | null){
+         this.replyCommentId=comment_id
+         console.log(this.replyCommentId)
+      if (this.createCommentModel===false){
+            this.createCommentModel=true
+      }else{
+        this.createCommentModel=false
+      }
+
+  }    
     }    
 

@@ -24,10 +24,11 @@
     
         <div class="kom_lajk_napisi">
            <div class="kom_lajk">
-            <div (click)="likePost(post.id)"> 👍 ({{post.number_of_likes}}) </div> 
-       
+            <div class="lajk_broj">
+            <div (click)="post.isLiked? unlikePost(post.id):likePost(post.id)" class="like"  [ngClass]="post.isLiked? 'crvena' : 'bela'"> ❤ </div><div class="broj_lajkova">({{post.number_of_likes}})</div> 
+                       </div>
            <div class="komentar" (click)="getCommentsByPost(post.id)">
-            💬  ({{post.number_of_comments}})
+            <div>💬</div> <div>({{post.number_of_comments}})</div>
            </div> 
         </div>
         <div class="napisi_komentar">
@@ -40,7 +41,7 @@
         
         <div *ngIf="show_comments==true">
             <div *ngIf="current_post==post.id">
-            <app-comments  [postId]="post.id"></app-comments>
+            <app-comments  [postId]="post.id" (addedComment)="getPosts()"></app-comments>
                 </div>
 
         </div>
@@ -63,6 +64,6 @@
 
 <div *ngIf="createCommentModel==true" class="createComment">
             <div>
-            <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="current_post3"> </app-create-comment>
+            <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="current_post3" (createdCommentToPost)="getPosts()"> </app-create-comment>
             </div>
         </div>

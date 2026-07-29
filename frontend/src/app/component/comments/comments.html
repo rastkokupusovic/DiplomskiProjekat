@@ -6,18 +6,26 @@
           <div class="glavni_kom">
            <div class="photo_username"><div class="photo"></div><div>{{comment.username}}</div></div>
            <div class="tekst">{{comment.text}}</div> 
-              <div (click)="likeComment(comment.main_comment_id)"> 👍  ({{comment.number_of_likes}})</div> 
-            <div class="more" (click)="viewMore(comment.main_comment_id)" *ngIf="comment.comments.length!=0" > {{currentCommentId==comment.main_comment_id ? '' : 'view more'}}</div>
+              <div class="lajk_broj">
+                <div    (click)="comment.isLiked? unlikeComment(comment.main_comment_id):likeComment(comment.main_comment_id)" [ngClass]="comment.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comment.number_of_likes}})</div> 
+              </div>
+              <div class="more_reply">
+                   <div class="more" (click)="viewMore(comment.main_comment_id)" *ngIf="comment.comments.length!=0" > {{currentCommentId==comment.main_comment_id ? '' : 'view more ('+ comment.comments.length +')'}}</div>
+                    <div class="reply" (click)="createModelComment(comment.main_comment_id)">reply</div>
+                  </div>
             
+         
           </div> 
         
         <div *ngIf="comment.comments.length!=0">
            
                 <div *ngIf="currentCommentId==comment.main_comment_id">
                 <div class="podkomentar"*ngFor="let comments of comment.comments">
-                   <div class="photo_username"><div class="photo">{{comments.photo}}</div><div class="username">{{comments.username}}</div></div>
+                   <div class="photo_username"><div class="photo"></div><div class="username">{{comments.username}}</div></div>
                     <div class="kom">{{comments.text}}</div>
-                       <div (click)="likeComment(comments.comment_id)"> 👍({{comment.number_of_likes}}) </div> 
+                      <div class="lajk_broj">
+                <div    (click)="comments.isLiked? unlikeComment(comments.comment_id):likeComment(comments.comment_id)" [ngClass]="comments.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comments.number_of_likes}})</div> 
+              </div> 
                 </div>
                   <div (click)="viewLess()" class="showLess">
                     Show less
@@ -26,8 +34,14 @@
                 </div>
                 </div>
         </div>
+
         
     </div>
+    <div class="createComment" *ngIf="createCommentModel==true">
+        <div>
+          <app-create-comment (closePopUp)="createCommentModel=false"  [commentId]="replyCommentId" (createdCommentToComment)="add_comment($event)" ></app-create-comment>
+        </div>
 
+    </div>
 
 </div>

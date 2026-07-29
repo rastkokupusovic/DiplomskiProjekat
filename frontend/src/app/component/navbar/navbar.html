@@ -1,4 +1,5 @@
 <div class="navbar" *ngIf="isLogged==true">
+   
     <div class="name" (click)="goToFeed()">
        Ime sajta
     </div>
@@ -13,25 +14,22 @@
         Books
           <hr class="linija" *ngIf="isBookPage==true">
       </div>
-      <div>
+        </div>
+     
 
-
-    <input placeholder="search" [(ngModel)]="full_name">
+  
+    <div class="desno">
+     <div class="search">
+    <input placeholder="search" class="input" [(ngModel)]="full_name">
     <button (click)="searchUser()">search</button>
-    <div class="search">
+    <div class="search_prikaz">
          <div *ngFor="let u of listUsers()" class="userSearch">
           <div class="slika"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
         </div>
     </div>
    
 </div>
-
-    </div>
-    <div>
-    </div>
-    <div class="slika_more">
-
-        
+    <div class="slika_more">  
          <div  class = "slika"(click)="userOptionsModal()">
            slika
          </div>
@@ -43,4 +41,4 @@
     </div>
 
 </div>
-
+</div>
