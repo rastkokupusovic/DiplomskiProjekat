@@ -275,6 +275,15 @@ export class User {
       })
     return this.http.patch<EditPostModel>(this.apiUser+`/edit_post?text_post=${text_post}&photo=${photo}&post_id=${post_id}`,{},{headers})
     }
+
+    editReview(review_id:string,rate:number,description:string,token:string){
+       const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+
+      return this.http.patch<CreateReview>(this.apiUser+`/edit_review?review_id=${review_id}&rate=${rate}&description=${description}`,{},{headers})
+
+    }
   }
   
 

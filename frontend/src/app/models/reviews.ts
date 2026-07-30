@@ -9,6 +9,8 @@ export interface ReviewResponse{
     rate:number,
     description:string
     name:string
+    isEdited:boolean
+    edited_at:string
 }
 export interface CreateReview{
     rate:number,

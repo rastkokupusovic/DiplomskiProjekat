@@ -60,13 +60,28 @@
                     <div class="username" (click)="goToProfile(review.user_id)">{{review.username}}</div>
                     <div class="rate">{{review.rate}}/10</div>
                       <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
+                      <div (click)="moreModel(review.id)">&#8942;</div>
+                            <div *ngIf="moreModelDots==true" class="more">
+                                    <div *ngIf="review.id == current_review">
+                                          
+                                             
+                                                <div class="delete_post" (click)="modelForEditReview(review.id)">Edit</div>
+                            
+                                         
+                                    </div>
+                            </div>
                     </div>
                     <div class="informacije">
                    
                     <div class="description">{{review.description}}</div>
-                    </div>
+                    <div class="isEdited" *ngIf="review.isEdited==true">Edited at {{review.edited_at | date:'yyyy-MM-dd HH:mm'}}</div>
+                </div>
                   
                 </div>
+                <div class="edit-review" *ngIf="modelEdit==true && review_id==review.id">
+    <app-edit-review [review_id]="review_id" (reviewEdited)="getBookReviews()" (closePopUp)="modelEdit=false" (reviewEdited)="  getBookInformation()"></app-edit-review>
+
+</div>
         </div>
         </div>
         </div>
@@ -93,6 +108,8 @@
     
 </div>
 </div>
+
+
 <div class="modal-review" *ngIf="reviewModel==true">
        
                 <app-create-review (closePopUp)="reviewModel=false"  [bookName]="book()!.name"  [bookId]="book()!.id" (reviewCreated)="addInList($event)"></app-create-review>

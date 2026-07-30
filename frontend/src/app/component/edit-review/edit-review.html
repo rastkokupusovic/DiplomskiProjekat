@@ -1,0 +1,35 @@
+<div class="sve">
+        
+        
+                <div class="header_model">
+                     
+                       
+                        <div class="iks"><p (click)="popUpClose()">X</div>
+                        
+                </div>
+                <div class="naslov">
+                       
+                </div>
+                <div><input type="number" placeholder="rate" required min="1" [(ngModel)]="review().rate"></div>
+
+               <div>
+                <textarea   type="text" placeholder="review..." class="input" [(ngModel)]="review().description"></textarea>
+                <div class="minimum_text">
+                      Minimum 200 char.  
+                </div>
+        </div> 
+                   
+               <div>
+                 <button class="dugme" (click)="editReview()">
+                        create review
+                </button>
+            
+                
+               </div>
+              
+         
+      
+
+    </div>
+
+

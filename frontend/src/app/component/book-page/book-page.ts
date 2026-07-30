@@ -8,10 +8,11 @@ import { User } from '../../service/user';
 import { CreateReview } from '../create-review/create-review';
 import { HighestRating } from '../highest-rating/highest-rating';
 import { FormsModule } from '@angular/forms';
+import { EditReview } from '../edit-review/edit-review';
 
 @Component({
   selector: 'app-book-page',
-  imports: [CommonModule,CreateReview,FormsModule],
+  imports: [CommonModule,CreateReview,FormsModule,EditReview],
   templateUrl: './book-page.html',
   styleUrl: './book-page.css',
 })
@@ -26,6 +27,10 @@ export class BookPage  implements OnInit{
   status=signal<BookStatus | null>(null)
   reviewModel:boolean=false
   rate:number=10
+  moreModelDots:boolean=false
+  modelEdit:boolean=false
+  review_id!:string
+  current_review!:string
   rates:number[]=[1,2,3,4,5,6,7,8,9,10]
   status_to_done=signal<ChangeStatus | null>(null)
   ngOnInit(): void {
@@ -128,4 +133,21 @@ export class BookPage  implements OnInit{
   goToProfile(user_id:string){
     this.router.navigate([`/profile/${user_id}`])
   }
+  moreModel(review_id:string){
+        this.current_review=review_id
+        if(this.moreModelDots==false){
+          this.moreModelDots=true
+        }else{
+          this.moreModelDots=false
+        }
+  }
+   modelForEditReview(review_id:string){
+       
+            this.review_id = review_id
+            if(this.modelEdit==false){
+              this.modelEdit=true
+            }else{
+              this.modelEdit=false
+            }
+          }
 }
