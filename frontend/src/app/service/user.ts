@@ -8,6 +8,8 @@ import { CreateReview, ReviewResponse } from '../models/reviews';
 import { Comment, CommentModel, CreateComment } from '../models/comment';
 import { CreatePost } from '../component/create-post/create-post';
 import { Registration } from '../component/registration/registration';
+import { EditPost } from '../component/edit-post/edit-post';
+import { EditPostModel } from '../models/post';
 
 @Injectable({
   providedIn: 'root',
@@ -260,9 +262,19 @@ export class User {
       })
       return this.http.get<UserModel[]>(this.apiUser+`/search_user?full_name=${full_name}`,{headers})
     }
+    deletePost(post_id:string,token:string){
+        const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.delete<PostModel>(this.apiUser+`/delete_post?post_id=${post_id}`,{headers})
+    }
   
-  
-  
+   editPost(text_post:string,photo:string | null,post_id:string,token:string){
+      const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+    return this.http.patch<EditPostModel>(this.apiUser+`/edit_post?text_post=${text_post}&photo=${photo}&post_id=${post_id}`,{},{headers})
+    }
   }
   
 

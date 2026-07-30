@@ -67,8 +67,10 @@ export interface PostModel{
     number_of_likes:number,
     number_of_comments:number,
     user_id:string,
-    isLiked:boolean
-
+    isLiked:boolean,
+    myPost:boolean,
+    edited_at:string | null,
+    isEdited:boolean | null
 
 }
 export interface LikedModel{

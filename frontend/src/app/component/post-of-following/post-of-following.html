@@ -6,7 +6,28 @@
             <div class="photo"></div>
             <div (click)="goToProfile(post.user_id)">{{post.username}}</div>
             </div>
-            <div class="time_of_posting">{{post.time_of_posting   | date:'yyyy-MM-dd HH:mm'}}</div>
+            <div class="time_and_dots">
+                     <div class="time_of_posting">{{post.time_of_posting   | date:'yyyy-MM-dd HH:mm'}}</div>
+                   
+                     <div>
+                          <div (click)="moreModel(post.id)">&#8942;</div>
+                            <div *ngIf="moreModelDots==true" class="more">
+                                    <div *ngIf="post.id == current_post4">
+                                            <div *ngIf="isMyPost(post.user_id)">
+                                                <div class="delete_post" (click)="deletePost(post.id)">Delete</div>
+                                            </div>
+                                             <div *ngIf="isMyPost(post.user_id)">
+                                                <div class="delete_post" (click)="modelForEditPost(post.id)">Edit</div>
+                                            </div>
+                                            <div>
+                                                   <div class="delete_post" (click)="deletePost(post.id)">Report</div>
+                                            </div>
+                                    </div>
+                            </div>
+                        </div>
+                   
+            </div>
+           
 
 
            
@@ -35,6 +56,9 @@
       <div>
         <input  (click)="createModelComment(post.id)" readonly  type="text" placeholder="Add a comment..." class="komentar_napisi">
       </div>
+        <div class="isEdited" *ngIf="post.isEdited==true">
+                                Edited at {{post.edited_at | date:'yyyy-MM-dd HH:mm'}}
+                     </div>
     </div>
         
        
@@ -45,7 +69,9 @@
                 </div>
 
         </div>
-
+        <div *ngIf = "modelEdit==true && post_id==post.id" class="edit-post">
+            <app-edit-post [post_id]="post_id" (editedPost)='getPosts()' (closePopUp)="modelEdit=false"></app-edit-post>
+        </div>
     </div>
     <div>
 

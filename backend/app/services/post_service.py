@@ -13,9 +13,9 @@ async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
     result = await session.run (
         """
         MATCH(u:User{id:$user_id})
-        CREATE(p:Post{id:$id,text_post:$text_post,photo:$photo,time_of_posting:$time_of_posting})
+        CREATE(p:Post{id:$id,text_post:$text_post,photo:$photo,time_of_posting:$time_of_posting,edited_at:null})
         MERGE (u)-[:CREATE_POST]->(p)
-        RETURN u.username as username,u.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting
+        RETURN u.username as username,u.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.edited_at as edited_at
 
         
         """,
@@ -34,10 +34,37 @@ async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
         "user_photo":record["user_photo"],
         "text_post":record["text_post"],
         "photo":record["photo"],
-        "time_of_posting":record["time_of_posting"]
+        "time_of_posting":record["time_of_posting"],
+        "edited_at":record['edited_at']
     }
+async def edit_post(user_id:UUID,text_post:str,photo:str | None,post_id:UUID,session):
+      edited_at=datetime.now().astimezone().isoformat()
+      result = await session.run(
+            """
+            MATCH(u:User{id:$user_id})-[:CREATE_POST]->(p:Post{id:$post_id})
+            SET p.text_post=$text_post,
+                p.photo=$photo,
+                p.edited_at=$edited_at
+            RETURN u.id as user_id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.edited_at as edited_at
 
+            """,
+            user_id = str(user_id),
+            post_id=str(post_id),
+            text_post = text_post,
+            photo = photo,
+            edited_at=edited_at
+
+      )
+      record = await result.single()
+      return {
+              
+              "text_post":record["text_post"],
+              "photo":record["photo"],
+              "time_of_posting":record["time_of_posting"],
+              "edited_at":record['edited_at']
+          }
 async def get_posts_by_userId(user_id:UUID,session):
+      
         result =await session.run(
             """
             MATCH (u:User{id:$user_id})-[:CREATE_POST]->(p:Post)
@@ -68,8 +95,9 @@ async def get_posts_by_userId(user_id:UUID,session):
 async def following_user_posts(user_id:UUID,session):
         result = await session.run(
           """
-            MATCH (u:User {id: $user_id})-[:FOLLOWING]->(u2:User)
-            MATCH (u2)-[:CREATE_POST]->(p:Post)
+            MATCH (u:User{id:$user_id})
+            MATCH (u2:User)-[:CREATE_POST]->(p:Post)
+            WHERE u2 = u OR (u)-[:FOLLOWING]->(u2)
 
             OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
             OPTIONAL MATCH (u)-[l:LIKE_POST]->(p)
@@ -77,9 +105,23 @@ async def following_user_posts(user_id:UUID,session):
             OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
 
             WITH 
-            u2,p,COUNT(DISTINCT lp) AS number_of_likes,(COUNT(DISTINCT c) + COUNT(DISTINCT c2)) AS total_comments, l is not NULL as isLiked
+            u2,
+            p,
+            COUNT(DISTINCT lp) as number_of_likes,
+            (COUNT(DISTINCT c) + COUNT(DISTINCT c2)) as total_comments,
+            l IS NOT NULL AS isLiked,
+            p.edited_at IS NOT NULL as isEdited,
+            u2 = u AS myPost
+
             WHERE u2.is_active = true
-            RETURN u2.id as user_id,u2.username AS username,u2.photo AS user_photo,p.text_post AS text_post,p.photo AS photo,p.time_of_posting AS time_of_posting,p.id AS id,number_of_likes,total_comments,isLiked
+            RETURN  u2.id as user_id,u2.username as username,u2.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.edited_at as edited_at,
+            p.id as id,
+            number_of_likes,
+            total_comments,
+            isLiked,
+            myPost,
+            isEdited
+
             ORDER BY p.time_of_posting DESC
             """,
           user_id=str(user_id)
@@ -96,7 +138,10 @@ async def following_user_posts(user_id:UUID,session):
                     "number_of_likes":r["number_of_likes"],
                     "number_of_comments":r['total_comments'],
                     "user_id":r["user_id"],
-                    "isLiked":r['isLiked']
+                    "isLiked":r['isLiked'],
+                    "myPost":r['myPost'],
+                    "edited_at":r['edited_at'],
+                    "isEdited":r['isEdited']
     
             })
         return posts
@@ -311,9 +356,9 @@ async def delete_post(post_id:UUID,user_id:UUID,session):
             """
             MATCH(u:User{id:$user_id})-[:CREATE_POST]->(p:Post{id:$post_id})
             WITH u,p
-            MATCH(c:Comment)-[:COMMENT_TO]->(p)
+            OPTIONAL MATCH(c:Comment)-[:COMMENT_TO]->(p)
             WITH u,p,c
-            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+            OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
             DETACH DELETE p,c,c2
 
             """,
@@ -394,3 +439,24 @@ async def count_comments_by_post(post_id,session):
             })
 
       return lista
+
+async def get_post_byId(post_id,session):
+      result = await session.run(
+            """
+            MATCH(p:Post{id:$post_id})
+            RETURN p.id as id,p.text_post as text_post,p.photo as photo
+
+
+            """,
+            post_id=str(post_id)
+      )
+      record=await result.single()
+
+      return {
+              "id":record['id'],       
+              "text_post":record["text_post"],
+              "photo":record["photo"],
+      
+            
+          }
+      

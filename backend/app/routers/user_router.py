@@ -9,7 +9,7 @@ from app.models.book_status import BookStatus
 from app.services.review_service import create_review_to_book,get_reviews_by_user,get_reviews_by_user_for_one_book
 from app.services.post_service import (
 create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
-create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin,post_liked_by_user)
+create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin,post_liked_by_user,edit_post)
 from app.services.user_service import (
     registration,
     get_users,
@@ -245,3 +245,6 @@ async def top_readers_books(session=Depends(db.get_session),current_user=Depends
 @router.get("/search_user")
 async def search_user(full_name:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return await searchUser(full_name,session)
+@router.patch("/edit_post")
+async def post_edit(text_post:str,post_id:UUID,photo:str | None = None,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await edit_post(current_user,text_post,photo,post_id,session) 

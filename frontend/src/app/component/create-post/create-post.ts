@@ -17,6 +17,7 @@ export class CreatePost implements OnInit{
 
   }
   @Output() closePopUp =new EventEmitter
+  @Output() createdPost=new EventEmitter
   ngOnInit(): void {
     
   }
@@ -26,13 +27,15 @@ export class CreatePost implements OnInit{
         if (token != null ){
           this.userService.createPost(this.text_post,this.photo,token).subscribe(res=>{
             console.log("Izvrseno je",res)
+            this.createdPost.emit()
+            this.popUpClose()
           })
         }
   }
   popUpClose(){
         this.model=false
         this.closePopUp.emit()
-  
+
   }
   
 }

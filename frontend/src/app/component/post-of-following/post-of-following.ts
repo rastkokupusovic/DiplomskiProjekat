@@ -5,13 +5,15 @@ import { PostModel } from '../../models/user';
 import { Comments } from '../comments/comments';
 import { CurrentPost, NumberofCommenets } from '../../models/post';
 import { PostService } from '../../service/post.service';
-import { Subscribable } from 'rxjs';
+
 import { Router } from '@angular/router';
 import { CreateComment } from '../create-comment/create-comment';
+import { EditDetails } from '../edit-details/edit-details';
+import { EditPost } from '../edit-post/edit-post';
 
 @Component({
   selector: 'app-post-of-following',
-  imports: [CommonModule,Comments,CreateComment],
+  imports: [CommonModule,Comments,CreateComment,EditPost],
   templateUrl: './post-of-following.html',
   styleUrl: './post-of-following.css',
 })
@@ -25,13 +27,17 @@ export class PostOfFollowing implements OnInit{
     this.getPosts()
       
     }
-  list_posts=signal<PostModel[] | null >(null)
+  list_posts=signal<PostModel[] | [] >([])
   show_comments=false
   current_post!:string | null;
   current_post2!:CurrentPost | null
   current_post3!:string | null
-   createCommentModel:boolean=false
-  
+  current_post4!:string | null
+  createCommentModel:boolean=false
+  moreModelDots:boolean=false
+  modelEdit:boolean = false
+  @Output() addComment=EventEmitter
+  @Output() post_id!: string
   getPosts(){
           const token = localStorage.getItem("access_token")
 
@@ -42,6 +48,10 @@ export class PostOfFollowing implements OnInit{
           console.log(res)
         })
    }   
+  }
+ 
+  addPostList(post:PostModel){
+    this.list_posts.update(currentList=>[post,...currentList])
   }
    likePost(id:string | null){
     const token = localStorage.getItem("access_token")
@@ -95,6 +105,55 @@ export class PostOfFollowing implements OnInit{
       }
 
   }
+
+  moreModel(postId:string | null){
+    this.current_post4=postId
+    if (this.moreModelDots===false){
+      this.moreModelDots=true
+    }else{
+      this.moreModelDots=false
+    }
+  }
+      isMyPost(userId:string){
+      const token = localStorage.getItem("access_token")
+     if (token != null ){
+      const decoded = this.userService.getDecodedAccessToken(token)
+
+      const id = decoded.sub
+      if (id==userId){
+        return true
+      }
+      
+     }
+      return false 
+    }
+  deletePost(post_id:string){
+    const token = localStorage.getItem("access_token")
+
+     if (token != null){
+            this.userService.deletePost(post_id,token).subscribe(res=>{
+                        console.log(res)
+                        console.log('birisisisisi')
+                        
+            })
+          this.userService.getPostsByFollowing(token).subscribe(res=>{
+          this.list_posts.set(res)
+          console.log(res)
+        })
+
+          }
+   
   
-}
+      }
+      modelForEditPost(post_id:string){
+       
+            this.post_id = post_id
+            if(this.modelEdit==false){
+              this.modelEdit=true
+            }else{
+              this.modelEdit=false
+            }
+          }
+  }
+
 

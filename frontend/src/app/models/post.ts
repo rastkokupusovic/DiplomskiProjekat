@@ -12,6 +12,11 @@ export interface CreatePost{
         text_post:string
         photo:string | null
 }
+export interface EditPostModel{
+        text_post:string
+        photo:string | null
+        
+}
 export interface IsLikedPost{
         isLiked:boolean
 }
