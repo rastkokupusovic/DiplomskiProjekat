@@ -72,6 +72,19 @@ export class BookPage  implements OnInit{
         }
   
   }
+  isMyReview(userId:string){
+      const token = localStorage.getItem("access_token")
+     if (token != null ){
+      const decoded = this.userService.getDecodedAccessToken(token)
+
+      const id = decoded.sub
+      if (id==userId){
+        return true
+      }
+      
+     }
+      return false 
+    }
   getStatusByUser(){
      const token = localStorage.getItem("access_token")
 

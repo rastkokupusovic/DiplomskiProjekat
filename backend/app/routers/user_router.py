@@ -37,7 +37,8 @@ from app.services.user_service import (
     activation,
     following_of_follower,
     top_readers,
-    searchUser
+    searchUser,
+    checkPassowrd
 
     
 )
@@ -251,3 +252,7 @@ async def post_edit(text_post:str,post_id:UUID,photo:str | None = None,current_u
 @router.patch("/edit_review")
 async def review_edit(review_id:UUID,description:str,rate:float,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await editReview(current_user,review_id,rate,description,session)
+@router.get("/check_password")
+async def password_check(password:str,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return {'isCorrect':await checkPassowrd(current_user,password,session)}
+

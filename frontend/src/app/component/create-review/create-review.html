@@ -10,17 +10,23 @@
                 <div class="naslov">
                          <div>Review For</div> <div class="knjiga">"{{bookName}}"</div>
                 </div>
-                <div><input type="number" placeholder="rate" required min="1" [(ngModel)]="rate"></div>
-
-               <div>
-                <textarea   type="text" placeholder="review..." class="input" [(ngModel)]="description"></textarea>
+                <div><input type="number" placeholder="rate" required min="1"  [(ngModel)]="rate" name="rate" #rateModel="ngModel"></div>
+                            <div class="poruke">
+                                    <div *ngIf="rateModel.touched==true && rateModel.hasError('required')">rate is required</div>
+                  <div  *ngIf="rateModel.hasError('min')">minimum rate is 1</div>
+                            </div>    
+                    
+                <textarea   type="text" placeholder="review..." class="input" name="description" required minlength="200" [(ngModel)]="description" #descriptionModel="ngModel"></textarea>
                 <div class="minimum_text">
                       Minimum 200 char.  
                 </div>
-        </div> 
+
+
+      
                    
                <div>
-                 <button class="dugme" (click)="newReview()">
+
+                 <button class="dugme" (click)="newReview()" [disabled]="descriptionModel.invalid || rateModel.invalid">
                         create review
                 </button>
             

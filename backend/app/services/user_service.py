@@ -651,3 +651,19 @@ async def searchUser(full_name:str,session):
                         "role":r["role"],
                         "bio": r["bio"]})
         return user_list
+async def checkPassowrd(current_user,password,session):
+                result = await session.run(
+                        """
+                        MATCH(u:User{id:$current_user})
+                        RETURN u.username as username,u.password as password
+                        """,
+                        current_user=current_user
+                )
+        
+                record=await result.single()
+        
+                if not verify_password(password,record["password"]):
+                     return False
+                else:
+                        return True
+                

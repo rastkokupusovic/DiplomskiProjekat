@@ -9,3 +9,19 @@
     flex-direction: column;
     gap:5px
 }
+.yes_no{
+    display: flex;
+    flex-direction: row;
+    gap:30px
+}
+.confirmation{
+    display: flex;
+    flex-direction: column;
+    gap:10px
+}
+.yes{
+    background-color: green;
+}
+.no{
+    background-color: red;
+}

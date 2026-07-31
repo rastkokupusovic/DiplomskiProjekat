@@ -10,6 +10,7 @@ import { DeactivationAccount } from '../deactivation-account/deactivation-accoun
 
 @Component({
   selector: 'app-settings',
+  
   imports: [CommonModule,ChangePassword,EditDetails,DeactivationAccount],
   templateUrl: './settings.html',
   styleUrl: './settings.css',

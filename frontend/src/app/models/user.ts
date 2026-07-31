@@ -111,3 +111,6 @@ export interface TopReadersModel{
     count:number,
     photo:string
 }
+export interface IsCorrectPassword{
+    isCorrect:boolean
+}

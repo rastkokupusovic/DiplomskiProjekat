@@ -65,6 +65,11 @@ async def create_review_to_book(user_id:UUID,description:str,rate:float,book_id:
     return dict(record) 
 async def editReview(user_id:UUID,review_id:UUID,rate:float,description:str,session):
         edited_at=datetime.now().astimezone().isoformat()
+        if rate < 0 or rate > 10:
+                raise HTTPException(400, "Rate need to be between 0 and 10")
+
+        if len(description)<200:
+                raise HTTPException(400,"You need to have minimum 200 chars")
         result = await session.run(
             """
             MATCH(r:Review{id:$review_id})
