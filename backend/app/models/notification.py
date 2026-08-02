@@ -6,4 +6,4 @@ class Notification(BaseModel):
     description:str
     time:datetime
     type:str
-    read:bool
+    is_read:bool

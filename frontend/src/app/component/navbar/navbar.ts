@@ -15,7 +15,7 @@ import { FormsModule } from '@angular/forms';
 export class Navbar implements OnInit{
 ngOnInit(): void {
   this.isLoggedIn()
-
+  this.get_my_informations()
 }
 full_name:string = ""
 listUsers=signal<UserModel[] | []>([])
@@ -27,7 +27,7 @@ isLogged:boolean=false
   }
 showBooks:boolean=true
 userOptions:boolean=false
-
+ user=signal<UserModel|null>(null)
 
 
 
@@ -60,7 +60,21 @@ openBooksPage(){
          this.userOptions=false
         }
 }
+     get_my_informations(){
+    
+    const token = localStorage.getItem("access_token")
 
+     if (token != null){
+       const decoded = this.userService.getDecodedAccessToken(token)
+         const id = decoded.sub
+       this.userService.getInformation(id,token).subscribe(res=>{
+           this.user.set(res)
+
+          console.log("user",this.user)
+
+       })  
+    }
+    }
     logout(){
       localStorage.clear()
       this.router.navigate(['/login'])

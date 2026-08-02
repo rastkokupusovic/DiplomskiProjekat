@@ -13,6 +13,15 @@
     height: 150px;
     border-radius:80px;
     text-align: center;
+    position: relative;
+}
+.change_photo{
+    display: none;
+    position: absolute;
+    
+}
+.za_sliku:hover .change_photo{
+    display: block;
 }
 .informacije{
     display: flex;

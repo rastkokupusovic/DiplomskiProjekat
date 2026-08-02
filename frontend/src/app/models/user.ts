@@ -114,3 +114,7 @@ export interface TopReadersModel{
 export interface IsCorrectPassword{
     isCorrect:boolean
 }
+export interface ProfilePhoto{
+    file:File
+    user_id:string
+}

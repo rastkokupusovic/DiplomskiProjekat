@@ -3,7 +3,7 @@
     <div>
         <div class="photo_username_time">
             <div class="photo_username">
-            <div class="photo"></div>
+            <div class="photo"><img [src]="post?.user_photo" class="photo"></div>
             <div (click)="goToProfile(post.user_id)">{{post.username}}</div>
             </div>
             <div class="time_and_dots">
@@ -14,11 +14,19 @@
                             <div *ngIf="moreModelDots==true" class="more">
                                     <div *ngIf="post.id == current_post4">
                                             <div *ngIf="isMyPost(post.user_id)">
-                                                <div class="delete_post" (click)="deletePost(post.id)">Delete</div>
+                                                <div class="delete_post" (click)="confirmationModel(post.id)">Delete</div>
                                             </div>
                                              <div *ngIf="isMyPost(post.user_id)">
                                                 <div class="delete_post" (click)="modelForEditPost(post.id)">Edit</div>
                                             </div>
+                                            <div *ngIf="current_post5 == post.id" class="confirmation">
+                                              <div  class="confirmation_sure">
+                                                Are you sure?
+                                                <button (click)="deletePost(post.id)">Yes</button><button>No</button>
+                                              </div> 
+                                            </div>
+                                                        
+                                         
                                             <div>
                                                    <div class="delete_post" (click)="deletePost(post.id)">Report</div>
                                             </div>

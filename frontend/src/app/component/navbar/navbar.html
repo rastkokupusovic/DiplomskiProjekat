@@ -6,12 +6,12 @@
     <div class="home_books">
 
       <div (click)="goToFeed()">
-        Home
+       &#x1F3E0;
         
        <hr class="linija" *ngIf="isFeed==true">
       </div>
       <div (click)="goToBooks()">
-        Books
+        &#128214;
           <hr class="linija" *ngIf="isBookPage==true">
       </div>
         </div>
@@ -24,14 +24,14 @@
     <button (click)="searchUser()">search</button>
     <div class="search_prikaz">
          <div *ngFor="let u of listUsers()" class="userSearch">
-          <div class="slika"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
+          <div class="slika"><img [src]="user()?.photo" class="slika"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
         </div>
     </div>
    
 </div>
     <div class="slika_more">  
          <div  class = "slika"(click)="userOptionsModal()">
-           slika
+            <img class="slika" [src]="user()?.photo">
          </div>
          <div class="more" *ngIf="userOptions == true">
                 <div class="profile" (click)="goToProfile()">Profile</div>

@@ -9,11 +9,12 @@
                 </div>
               
                <div>
-                <textarea   type="text" placeholder="Type..." class="input" [(ngModel)]="text"></textarea>
+                <textarea   type="text" placeholder="Type..." class="input" minlength="2" [(ngModel)]="text" name="text" #textModel="ngModel" required></textarea>
                </div> 
                <div>
-                 <button class="dugme" (click)="createComment()">
+                 <button class="dugme" (click)="createComment()" [disabled]="textModel.invalid">
                         create comment
+
                 </button>
                </div>
               

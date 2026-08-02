@@ -33,9 +33,11 @@ export class PostOfFollowing implements OnInit{
   current_post2!:CurrentPost | null
   current_post3!:string | null
   current_post4!:string | null
+  current_post5!:string | null
   createCommentModel:boolean=false
   moreModelDots:boolean=false
   modelEdit:boolean = false
+  confirmation=signal<boolean>(false)
   @Output() addComment=EventEmitter
   @Output() post_id!: string
   getPosts(){
@@ -128,6 +130,7 @@ export class PostOfFollowing implements OnInit{
       return false 
     }
   deletePost(post_id:string){
+       console.log('reaguje')
     const token = localStorage.getItem("access_token")
 
      if (token != null){
@@ -139,6 +142,7 @@ export class PostOfFollowing implements OnInit{
           this.userService.getPostsByFollowing(token).subscribe(res=>{
           this.list_posts.set(res)
           console.log(res)
+          console.log('reaguje')
         })
 
           }
@@ -154,6 +158,13 @@ export class PostOfFollowing implements OnInit{
               this.modelEdit=false
             }
           }
+
+      confirmationModel(post_id:string){
+        this.current_post5 = post_id
+        if (this.confirmation()==false){
+          this.confirmation.set(true)
+        }
+      }    
   }
 
 

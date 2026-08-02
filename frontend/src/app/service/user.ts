@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel, IsCorrectPassword } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel, IsCorrectPassword, ProfilePhoto } from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -10,6 +10,7 @@ import { CreatePost } from '../component/create-post/create-post';
 import { Registration } from '../component/registration/registration';
 import { EditPost } from '../component/edit-post/edit-post';
 import { EditPostModel } from '../models/post';
+import { Profile } from '../profile/profile';
 
 @Injectable({
   providedIn: 'root',
@@ -290,6 +291,20 @@ export class User {
       })
       return this.http.get<IsCorrectPassword>(this.apiUser+`/check_password?password=${password}`,{headers})
     }
+   uploadPhoto(file: File, token: string) {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+
+  return this.http.post<ProfilePhoto>(
+    this.apiUser + '/upload_profile_photo',
+    formData,
+    { headers }
+  );
+}
   }
   
 

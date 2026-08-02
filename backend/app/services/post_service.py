@@ -127,11 +127,13 @@ async def following_user_posts(user_id:UUID,session):
           user_id=str(user_id)
         )
         posts=[]
+      
         async for r in result:
+            photo_user=f"http://localhost:9000/fotografije/{r['user_photo']}"
             posts.append({
                     "id":r["id"],
                     "username":r["username"],
-                    "user_photo":r["user_photo"],
+                    "user_photo":photo_user,
                     "text_post":r["text_post"],
                     "photo":r["photo"],
                     "time_of_posting":r["time_of_posting"],
@@ -240,6 +242,8 @@ async def count_likes(post_id:UUID,session):
 async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None,session):
       comment_id=uuid.uuid4()
       time_of_post= datetime.now().astimezone()
+      if len(text_com)<=1:
+            raise HTTPException(400,"need more then one letter")
       result = await session.run(
             """
             MATCH(u:User{id:$user_id})
@@ -287,7 +291,7 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
       )
       record =await result.single()
       print(record)
-
+      
       return {
       
             "text_post":record["text_com"],

@@ -9,7 +9,7 @@
             
                 <div class="photo_name">
                     <div class="photo">
-                        {{user.photo}}
+                        <img [src]="user.photo" class="photo">
                     </div>
                     <div class="username" (click)="goToProfile(user.id)" >    
                         {{user.username}} 

@@ -8,11 +8,12 @@ import { ListOfFollowing } from '../component/list-of-following/list-of-followin
 import { UserPosts } from '../component/user-posts/user-posts';
 import { ReviewsByUser } from '../component/reviews-by-user/reviews-by-user';
 import { Statistic } from '../component/statistic/statistic';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-profile',
   standalone:true,
-  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser,Statistic],
+  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser,Statistic,FormsModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -31,6 +32,7 @@ export class Profile implements OnInit {
   showReviewsByUser:boolean=false
   showStatisticByUser:boolean=false
   following_user=signal<DoesFollow | null>(null)
+  file!:File
   is_active=signal<UserActive | null>(null)
   userId!:string | null 
   ngOnInit(): void {
@@ -220,4 +222,25 @@ export class Profile implements OnInit {
         goToSettings(){
             this.router.navigate([`/settings`]) 
         }
+  
+    onFileSelected(event:Event){
+      const input = event.target as HTMLInputElement;
+      if (input.files && input.files.length>0){
+      this.file=input.files[0]
+      }
+
+    }
+  
+  
+  
+        uploadPhoto(){
+    const token = localStorage.getItem("access_token")
+     if (token != null ){
+     
+        this.userService.uploadPhoto(this.file,token).subscribe(res=>{
+          console.log(res)
+        this.get_my_informations()
+        })
+     }
+      }
 }

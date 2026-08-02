@@ -1,15 +1,16 @@
 from datetime import date,datetime
 from app.models.role import Role
 from app.models.book_status import BookStatus
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Depends,HTTPException,File,UploadFile
 from uuid import UUID
 from time import timezone
 import uuid
+from app.db.db import s3
 from app.auth.auth import hash_password,verify_password
 async def registration(first_name:str,last_name:str,username:str,gmail:str,
                        birth_date:date,role:Role,password:str,password2,
                        photo:str,bio:str,session):
-          
+            
             hash=hash_password(password)
             is_active=True
             joining_date =  datetime.now().astimezone()    
@@ -80,14 +81,14 @@ async def get_user(user_id,session):
             
         )
         record = await result.single()
-
+        photo=f"http://localhost:9000/fotografije/{record['photo']}"
         return {
         "first_name": record["first_name"],
         "last_name": record["last_name"],
         "username": record["username"],
         "gmail": record["gmail"],
         "birth_date": record["birth_date"],
-        "photo": record["photo"],
+        "photo": photo,
         "role":record["role"],
         "bio": record["bio"]
         }
@@ -305,14 +306,16 @@ async def top_readers(session):
                 """
         )
         record=await result.data()
+
         top_list=[]
         for  r in record:
+                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 top_list.append({
                         "first_name":r['first_name'],
                         "last_name":r['last_name'],
                         "id":r['id'],
                         "username":r['username'],
-                        "photo":r['photo'],
+                        "photo":photo_user,
                         "count":r['count']
                 })
         return top_list
@@ -338,12 +341,13 @@ async def list_of_followers(user_id,session):
         )
         list_of_followers=[]
         async for r in result:
+              photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
               list_of_followers.append({
                        "id":r["id"],
                        "first_name":r["first_name"],
                        "last_name":r["last_name"],
                       "username":r["username"],
-                      "photo":r["photo"],
+                      "photo":photo_user,
                     
               })
         return list_of_followers
@@ -359,12 +363,13 @@ async def list_following(user_id,session):
         )
         list_of_following=[]
         async for r in result:
+              photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
               list_of_following.append({
                       "id":r["id"],
                        "first_name":r["first_name"],
                        "last_name":r["last_name"],
                       "username":r["username"],
-                      "photo":r["photo"],
+                      "photo":photo_user,
               })
         return list_of_following
 async def userFollowing(user_id,session):
@@ -615,13 +620,15 @@ async def following_of_follower(current_user,session):
         record=await result.data()
         list_mutuals=[]
         for r in record:
+                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 list_mutuals.append({
+                        
                         'id':r['id'],
                         'first_name':r['first_name'],
                         'last_name':r['last_name'],
                         'username':r['username'],
                         'count_mutuals':r['count_mutuals'],
-                        'photo':r['photo']
+                        'photo':photo_user
                 })
         return list_mutuals
 
@@ -639,7 +646,9 @@ async def searchUser(full_name:str,session):
         )
         user_list = []
         record = await result.data()
+        
         for r in record:
+                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 user_list.append({
                         "id":r["id"],
                         "first_name": r["first_name"],
@@ -647,7 +656,7 @@ async def searchUser(full_name:str,session):
                         "username": r["username"],
                         "gmail": r["gmail"],
                         "birth_date": r["birth_date"],
-                        "photo": r["photo"],
+                        "photo": photo_user,
                         "role":r["role"],
                         "bio": r["bio"]})
         return user_list
@@ -666,4 +675,19 @@ async def checkPassowrd(current_user,password,session):
                      return False
                 else:
                         return True
-                
+
+async def upload_profile_photo(user_id:UUID,file,session):
+        upload(file,user_id)
+        photo=f"users/{user_id}/{file.filename}"
+        result = await session.run(
+                """
+                MATCH (u:User{id:$user_id})
+                SET u.photo=$photo
+                """,
+                user_id=str(user_id),
+                photo=photo
+        )
+        return {"photo":photo}
+
+def upload(file,user_id):
+    s3.upload_fileobj(file.file, "fotografije", f"users/{user_id}/{file.filename}")

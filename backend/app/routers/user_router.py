@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from uuid import UUID
 from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetails,PasswordD
 from app.models.book import CreateBook,ReadBook,GetBook
@@ -6,6 +6,7 @@ from app.models.post import CreatePost
 from app.models.review import CreateReview
 from app.models.comment import CreateComment
 from app.models.book_status import BookStatus
+
 from app.services.review_service import create_review_to_book,get_reviews_by_user,get_reviews_by_user_for_one_book,editReview
 from app.services.post_service import (
 create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
@@ -38,7 +39,8 @@ from app.services.user_service import (
     following_of_follower,
     top_readers,
     searchUser,
-    checkPassowrd
+    checkPassowrd,
+    upload_profile_photo
 
     
 )
@@ -255,4 +257,7 @@ async def review_edit(review_id:UUID,description:str,rate:float,current_user=Dep
 @router.get("/check_password")
 async def password_check(password:str,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return {'isCorrect':await checkPassowrd(current_user,password,session)}
+@router.post("/upload_profile_photo")
+async def upload_photo_profile(file:UploadFile=File(...),user_id=Depends(get_current_user),session=Depends(db.get_session)):
+       return await upload_profile_photo(user_id,file,session)
 
