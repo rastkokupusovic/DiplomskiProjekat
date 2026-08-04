@@ -114,12 +114,22 @@ export class User {
     });
     return this.http.get<Comment[]>(this.apiUser+`/get_comments_for_post?post_id=${postId}`,{headers})
     }
-    createPost(text_post:string,photo:string | null,token:string){
+    createPost(text_post:string,file:File | null,token:string){
+       const form=new FormData();
+       form.append('text_post',text_post)
+       if (file!=null){
+       form.append('file',file)
+       }
       const headers  =new HttpHeaders({
          'Authorization':`Bearer ${token}`
       })
-    return this.http.post<CreatePost>(this.apiUser+'/create_post',{text_post,photo},{headers})
+    return this.http.post<CreatePost>(this.apiUser+'/create_post',form,{headers})
     }
+
+ 
+  
+
+
       likeComment(comment_id:string | null,token:string){
     const headers = new HttpHeaders({
       'Authorization':`Bearer ${token}`
@@ -270,11 +280,18 @@ export class User {
       return this.http.delete<PostModel>(this.apiUser+`/delete_post?post_id=${post_id}`,{headers})
     }
   
-   editPost(text_post:string,photo:string | null,post_id:string,token:string){
+   editPost(text_post:string,file:File | null,post_id:string,token:string){
+      const form=new FormData()
+      form.append('text_post',text_post)
+      form.append('post_id',post_id)
+      if (file !=null){
+         form.append('file',file)
+      }
+    
       const headers  =new HttpHeaders({
          'Authorization':`Bearer ${token}`
       })
-    return this.http.patch<EditPostModel>(this.apiUser+`/edit_post?text_post=${text_post}&photo=${photo}&post_id=${post_id}`,{},{headers})
+    return this.http.patch<EditPostModel>(this.apiUser+`/edit_post`,form,{headers})
     }
 
     editReview(review_id:string,rate:number,description:string,token:string){
@@ -299,10 +316,7 @@ export class User {
     Authorization: `Bearer ${token}`
   });
 
-  return this.http.post<ProfilePhoto>(
-    this.apiUser + '/upload_profile_photo',
-    formData,
-    { headers }
+  return this.http.post<ProfilePhoto>(this.apiUser + '/upload_profile_photo',formData, { headers }
   );
 }
   }

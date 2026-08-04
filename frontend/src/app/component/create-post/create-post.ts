@@ -13,6 +13,7 @@ export class CreatePost implements OnInit{
   text_post:string=''
   photo!:string | null 
   model:boolean=false
+  file!:File
   constructor(private userService:User){
 
   }
@@ -21,11 +22,18 @@ export class CreatePost implements OnInit{
   ngOnInit(): void {
     
   }
+   onFileSelected(event:Event){
+      const input = event.target as HTMLInputElement;
+      if (input.files && input.files.length>0){
+      this.file=input.files[0]
+      }
+
+    }
   newPost(){
        const token = localStorage.getItem("access_token")
 
         if (token != null ){
-          this.userService.createPost(this.text_post,this.photo,token).subscribe(res=>{
+          this.userService.createPost(this.text_post,this.file,token).subscribe(res=>{
             console.log("Izvrseno je",res)
             this.createdPost.emit()
             this.popUpClose()

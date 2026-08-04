@@ -9,5 +9,5 @@ class Post(BaseModel):
 
 class CreatePost(BaseModel):
     text_post:str
-    photo:str | None = None
+
    

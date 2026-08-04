@@ -27,7 +27,9 @@ export class CreateReview implements OnInit{
      const token = localStorage.getItem("access_token")
 
         if (token != null ){
+          console.log(this.description,this.rate)
           this.userService.createReview(this.bookId!,this.rate,this.description,token).subscribe(res=>{
+            
             console.log("Izvrseno je",res)
             this.reviewCreated.emit(res)
             this.closePopUp.emit()

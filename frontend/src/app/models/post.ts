@@ -10,11 +10,11 @@ export interface NumberofCommenets{
 }
 export interface CreatePost{
         text_post:string
-        photo:string | null
+        file:File
 }
 export interface EditPostModel{
         text_post:string
-        photo:string | null
+        photo:string
         
 }
 export interface IsLikedPost{

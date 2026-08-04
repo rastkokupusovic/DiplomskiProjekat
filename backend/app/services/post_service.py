@@ -3,13 +3,18 @@ from datetime import datetime
 from uuid import UUID
 import uuid
 from fastapi import APIRouter,Depends,HTTPException
-async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
+from app.db.db import s3
+async def create_post(user_id:UUID,text_post:str,file,session):
     
     post_id = str(uuid.uuid4())
     time_of_post= datetime.now().astimezone()
+    photo = None
+    if photo !=None:
+      upload(file,post_id)
+      photo=f"posts/{post_id}/{file.filename}"
     if len(text_post)>250 or len(text_post)<1:
           raise HTTPException(400,'Post need to have lower then 250 characters')
-
+       
     result = await session.run (
         """
         MATCH(u:User{id:$user_id})
@@ -37,14 +42,23 @@ async def create_post(user_id:UUID,text_post:str,photo:str|None,session):
         "time_of_posting":record["time_of_posting"],
         "edited_at":record['edited_at']
     }
-async def edit_post(user_id:UUID,text_post:str,photo:str | None,post_id:UUID,session):
+
+async def edit_post(user_id:UUID,text_post:str,file,post_id:UUID,session):
       edited_at=datetime.now().astimezone().isoformat()
+      photo=None
+      if file:
+            upload(file,post_id)
+            photo=f"posts/{post_id}/{file.filename}"
       result = await session.run(
+            
             """
             MATCH(u:User{id:$user_id})-[:CREATE_POST]->(p:Post{id:$post_id})
             SET p.text_post=$text_post,
-                p.photo=$photo,
                 p.edited_at=$edited_at
+            SET p.photo = CASE 
+                  WHEN $photo IS NOT NULL THEN $photo 
+                  ELSE p.photo 
+            END
             RETURN u.id as user_id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.edited_at as edited_at
 
             """,
@@ -130,12 +144,16 @@ async def following_user_posts(user_id:UUID,session):
       
         async for r in result:
             photo_user=f"http://localhost:9000/fotografije/{r['user_photo']}"
+            if r['photo']!=None:
+                  photo=f"http://localhost:9000/fotografije/{r['photo']}"
+            else:
+                  photo=r['photo']
             posts.append({
                     "id":r["id"],
                     "username":r["username"],
                     "user_photo":photo_user,
                     "text_post":r["text_post"],
-                    "photo":r["photo"],
+                    "photo":photo,
                     "time_of_posting":r["time_of_posting"],
                     "number_of_likes":r["number_of_likes"],
                     "number_of_comments":r['total_comments'],
@@ -308,12 +326,14 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
                 MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
                 OPTIONAL MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
                 OPTIONAL MATCH (:User)-[lc:LIKE_COMMENT]->(c)
-                OPTIONAL MATCH (current_user:User{id:$user_id})-[lk:LIKE_COMMENT]->(c)
+                MATCH (current_user:User{id:$user_id})
+
+                OPTIONAL MATCH (current_user)-[lk:LIKE_COMMENT]->(c)
                 
-                OPTIONAL MATCH(u2)-[lc2:LIKE_COMMENT]->(c2)
+                OPTIONAL MATCH(:User)-[lc2:LIKE_COMMENT]->(c2)
                 OPTIONAL MATCH (current_user)-[lk2:LIKE_COMMENT]->(c2)
 
-                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,COUNT(DISTINCT lc2) as comment_number_of_likes,lk2 IS NOT NULL AS comment_isLiked
+                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,COUNT(DISTINCT lc2) as comment_number_of_likes, EXISTS((current_user)-[:LIKE_COMMENT]->(c2)) AS comment_isLiked
                 ORDER BY c2.time_of_posting ASC
                 WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked} END)  as list_of_comments,number_of_likes,isLiked
                
@@ -463,4 +483,18 @@ async def get_post_byId(post_id,session):
       
             
           }
-      
+async def upload_profile_photo(user_id:UUID,file,session):
+        upload(file,user_id)
+        photo=f"users/{user_id}/{file.filename}"
+        result = await session.run(
+                """
+                MATCH (u:User{id:$user_id})
+                SET u.photo=$photo
+                """,
+                user_id=str(user_id),
+                photo=photo
+        )
+        return {"photo":photo}
+
+def upload(file,post_id):
+    s3.upload_fileobj(file.file, "fotografije", f"posts/{post_id}/{file.filename}")

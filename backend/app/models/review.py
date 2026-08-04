@@ -5,7 +5,6 @@ class CreateReview(BaseModel):
 
     description:str
     rate:float
-    time_of_posting:datetime
     edited_at:datetime | None = None
 
 

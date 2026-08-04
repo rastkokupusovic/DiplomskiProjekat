@@ -25,6 +25,7 @@
     overflow-wrap: break-word;
     width: 100%;
     min-width: 0;
+    gap:20px
     
    
 }
@@ -93,6 +94,10 @@
     width: 20px;
     border-radius: 10px;
     background-color: black;
+}
+.photo_post{
+    height: 100%;
+    width: 100%;
 }
 .createComment {
     position: fixed;

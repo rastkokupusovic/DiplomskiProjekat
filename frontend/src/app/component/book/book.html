@@ -28,17 +28,17 @@
         <div class="card" *ngFor="let book of bookList()">
             <div class="knjiga" (click)="clickBookProfile(book.id)">
                 <p class = "title">
-                    Title  {{book.name}}
+                  {{book.name}}
                 </p>
                 <p class = "author">
-                    Author {{book.author}}
+               {{book.author}}
                 </p>
                 <p class = "average_rating">
-                    Average Rating {{book.average_rating}}
+                 {{book.average_rating}}
                 </p>
-                <p class = "page_count">
-                    Page count {{book.page_count}}
-                </p>
+             
+
+                <img [src]="book.photo" class="photo">
             </div>    
             
    

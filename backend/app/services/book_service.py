@@ -1,11 +1,13 @@
-from app.db.db import db
+from app.db.db import db,s3
 from datetime import date,datetime
 import uuid
 from uuid import UUID
 
 
-async def add_book(name:str,author:str,year_released:str,average_rating:float,page_count:str,photo:str,genre:str,description: str,session):
+async def add_book(name:str,author:str,year_released:str,average_rating:float,page_count:str,genre:str,description: str,file,session):
     book_id = str(uuid.uuid4())
+    upload(file,book_id)
+    photo=f'books/{book_id}/{file.filename}'
     result = await session.run(
         """
         CREATE(b:Book{id:$id,name:$name,author:$author,year_released:$year_released,average_rating:$average_rating,page_count:$page_count,photo:$photo,genre:$genre,description:$description})
@@ -34,14 +36,16 @@ async def get_all_books(session):
         """
     )
     books = []
+    
     async for record in result:
+        photo=f"http://localhost:9000/fotografije/{record['photo']}"
         books.append({
             "id":record["id"],
             "name":record["name"],
             "author":record["author"],
             "average_rating":record["average_rating"],
             "page_count":record["page_count"],
-            "photo":record["photo"],
+            "photo":photo,
             "genre":record["genre"],
             "description":record["description"]
         })
@@ -123,13 +127,15 @@ async def get_book_by_rating(lower_value:float,higher_value:float,session):
     
     books = []
     async for record in result:
+        photo=f"http://localhost:9000/fotografije/{record['photo']}"
         books.append({
+             
             "id":record["id"],
             "name":record["name"],
             "author":record["author"],
             "average_rating":record["average_rating"],
             "page_count":record["page_count"],
-            "photo":record["photo"],
+            "photo":photo,
             "genre":record["genre"],
             "description":record["description"]
         })
@@ -166,14 +172,16 @@ async def get_book_by_name_or_author(session,lower_value:float | None=0,higher_v
     )
 
     books = []
+   
     async for record in result:
+        photo=f"http://localhost:9000/fotografije/{record['photo']}"
         books.append({
             "id": record["id"],
             "name": record["name"],
             "author": record["author"],
             "average_rating": record["average_rating"],
             "page_count": record["page_count"],
-            "photo": record["photo"],
+            "photo":photo,
             "genre": record["genre"],
             "description": record["description"]
         })
@@ -206,15 +214,15 @@ async def get_book_by_id(bookId:UUID,session):
     )
 
     record=await result.single()
-
-
+    
+    photo=f"http://localhost:9000/fotografije/{record['photo']}"
     return {
         "id": record["id"],
         "name": record["name"],
         "author": record["author"],
         "average_rating": record["average_rating"],
         "page_count": record["page_count"],
-        "photo": record["photo"],
+        "photo": photo,
         "genre": record["genre"],
         "description": record["description"]
     }
@@ -287,3 +295,6 @@ async def popular_authors(session):
          })         
 
     return top_list
+
+def upload(file,book_id):
+    s3.upload_fileobj(file.file, "fotografije", f"books/{book_id}/{file.filename}")

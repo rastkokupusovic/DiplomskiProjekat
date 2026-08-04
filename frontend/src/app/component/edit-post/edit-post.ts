@@ -27,11 +27,19 @@ export class EditPost implements OnInit {
   ngOnInit(): void {
     this.getInformation()
   }
+  selectedFile: File | null = null;
+   onFileSelected(event:Event){
+      const input = event.target as HTMLInputElement;
+      if (input.files && input.files.length>0){
+      this.selectedFile=input.files[0]
+      }
+
+    }
   editPost(){
       const token = localStorage.getItem("access_token")
       if (token != null ){
           const p = this.post()
-          this.userService.editPost(p.text_post,p.photo,this.post_id,token).subscribe(res=>{
+          this.userService.editPost(p.text_post,this.selectedFile,this.post_id,token).subscribe(res=>{
             console.log("Izvrseno je",res)
             this.editedPost.emit()
           

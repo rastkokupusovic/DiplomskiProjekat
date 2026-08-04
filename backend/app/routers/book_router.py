@@ -1,17 +1,17 @@
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Depends,HTTPException,Form,UploadFile,File
 from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
 from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres,popular_books,books_with_best_rating,popular_authors
 from app.services.review_service import get_reviews_by_book,getReviewByRate
-from app.db.db import db
+from app.db.db import db,s3
 from app.auth.auth import get_current_user
 router= APIRouter(prefix="/books",tags=["books"])
 
 
 @router.post("/create_book")
-async def create_book(book:CreateBook,session=Depends(db.get_session)):
-    created=await add_book(book.name,book.author,book.year_released,book.average_rating,book.page_count,book.photo,book.genre,book.description,session)
+async def create_book(name:str =Form(...),author:str =Form(...),year_released:str =Form(...),average_rating:float =Form(...),page_count:str =Form(...),genre:str =Form(...),description:str =Form(...),file:UploadFile=File(...),session=Depends(db.get_session)):
+    created=await add_book(name,author,year_released,average_rating,page_count,genre,description,file,session)
     return {"created":created}
 @router.get("/get_books_by_author")
 async def get_books(author:str,session=Depends(db.get_session)):

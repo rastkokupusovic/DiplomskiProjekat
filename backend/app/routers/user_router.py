@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File,Form
 from uuid import UUID
 from app.models.user import UserCreate,UserProfile,UserLogin,Following,EditDetails,PasswordD
 from app.models.book import CreateBook,ReadBook,GetBook
@@ -137,10 +137,10 @@ async def count_have_read(user_id:UUID,session=Depends(db.get_session),current_u
       }
 
 @router.post("/create_post")
-async def new_post(post:CreatePost,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+async def new_post(text_post:str =Form(...),file: UploadFile | None = File(None),current_user=Depends(get_current_user),session=Depends(db.get_session)):
 
             return {
-                  "post":await create_post(current_user,post.text_post,post.photo,session)       
+                  "post":await create_post(current_user,text_post,file,session)       
             }, 
 
 
@@ -249,8 +249,8 @@ async def top_readers_books(session=Depends(db.get_session),current_user=Depends
 async def search_user(full_name:str,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return await searchUser(full_name,session)
 @router.patch("/edit_post")
-async def post_edit(text_post:str,post_id:UUID,photo:str | None = None,current_user=Depends(get_current_user),session=Depends(db.get_session)):
-       return await edit_post(current_user,text_post,photo,post_id,session) 
+async def post_edit(text_post:str=Form(...),post_id:UUID=Form(...),file: UploadFile | None = File(None),current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await edit_post(current_user,text_post,file,post_id,session) 
 @router.patch("/edit_review")
 async def review_edit(review_id:UUID,description:str,rate:float,current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await editReview(current_user,review_id,rate,description,session)

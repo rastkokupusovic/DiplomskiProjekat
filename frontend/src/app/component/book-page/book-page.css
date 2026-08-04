@@ -85,11 +85,11 @@
     flex-direction: row;
     gap:4px
 }
-.description{
-    display: flex;
-    flex-direction: row;
-    gap:4px;
-    text-align: justify;
+.description {
+    max-width: 100%;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 .naslov_rating{
     display: flex;
@@ -162,6 +162,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    
 }
 .user_photo{
     background-color: black;
@@ -204,4 +205,8 @@
 }
 .isEdited{
     margin-left: auto;
+}
+.photo{
+    width: 300px;
+    height: 200px  ;
 }

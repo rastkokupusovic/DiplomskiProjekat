@@ -59,7 +59,7 @@ export class Comments implements OnInit {
       const token = localStorage.getItem("access_token")
       if (token!=null){
         this.userService.likeComment(commentId,token).subscribe(res=>{
-            console.log("Lajkovano"+res)
+            console.log(res)
                   this.getCommentsByPost()
         })
       }
