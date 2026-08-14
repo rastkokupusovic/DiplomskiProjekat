@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { User } from '../../service/user';
 import { LoginResponse, UserModel } from '../../models/user';
@@ -17,10 +17,11 @@ export class Login {
     username:string = ''
     password:string=''
     login={}
-    errorMessage:string=''
+    errorMessage=signal('')
+    isLogged = signal(false) 
     
     constructor(private userService:User,private router:Router){
-
+        this.isLogged = this.userService.isLogged;
     }
     modelForActivating:boolean=false
      loginbody = {
@@ -39,14 +40,17 @@ export class Login {
           this.login=res
           localStorage.setItem("username",this.username)
           localStorage.setItem("access_token",res.access_token)
+          this.isLogged.set(true)
           this.router.navigate(['/feed'])
          },
          error:(err)=>{
+            
             if(err.status==403){
               this.modelForActivating=true
-            }else if(err.status==401){
+            }else if(err.status==401 || err.status==0){
               console.log(401)
-              this.errorMessage='Username or password are not correct'
+              
+              this.errorMessage.set('Username or password are not correct')
            
             }
          }

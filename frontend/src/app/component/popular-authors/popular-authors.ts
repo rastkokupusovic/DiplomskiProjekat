@@ -17,7 +17,7 @@ export class PopularAuthors implements OnInit{
 
   }
 
-  list_authors=signal<PopularAuthorsModel[] | null>(null)
+  list_authors=signal<PopularAuthorsModel[] | []>([])
    getPopularAuthors(){
     const token = localStorage.getItem("access_token")
 

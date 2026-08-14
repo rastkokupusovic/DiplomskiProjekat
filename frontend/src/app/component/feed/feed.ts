@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { Mutuals } from '../mutuals/mutuals';
 import { TopReader } from '../top-reader/top-reader';
 import { PopularBooks } from '../popular-books/popular-books';
+
 @Component({
   selector: 'app-feed',
   imports: [PostOfFollowing,CreatePost,CommonModule,Mutuals,TopReader,PopularBooks],
@@ -21,6 +22,7 @@ export class Feed  implements OnInit{
   ngOnInit(): void {
      this.get_my_informations()
   }
+  
   
   createPostModel:boolean=false
    get_my_informations(){

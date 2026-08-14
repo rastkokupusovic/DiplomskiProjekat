@@ -14,7 +14,7 @@ export class TopReader implements OnInit{
     ngOnInit(): void {
       this.getTopReaders()
     }
-    listReader=signal<TopReadersModel[] | null>(null)
+    listReader=signal<TopReadersModel[] | []>([])
 
     constructor(private userService:User,private router:Router){
 

@@ -14,16 +14,17 @@ import { FormsModule } from '@angular/forms';
 })
 export class Navbar implements OnInit{
 ngOnInit(): void {
-  this.isLoggedIn()
+
   this.get_my_informations()
 }
 full_name:string = ""
 listUsers=signal<UserModel[] | []>([])
 currentUrl:string=""
+isLogged = signal(false) 
 
-isLogged:boolean=false
+
   constructor(private router:Router,private userService:User){
-
+    this.isLogged = this.userService.isLogged;
   }
 showBooks:boolean=true
 userOptions:boolean=false
@@ -77,13 +78,11 @@ openBooksPage(){
     }
     logout(){
       localStorage.clear()
+      this.isLogged.set(false)
       this.router.navigate(['/login'])
       this.userOptions=false
     }
-    isLoggedIn(){
-    this.isLogged=this.userService.isLogged()
-    console.log(this.isLogged)
-   }
+  
    goToBooks(){
      this.router.navigate(['/books'])
      

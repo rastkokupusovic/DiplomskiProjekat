@@ -48,7 +48,9 @@ export class ListOfFollowers implements OnInit{
           }
   }
   goToProfile(id:string){
-       this.router.navigate([`/profile/${id}`])    
+       this.router.navigate([`/profile/${id}`])
+        this.model=false
+        this.closePopUp.emit()
   }
   popUpClose(){
         this.model=false

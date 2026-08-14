@@ -17,7 +17,7 @@ export class PopularBooks implements OnInit {
   ngOnInit(): void {
     this.getAllBooks()
   }
-  list_books=signal<PopularBooksModel[] | null>(null)
+  list_books=signal<PopularBooksModel[] | []>([])
 
   getAllBooks(){
     const token = localStorage.getItem("access_token")

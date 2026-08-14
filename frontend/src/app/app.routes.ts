@@ -19,11 +19,14 @@ import { TopReader } from './component/top-reader/top-reader';
 import { PopularBooks } from './component/popular-books/popular-books';
 import { HighestRating } from './component/highest-rating/highest-rating';
 import { PopularAuthors } from './component/popular-authors/popular-authors';
+import { AuthGuard } from './service/guards/auth-guard';
+import { Navbar } from './component/navbar/navbar';
 
 export const routes: Routes = [
     {
         path:'books',
-        component:Book
+        component:Book,
+        canActivate:[AuthGuard]
     },
     {
         path:'login',
@@ -31,39 +34,48 @@ export const routes: Routes = [
     },
     {
         path:'feed',
-        component:Feed
+        component:Feed,
+        canActivate:[AuthGuard]
     },
     {
         path:'profile/:id',
-        component:Profile
+        component:Profile,
+        canActivate:[AuthGuard]
     },
     {
         path:'list-of-followers/:id',
-        component:ListOfFollowers
+        component:ListOfFollowers,
+        canActivate:[AuthGuard]
     },
     {
         path:'getPostByUser/:id',
-        component:UserPosts
+        component:UserPosts,
+        canActivate:[AuthGuard]
     },
     {
         path:'getStatisticByUser/:id',
-        component:Statistic
+        component:Statistic,
+        canActivate:[AuthGuard]
     },
     {
         path:'getPostByFollowing',
-        component:PostOfFollowing
+        component:PostOfFollowing,
+        canActivate:[AuthGuard]
     },
     {
         path:'getCommentByPost/:postId',
-        component:Comments
+        component:Comments,
+        canActivate:[AuthGuard]
     },
     {
         path:'createPost',
-        component:CreatePost
+        component:CreatePost,
+        canActivate:[AuthGuard]
     },
     {
         path:'getBook/:bookId',
-        component:BookPage
+        component:BookPage,
+        canActivate:[AuthGuard]
     },
     {
         path:'registration',
@@ -71,33 +83,42 @@ export const routes: Routes = [
     },
     {
         path:'change-password',
-        component:ChangePassword
+        component:ChangePassword,
+        canActivate:[AuthGuard]
     },
         {path:'settings',
-         component:Settings
+         component:Settings,
+        canActivate:[AuthGuard]
         },
     {
         path:'edit-details',
-        component:EditDetails
+        component:EditDetails,
+        canActivate:[AuthGuard]
     },
     {
         path:'mutuals',
-        component:Mutuals
+        component:Mutuals,
+        canActivate:[AuthGuard]
     },
     {
         path:'topReaders',
-        component:TopReader
+        component:TopReader,
+        canActivate:[AuthGuard]
     },
     {
         path:'popularBooks',
-        component:PopularBooks
+        component:PopularBooks,
+        canActivate:[AuthGuard]
     },
     {
         path:'highestRating',
-        component:HighestRating
+        component:HighestRating,
+        canActivate:[AuthGuard]
     },
     {
         path:'getPopularAuthors',
-        component:PopularAuthors
-    }
+        component:PopularAuthors,
+        canActivate:[AuthGuard]
+    },
+ 
 ];

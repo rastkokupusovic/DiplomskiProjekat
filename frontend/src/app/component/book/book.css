@@ -2,6 +2,7 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    margin-top: 10px;
 }
 .lista-container{
     width: 100%;
@@ -11,9 +12,9 @@
     display: flex;
     flex-direction: column;
     border: 1px solid black;
-    height: 420px;
-    width: 200px;
-    margin-top: 10px;
+    height: 300px;
+    width: 170px;
+    margin-top: 15px;
     border-radius: 10px;
     margin-right: 10px;
     background-color: rgb(236, 234, 234);
@@ -55,6 +56,12 @@
 }
 .photo{
     width: 100%;
-    height: 250px;
+    height: 170px;
 }
 
+@media (max-width:1000px) {
+        .desna_strana{
+            display: none;
+        }
+      
+}

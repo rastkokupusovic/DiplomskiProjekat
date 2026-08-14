@@ -36,14 +36,21 @@ export class Profile implements OnInit {
   is_active=signal<UserActive | null>(null)
   userId!:string | null 
   ngOnInit(): void {
-  
-    this.get_my_informations()
-    this.get_number_of_followers()
-    this.get_number_of_following()
-    this.getFollowingUser()
-    this.loggedUser()
-    this.isUserActiv()
-  }
+
+  this.route.paramMap.subscribe(params => {
+
+    this.userId = params.get('id');
+
+    if (this.userId) {
+      this.get_my_informations();
+      this.get_number_of_followers();
+      this.get_number_of_following();
+      this.getFollowingUser();
+      this.isUserActiv();
+    }
+
+  });
+}
   
   openPopUp(){
     this.popUpFollowers=true
@@ -103,7 +110,7 @@ export class Profile implements OnInit {
   get_my_informations(){
     
     const token = localStorage.getItem("access_token")
-    this.userId=this.route.snapshot.paramMap.get('id')
+   
      if (token != null  && this.user!=undefined){
        this.userService.getInformation(this.userId!,token).subscribe(res=>{
            this.user.set(res)
@@ -129,7 +136,7 @@ export class Profile implements OnInit {
       const token = localStorage.getItem("access_token")
      if (token != null ){
       const decoded = this.userService.getDecodedAccessToken(token)
-      this.userId=this.route.snapshot.paramMap.get('id')
+ 
       const id = decoded.sub
       if (id==this.userId){
         return true
@@ -141,7 +148,7 @@ export class Profile implements OnInit {
     get_number_of_followers(){
     const token = localStorage.getItem("access_token")
      if (token != null ){
-      this.userId=this.route.snapshot.paramMap.get('id')
+  
        this.userService.getNumberofFollowers(this.userId!,token).subscribe(res=>{
           this.number_of_followers.set(res)
           console.log(this.number_of_followers)
@@ -154,8 +161,7 @@ export class Profile implements OnInit {
     get_number_of_following(){
    const token = localStorage.getItem("access_token")
      if (token != null ){
-     
-      this.userId=this.route.snapshot.paramMap.get('id')
+ 
        this.userService.getNumberofFollowing(this.userId!,token).subscribe(res=>{
           this.number_of_following.set(res)
           console.log(this.number_of_following)
@@ -167,7 +173,7 @@ export class Profile implements OnInit {
   getFollowingUser(){
       const token = localStorage.getItem("access_token")
         if (token != null ){
-            this.userId=this.route.snapshot.paramMap.get('id')
+     
             console.log(this.userId) 
             this.userService.doesUserFollowthisUser(this.userId!,token).subscribe(res=>{
             this.following_user.set(res)
@@ -183,7 +189,7 @@ export class Profile implements OnInit {
    startFollowing(){
          const token = localStorage.getItem("access_token")
         if (token != null ){
-           this.userId=this.route.snapshot.paramMap.get('id')
+           
            this.userService.startFollowing(this.userId!,token).subscribe(res=>{
             console.log(this.userId!)
             this.getFollowingUser()
@@ -199,7 +205,7 @@ export class Profile implements OnInit {
      stopFollowing(){
          const token = localStorage.getItem("access_token")
         if (token != null ){
-           this.userId=this.route.snapshot.paramMap.get('id')
+          
            this.userService.stopFollowing(this.userId!,token).subscribe(res=>{
             console.log(this.userId)
             console.log("reagujeeeeeeeee")
@@ -212,7 +218,7 @@ export class Profile implements OnInit {
         }
         }
         isUserActiv(){
-          this.userId=this.route.snapshot.paramMap.get('id')
+          
           this.userService.isUserActive(this.userId!).subscribe(res=>{
                 this.is_active.set(res)
                 console.log(this.is_active)

@@ -11,7 +11,7 @@ import { Registration } from '../component/registration/registration';
 import { EditPost } from '../component/edit-post/edit-post';
 import { EditPostModel } from '../models/post';
 import { Profile } from '../profile/profile';
-
+import { signal } from '@angular/core';
 @Injectable({
   providedIn: 'root',
 })
@@ -258,7 +258,11 @@ export class User {
       return this.http.get<TopReadersModel[]>(this.apiUser+`/top_readers_books`,{headers})
     }
   
-    isLogged(){
+    isLogged =signal<boolean>(
+  localStorage.getItem("access_token") !== null
+);
+
+  isLoggedd(){
       const isLoogedIn =localStorage.getItem("access_token")
       console.log(isLoogedIn)
       if (isLoogedIn!=null){

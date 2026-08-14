@@ -19,7 +19,7 @@ export class HighestRating implements OnInit{
     constructor(private bookService:BookService,private router:Router){
 
     }
-   list_books=signal<HighestRatingBooksModel[] | null>(null)
+   list_books=signal<HighestRatingBooksModel[] | []>([])
   getAllBooks(){
     const token = localStorage.getItem("access_token")
 

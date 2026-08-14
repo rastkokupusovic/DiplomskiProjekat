@@ -77,16 +77,43 @@ async def edit_post(user_id:UUID,text_post:str,file,post_id:UUID,session):
               "time_of_posting":record["time_of_posting"],
               "edited_at":record['edited_at']
           }
-async def get_posts_by_userId(user_id:UUID,session):
+async def get_posts_by_userId(current_user:UUID,user_id:UUID,session):
       
         result =await session.run(
-            """
-            MATCH (u:User{id:$user_id})-[:CREATE_POST]->(p:Post)
+           """
+            MATCH (u:User {id: $user_id})-[:CREATE_POST]->(p:Post)
+
             OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
-            WHERE u2.is_active = true
-            RETURN  u.id as user_id,u.username as username,u.photo as user_photo,p.id as id,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,COUNT(lp) as number_of_likes
+            OPTIONAL MATCH (u3:User {id: $current_user})-[my_like:LIKE_POST]->(p)
+
+            OPTIONAL MATCH (p)<-[:COMMENT_TO]-(c:Comment)
+            OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+
+            WITH
+            u,
+            p,
+            COUNT(DISTINCT lp) AS number_of_likes,
+            COUNT(DISTINCT c) + COUNT(DISTINCT c2) AS total_comments,
+            my_like IS NOT NULL AS isLiked
+
+            WHERE u.is_active = true
+
+            RETURN
+            u.id AS user_id,
+            u.username AS username,
+            u.photo AS user_photo,
+            p.id AS id,
+            p.text_post AS text_post,
+            p.photo AS photo,
+            p.time_of_posting AS time_of_posting,
+            number_of_likes,
+            total_comments,
+            isLiked
+
+            ORDER BY p.time_of_posting DESC
             """,
-            user_id=str(user_id)
+            user_id=str(user_id),
+            current_user=str(current_user)
 
         )
 
@@ -101,7 +128,9 @@ async def get_posts_by_userId(user_id:UUID,session):
                     "text_post":r["text_post"],
                     "photo":r["photo"],
                     "time_of_posting":r["time_of_posting"],
-                    "number_of_likes":r["number_of_likes"]
+                    "number_of_likes":r["number_of_likes"],
+                    "number_of_comments":r['total_comments'],
+                    "isLiked":r['isLiked']
     
             })
         return posts

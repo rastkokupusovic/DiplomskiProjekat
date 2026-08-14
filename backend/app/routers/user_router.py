@@ -146,7 +146,7 @@ async def new_post(text_post:str =Form(...),file: UploadFile | None = File(None)
 
 @router.get("/get_post_by_userId")
 async def get_posts_by_user_id(user_id:UUID,session=Depends(db.get_session),current_user=Depends(get_current_user)):
-            return await get_posts_by_userId(user_id,session)
+            return await get_posts_by_userId(current_user,user_id,session)
             
 @router.get("/get_post_by_following_users")
 async def get_posts_by_following(user_id=Depends(get_current_user),session=Depends(db.get_session)):
