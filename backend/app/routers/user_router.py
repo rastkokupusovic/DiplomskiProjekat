@@ -57,7 +57,7 @@ router= APIRouter(prefix="/users",tags=["users"])
 
 @router.post("/registration")
 async def create_user(user:UserCreate,session=Depends(db.get_session)):
-    created = await registration(user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.password2,user.photo,user.bio,session)
+    created = await registration(user.first_name,user.last_name,user.username,user.gmail,user.birth_date,user.role,user.password,user.password2,user.bio,session)
     return {"createad":created}
 @router.get("/users")  
 async def get_list_users(session=Depends(db.get_session)):

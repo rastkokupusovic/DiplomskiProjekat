@@ -9,7 +9,8 @@
             
                 <div class="photo_name">
                     <div class="photo">
-                        <img [src]="user.photo" class="photo">
+                         <img *ngIf="user.photo!=null" [src]="user.photo" class="photo">
+                       <img  *ngIf="user.photo==null" src="photos/profile.jpg" class="photo"> 
                     </div>
                     <div class="username" (click)="goToProfile(user.id)" >    
                         {{user.username}} 

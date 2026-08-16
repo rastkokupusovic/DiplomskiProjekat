@@ -1,4 +1,6 @@
 .photo_name_full_name{
+    margin-top: 4px;
+    margin-left: 3px;
     display: flex;
     flex-direction: column;
   

@@ -170,9 +170,13 @@ async def following_user_posts(user_id:UUID,session):
           user_id=str(user_id)
         )
         posts=[]
-      
+        
         async for r in result:
-            photo_user=f"http://localhost:9000/fotografije/{r['user_photo']}"
+            photo_user=None
+            if r['user_photo']==None:
+                  photo_user=None
+            else:
+                  photo_user=f"http://localhost:9000/fotografije/{r['user_photo']}"
             if r['photo']!=None:
                   photo=f"http://localhost:9000/fotografije/{r['photo']}"
             else:

@@ -2,10 +2,24 @@
         <div>
         <div class="gore">
             <div class="za_sliku">
-                 <div class = "slika"><img [src]="user()?.photo" class="slika"></div>
-                 <div *ngIf="loggedUser()==true">       
-                 <input type="file" (change)="onFileSelected($event)" >
-                        <button (click)="uploadPhoto()">potrdvi</button>
+                 <div class = "slika"><img *ngIf="user()?.photo!=null" [src]="user()?.photo" class="slika">
+                        <img  *ngIf="user()?.photo==null" src="photos/profile.jpg" class="slika"></div>
+
+                 <div *ngIf="loggedUser()==true"> 
+                        <div>
+                                <button (click)="changePhotoModel()">change photo</button>
+                        </div>
+                        <div class="confirmation" *ngIf="changePhoto==true">
+                               <div class="model">
+                                   <div class="x" (click)="xChangePhotoModel()">
+                                        X
+                                </div>
+                                <div class="select"><div><input type="file" (change)="onFileSelected($event)"></div>
+                       <div><button (click)="uploadPhoto()">change</button></div></div>    
+                               </div>
+                             
+                        </div>      
+                
                  </div>
                 </div>
            
@@ -46,8 +60,8 @@
                 <div (click)="showPosts()">Posts</div>
                 <div (click)="showReviews()">Reviews</div>
         </div>
-                <div  class = "popUp" *ngIf="popUpFollowers==true"><app-list-of-followers (closePopUp)="popUpFollowers=false"></app-list-of-followers></div>
-                 <div  class = "popUp" *ngIf="popUpFollowing==true"><app-list-of-following (closePopUp)="popUpFollowing=false"></app-list-of-following></div>
+                <div  class = "popUp" *ngIf="popUpFollowers==true"><app-list-of-followers (closePopUp)="popUpFollowers=false" (addFollowing)="get_number_of_following()"></app-list-of-followers></div>
+                 <div  class = "popUp" *ngIf="popUpFollowing==true"><app-list-of-following (closePopUp)="popUpFollowing=false" (addFollowing)="get_number_of_following()"></app-list-of-following></div>
                  
                  <div  class = "popUp" *ngIf="showPostsByUser==true">
                         <app-user-posts></app-user-posts>

@@ -23,6 +23,7 @@ export class ListOfFollowers implements OnInit{
   @Output() closePopUp =new EventEmitter()
   profile:boolean=true
   doesFolow=signal<DoesFollow | null>(null)
+  @Output() addFollowing=new EventEmitter()
   
   list_of_followers=signal<FollowersList[]>([])
   model:boolean=false
@@ -87,8 +88,10 @@ export class ListOfFollowers implements OnInit{
         if (token != null ){
            this.userService.startFollowing(userId,token).subscribe(res=>{
             console.log(userId)
+             this.addFollowing.emit()
             this.getAllFollowers()
             this.getAllFollowings()
+          
             return console.log(res)
        
 
@@ -100,13 +103,16 @@ export class ListOfFollowers implements OnInit{
         if (token != null ){
            this.userService.stopFollowing(userId,token).subscribe(res=>{
             console.log(userId)  
+            this.addFollowing.emit()
             this.getAllFollowers()
             this.getAllFollowings()
+           
             return console.log(res)
       
 
            })
         }
+                  
         }
         
 }

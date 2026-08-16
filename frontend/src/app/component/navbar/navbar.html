@@ -31,7 +31,8 @@
 </div>
     <div class="slika_more">  
          <div  class = "slika"(click)="userOptionsModal()">
-            <img class="slika" [src]="user()?.photo">
+              <img *ngIf="user()?.photo!=null" class="slika" [src]="user()?.photo">
+              <img *ngIf="user()?.photo==null" class="slika" src="photos/profile.jpg">
          </div>
          <div class="more" *ngIf="userOptions == true">
                 <div class="profile" (click)="goToProfile()">Profile</div>

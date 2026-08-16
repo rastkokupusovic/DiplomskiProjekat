@@ -118,15 +118,20 @@ async def get_reviews_by_book(book_id:UUID,session):
         list_of_reviews=[]
         
         record = await result.data()
-
+        
         if not record:
             return []
         
         for r in record:
-             list_of_reviews.append({
+            photo_user=None
+            if r['photo']==None:
+             photo_user=None
+            else:
+                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+            list_of_reviews.append({
                    "id":r["id"],
                   "username":r["username"],
-                  "photo":r["photo"],
+                  "photo":photo_user,
                   "time_of_post":r["time_of_post"],
                   "user_id":r["user_id"],
                   "rate":r["rate"],
@@ -163,7 +168,7 @@ async def get_reviews_by_user(user_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User{id:$user_id})-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book)
-                RETURN u.username as username,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
+                RETURN u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
 
               """,
               user_id=str(user_id)
@@ -172,8 +177,14 @@ async def get_reviews_by_user(user_id:UUID,session):
        
         lista_review=[]
         async for r in result:
-             lista_review.append({
+                photo_user=None
+                if r['photo']==None:
+                          photo_user=None
+                else:
+                    photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                lista_review.append({
                   'username':r['username'],
+                  "photo":photo_user,
                   'rate':r['rate'],
                   'description':r['description'],
                   'name':r['name'],

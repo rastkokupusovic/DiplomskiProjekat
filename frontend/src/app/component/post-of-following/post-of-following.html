@@ -3,7 +3,9 @@
     <div>
         <div class="photo_username_time">
             <div class="photo_username">
-            <div class="photo"><img [src]="post?.user_photo" class="photo"></div>
+            <div class="photo"><img *ngIf="post?.user_photo!=null" [src]="post?.user_photo" class="photo">
+          <img *ngIf="post?.user_photo==null" src="photos/profile.jpg" class="photo">
+          </div>
             <div (click)="goToProfile(post.user_id)">{{post.username}}</div>
             </div>
             <div class="time_and_dots">

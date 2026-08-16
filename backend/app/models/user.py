@@ -13,7 +13,6 @@ class UserCreate(BaseModel):
     role:Role
     password:str = Field(min_length=6)
     password2:str
-    photo:str
     bio:str
 
 

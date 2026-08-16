@@ -9,7 +9,7 @@ from app.db.db import s3
 from app.auth.auth import hash_password,verify_password
 async def registration(first_name:str,last_name:str,username:str,gmail:str,
                        birth_date:date,role:Role,password:str,password2,
-                       photo:str,bio:str,session):
+                     bio:str,session):
             
             hash=hash_password(password)
             is_active=True
@@ -39,8 +39,9 @@ async def registration(first_name:str,last_name:str,username:str,gmail:str,
                    raise HTTPException(400,"You need one upper and lower character and one digit and special characater")
             if password!=password2:
                    raise HTTPException(400,"You need same password")
+            
             result = await session.run(
-                    """CREATE (u:User {id:$id,first_name:$first_name,last_name:$last_name,username:$username,gmail:$gmail,birth_date:$birth_date,role:$role,password:$password,photo:$photo,bio:$bio,joining_date:$joining_date,is_active:$is_active})
+                    """CREATE (u:User {id:$id,first_name:$first_name,last_name:$last_name,username:$username,gmail:$gmail,birth_date:$birth_date,role:$role,password:$password,photo:null,bio:$bio,joining_date:$joining_date,is_active:$is_active})
                     RETURN u"""
                     ,
                     id=user_id,
@@ -51,7 +52,7 @@ async def registration(first_name:str,last_name:str,username:str,gmail:str,
                     birth_date=birth_date.isoformat(),
                     role=role, 
                     password=hash,
-                    photo=photo,
+
                     bio=bio,
                     joining_date=joining_date.isoformat(),
                     is_active=is_active
@@ -81,7 +82,11 @@ async def get_user(user_id,session):
             
         )
         record = await result.single()
-        photo=f"http://localhost:9000/fotografije/{record['photo']}"
+        photo=None
+        if record['photo']!=None:
+                photo=None
+        if record['photo'] is not None:
+                photo=f"http://localhost:9000/fotografije/{record['photo']}"
         return {
         "first_name": record["first_name"],
         "last_name": record["last_name"],
@@ -309,7 +314,12 @@ async def top_readers(session):
 
         top_list=[]
         for  r in record:
-                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                photo_user=None
+                if r['photo']==None:
+                        photo_user=None
+                else:
+                
+                        photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 top_list.append({
                         "first_name":r['first_name'],
                         "last_name":r['last_name'],
@@ -341,8 +351,12 @@ async def list_of_followers(user_id,session):
         )
         list_of_followers=[]
         async for r in result:
-              photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
-              list_of_followers.append({
+                photo_user=None
+                if r['photo']==None:
+                        photo_user=None
+                else:
+                        photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                list_of_followers.append({
                        "id":r["id"],
                        "first_name":r["first_name"],
                        "last_name":r["last_name"],
@@ -363,8 +377,12 @@ async def list_following(user_id,session):
         )
         list_of_following=[]
         async for r in result:
-              photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
-              list_of_following.append({
+                photo_user=None
+                if r['photo']==None:
+                        photo_user=None
+                else:
+                        photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                list_of_following.append({
                       "id":r["id"],
                        "first_name":r["first_name"],
                        "last_name":r["last_name"],
@@ -620,7 +638,12 @@ async def following_of_follower(current_user,session):
         record=await result.data()
         list_mutuals=[]
         for r in record:
-                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                photo_user=None
+                if r['photo']==None:
+                        photo_user=None
+                else:
+                                
+                        photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 list_mutuals.append({
                         
                         'id':r['id'],
@@ -648,7 +671,12 @@ async def searchUser(full_name:str,session):
         record = await result.data()
         
         for r in record:
-                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                photo_user=None
+                if r['photo']==None:
+                        photo_user=None
+                else:
+
+                        photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 user_list.append({
                         "id":r["id"],
                         "first_name": r["first_name"],

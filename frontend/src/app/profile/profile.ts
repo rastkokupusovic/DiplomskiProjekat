@@ -31,6 +31,7 @@ export class Profile implements OnInit {
   showPostsByUser:boolean=false
   showReviewsByUser:boolean=false
   showStatisticByUser:boolean=false
+  changePhoto:boolean=false
   following_user=signal<DoesFollow | null>(null)
   file!:File
   is_active=signal<UserActive | null>(null)
@@ -249,4 +250,15 @@ export class Profile implements OnInit {
         })
      }
       }
+
+    changePhotoModel(){
+      if (this.changePhoto==false){
+          this.changePhoto=true
+      }
+    }
+    xChangePhotoModel(){
+      if(this.changePhoto==true){
+        this.changePhoto=false
+      }
+    }
 }

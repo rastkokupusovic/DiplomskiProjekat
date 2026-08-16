@@ -17,6 +17,7 @@ export class ListOfFollowing implements OnInit{
       
   }
   @Output() closePopUp =new EventEmitter()
+  @Output() addFollowing=new EventEmitter()
   profile:boolean=true
   list_of_followings=signal<FollowingList[]>([])
    list_of_followings_for_logged=signal<FollowingList[]>([])
@@ -36,6 +37,7 @@ export class ListOfFollowing implements OnInit{
             this.list_of_followings.set(res)
             console.log(res)
             console.log(this.list_of_followings)
+          
           })
  
           }
@@ -84,7 +86,11 @@ export class ListOfFollowing implements OnInit{
                 console.log(userId)
           
                 this.getAllFollowingsForLogged()
+                        this.addFollowing.emit()
+                this.getAllFollowings()
+        
                 return console.log(res)
+                
            
     
                })
@@ -97,6 +103,8 @@ export class ListOfFollowing implements OnInit{
                 console.log(userId)  
                
                 this.getAllFollowingsForLogged()
+                this.getAllFollowings()
+                this.addFollowing.emit()
                 return console.log(res)
           
     
