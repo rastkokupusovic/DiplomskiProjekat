@@ -3,17 +3,21 @@
     margin-left: 3px;
     display: flex;
     flex-direction: column;
-  
+    flex: 1;
+    min-width: 0;
     gap: 1px;
     margin-bottom: 10px;
 }
 .all{
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap:10px;
     background-color: white;
     justify-content: space-between;
-    width: 250px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 5px;
 }
 .photo_name{
     display: flex;
@@ -63,6 +67,8 @@
 .mutuals_dugme{
     display: flex;
     flex-direction: column;
+     flex-shrink: 0;
+    align-items: flex-end;
 }
 .photo{
     height: 20px;

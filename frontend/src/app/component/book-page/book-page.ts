@@ -9,6 +9,7 @@ import { CreateReview } from '../create-review/create-review';
 import { HighestRating } from '../highest-rating/highest-rating';
 import { FormsModule } from '@angular/forms';
 import { EditReview } from '../edit-review/edit-review';
+import { UserActive } from '../../models/user';
 
 @Component({
   selector: 'app-book-page',
@@ -27,6 +28,7 @@ export class BookPage  implements OnInit{
   status=signal<BookStatus | null>(null)
   reviewModel:boolean=false
   rate:number=10
+  is_active=signal<UserActive | null>(null)
   moreModelDots:boolean=false
   modelEdit:boolean=false
   review_id!:string
@@ -163,4 +165,12 @@ export class BookPage  implements OnInit{
               this.modelEdit=false
             }
           }
+      isUserActiv(userId:string){
+          
+          this.userService.isUserActive(userId).subscribe(res=>{
+                this.is_active.set(res)
+                
+                
+          })
+        }
 }

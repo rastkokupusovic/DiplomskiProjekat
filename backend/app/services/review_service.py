@@ -168,7 +168,7 @@ async def get_reviews_by_user(user_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User{id:$user_id})-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book)
-                RETURN u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
+                RETURN u.id as user_id,u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
 
               """,
               user_id=str(user_id)
@@ -184,6 +184,7 @@ async def get_reviews_by_user(user_id:UUID,session):
                     photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
                 lista_review.append({
                   'username':r['username'],
+                  'user_id':r['user_id'],
                   "photo":photo_user,
                   'rate':r['rate'],
                   'description':r['description'],
@@ -200,6 +201,7 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
               MATCH (u:User)-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$bookId})
               WHERE r.rate = $rate
               RETURN u.username as username,
+                     u.photo as photo,
                      r.rate as rate,
                      r.description as description,
                      b.name as name,
@@ -214,13 +216,19 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
         )
         lista_review=[]
         async for r in result:
-              lista_review.append({
+            photo=None
+            if r['photo']==None:
+                photo=r['photo']
+            else:
+                photo=f"http://localhost:9000/fotografije/{r['photo']}"                
+            lista_review.append({
                     "username":r['username'],
                     "rate":r['rate'],
                     "description":r['description'],
                     "name":r['name'],
                     "review_id":r['review_id'],
                     "book_id":r['book_id'],
+                    "photo":photo,
                     "time_of_post":r['time_of_post']
               })
         return lista_review

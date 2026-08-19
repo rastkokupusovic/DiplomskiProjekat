@@ -178,7 +178,6 @@ async def edit_details(details,current_user,session):
                 u.username=$username,
                 u.gmail = $gmail,
                 u.birth_date = $birth_date,
-                u.photo = $photo,
                 u.bio = $bio
                 RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio
                 """,
@@ -188,7 +187,7 @@ async def edit_details(details,current_user,session):
                 username = details.username,
                 gmail = details.gmail,
                 birth_date= details.birth_date.isoformat(),
-                photo= details.photo,
+                
                 bio = details.bio
         )
         record = await result.single()

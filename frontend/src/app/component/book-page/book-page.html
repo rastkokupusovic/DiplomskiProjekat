@@ -61,12 +61,12 @@
                     <div class="rate">{{review.rate}}/10</div>
                       <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
                       <div>
-                      <div (click)="moreModel(review.id)">&#8942;</div>
+                      <div (click)="moreModel(review.review_id)">&#8942;</div>
                             <div *ngIf="moreModelDots==true" class="more">
-                                    <div *ngIf="review.id == current_review">
+                                    <div *ngIf="review.review_id == current_review">
                                           
                                              
-                                                <div *ngIf="isMyReview(review.user_id)" class="delete_post" (click)="modelForEditReview(review.id)">Edit</div>
+                                                <div *ngIf="isMyReview(review.user_id)" class="delete_post" (click)="modelForEditReview(review.review_id)">Edit</div>
                             
                                          
                                     </div>
@@ -80,7 +80,7 @@
                 </div>
                   
                 </div>
-                <div class="edit-review" *ngIf="modelEdit==true && review_id==review.id">
+                <div class="edit-review" *ngIf="modelEdit==true && review_id==review.review_id">
     <app-edit-review [review_id]="review_id" (reviewEdited)="getBookReviews()" (closePopUp)="modelEdit=false" (reviewEdited)="  getBookInformation()"></app-edit-review>
 
 </div>

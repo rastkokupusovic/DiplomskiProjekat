@@ -12,6 +12,7 @@ import { EditPost } from '../component/edit-post/edit-post';
 import { EditPostModel } from '../models/post';
 import { Profile } from '../profile/profile';
 import { signal } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
@@ -114,20 +115,29 @@ export class User {
     });
     return this.http.get<Comment[]>(this.apiUser+`/get_comments_for_post?post_id=${postId}`,{headers})
     }
-    createPost(text_post:string,file:File | null,token:string){
-       const form=new FormData();
-       form.append('text_post',text_post)
-       if (file!=null){
-       form.append('file',file)
-       }
-      const headers  =new HttpHeaders({
-         'Authorization':`Bearer ${token}`
-      })
-    return this.http.post<CreatePost>(this.apiUser+'/create_post',form,{headers})
+    
+
+  createPost(text_post: string, file: File | null, token: string) {
+    const form = new FormData();
+
+    form.append('text_post', text_post);
+
+    if (file != null) {
+      form.append('file', file);
     }
 
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    return this.http.post<CreatePost>(
+      this.apiUser + '/create_post',
+      form,
+      { headers }
+    );
+  }
+
  
-  
 
 
       likeComment(comment_id:string | null,token:string){

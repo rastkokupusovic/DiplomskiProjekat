@@ -27,7 +27,7 @@ export class CreatePost implements OnInit{
       if (input.files && input.files.length>0){
       this.file=input.files[0]
       }
-
+      
     }
   newPost(){
        const token = localStorage.getItem("access_token")

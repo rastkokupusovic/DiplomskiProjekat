@@ -1,23 +1,46 @@
-<div>
-    <div class = "reviews" *ngFor="let review of list_reviews()">
-    
-        <div class="book_name">
-            <div>Book Name:</div>  <div>{{review.name}}</div> 
-        </div>
-        <div class="rate">
-           <div>Rate:</div> <div>{{review.rate}}</div>
-        </div>
-        <div class="description">
-            <div>Description:</div><div>{{review.description}}</div>
-        </div>
-     
-    
-    
-    
-    </div>
+   
+   <div class="reviews">
+   <div class="all_reviews" *ngFor="let review of list_reviews()">
+            
+        
+        <div class = "review">
+                    
+                     <div class="user_photo_username_rate">
+                        <div class="user_photo"><img *ngIf="review.photo != null" [src]="review.photo" class="user_photo"> <img *ngIf="review.photo==null" src="photos/profile.jpg" class="user_photo"></div>
+                    <div class="gornji">
+                        <div class="username_rate">
+                                <div class="username" (click)="goToProfile(review.user_id)">{{review.username}}</div>
+                                <div class="rate">{{review.rate}}/10</div>
+                        </div>
+                     
+                    <div class="book_name">{{review.name}}</div>
+                    </div>
+                   
+                      <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
+                      <div>
+                      <div (click)="moreModel(review.review_id)">&#8942;</div>
+                            <div *ngIf="moreModelDots==true" class="more">
+                                    <div *ngIf="review.review_id == current_review">
+                                          
+                                             
+                                                <div *ngIf="isMyReview(review.user_id)" class="delete_post" (click)="modelForEditReview(review.review_id)">Edit</div>
+                            
+                                         
+                                    </div>
+                            </div>
+                            </div>
+                    </div>
+                    <div class="informacije">
+                   
+                    <div class="description">{{review.description}}</div>
+                    <div class="isEdited" *ngIf="review.isEdited==true">Edited at {{review.edited_at | date:'yyyy-MM-dd HH:mm'}}</div>
+                </div>
+                  
+                </div>
+                <div class="edit-review" *ngIf="modelEdit==true && review_id==review.review_id">
+    <app-edit-review [review_id]="review_id" (reviewEdited)="getReviewsByUser()" (closePopUp)="modelEdit=false"></app-edit-review>
 
-    
-
-
+</div>
+        </div>
 
 </div>

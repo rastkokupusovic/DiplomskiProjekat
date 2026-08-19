@@ -35,7 +35,7 @@ class EditDetails(BaseModel):
     username:str
     gmail:str
     birth_date:date
-    photo:str
+  
     bio:str
 class UserProfile(BaseModel):
     name:str

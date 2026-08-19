@@ -9,7 +9,7 @@ async def create_post(user_id:UUID,text_post:str,file,session):
     post_id = str(uuid.uuid4())
     time_of_post= datetime.now().astimezone()
     photo = None
-    if photo !=None:
+    if photo ==None:
       upload(file,post_id)
       photo=f"posts/{post_id}/{file.filename}"
     if len(text_post)>250 or len(text_post)<1:
@@ -120,13 +120,22 @@ async def get_posts_by_userId(current_user:UUID,user_id:UUID,session):
 
         posts=[]
         async for r in result:
+            photo_user=None
+            if r['user_photo']==None:
+                              photo_user=None
+            else:
+                  photo_user=f"http://localhost:9000/fotografije/{r['user_photo']}"
+            if r['photo']!=None:
+                              photo=f"http://localhost:9000/fotografije/{r['photo']}"
+            else:
+                  photo=r['photo']
             posts.append({
                     "user_id":r["user_id"],
                     "username":r["username"],
-                    "user_photo":r["user_photo"],
+                    "user_photo":photo_user,
                     "id":r["id"],
                     "text_post":r["text_post"],
-                    "photo":r["photo"],
+                    "photo":photo,
                     "time_of_posting":r["time_of_posting"],
                     "number_of_likes":r["number_of_likes"],
                     "number_of_comments":r['total_comments'],
