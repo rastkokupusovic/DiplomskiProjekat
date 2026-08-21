@@ -24,7 +24,8 @@
     <button (click)="searchUser()">search</button>
     <div class="search_prikaz">
          <div *ngFor="let u of listUsers()" class="userSearch">
-          <div class="slika"><img [src]="user()?.photo" class="slika"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
+          <div class="slika"><img *ngIf="u.photo!=null" class="slika" [src]="u.photo">
+              <img *ngIf="u.photo==null" class="slika" src="photos/profile.jpg"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
         </div>
     </div>
    

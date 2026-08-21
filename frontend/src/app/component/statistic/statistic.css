@@ -1,8 +1,29 @@
 .statuse{
     display: flex;
-    gap:30px
+    flex-direction: row;
+    gap:30px;
+    background-color: #f3f1f1;
+    border: 3px solid  #e4d1d1;
 }
 .books{
     display: flex;
-    gap:20px
+    gap:30px;
+    
+}
+.status{
+    display: flex;
+    flex-direction: column;
+    gap:30px
+}
+.book{
+    display: flex;
+    gap:5px;
+    flex-direction: column;
+}
+.sve{
+    display: flex;
+    flex-direction: column;
+    background-color: #f3f1f1;
+    border: 3px solid  #e4d1d1;
+    gap:10px
 }

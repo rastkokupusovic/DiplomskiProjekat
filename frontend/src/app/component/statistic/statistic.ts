@@ -1,7 +1,7 @@
 import { Component, OnInit,signal } from '@angular/core';
 import { User } from '../../service/user';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { StatusBooks } from '../../models/book';
 
 @Component({
@@ -11,7 +11,7 @@ import { StatusBooks } from '../../models/book';
   styleUrl: './statistic.css',
 })
 export class Statistic implements OnInit {
-  constructor(private userService:User,private route:ActivatedRoute){
+  constructor(private userService:User,private route:ActivatedRoute,private router:Router){
 
   }  
   ngOnInit(): void {
@@ -30,5 +30,9 @@ export class Statistic implements OnInit {
         })
    }   
 }
-  
+   goToBookPage(bookId:string){
+    console.log('didid')
+    console.log(bookId)
+    this.router.navigate([`/getBook/${bookId}`])
+  }
   }

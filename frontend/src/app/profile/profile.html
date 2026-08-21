@@ -6,8 +6,8 @@
                         <img  *ngIf="user()?.photo==null" src="photos/profile.jpg" class="slika"></div>
 
                  <div *ngIf="loggedUser()==true"> 
-                        <div>
-                                <button (click)="changePhotoModel()">change photo</button>
+                        <div class="change_photo">
+                                <button (click)="changePhotoModel()" class="change_photo_button">change photo</button>
                         </div>
                         <div class="confirmation" *ngIf="changePhoto==true">
                                <div class="model">
@@ -25,7 +25,7 @@
            
             <div class = "informacije" *ngIf="user">
             <div class ="gornje_informacije">
-            <div class="ime_prezime">{{user()?.first_name}} {{user()?.last_name}}</div>
+            <div class="ime_prezime"><div class="ime">{{user()?.first_name}}</div> <div class="prezime">{{user()?.last_name}}</div></div>
 
              <div class="followers"><p (click)="openPopUp()">Followers: {{number_of_followers()}}</p></div>
              <div class = "following" (click)="openPopUpFollowing()"><p>Following: {{number_of_following()}}</p></div>

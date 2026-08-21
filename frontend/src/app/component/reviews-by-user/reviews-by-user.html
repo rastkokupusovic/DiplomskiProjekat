@@ -13,7 +13,7 @@
                                 <div class="rate">{{review.rate}}/10</div>
                         </div>
                      
-                    <div class="book_name">{{review.name}}</div>
+                    <div class="book_name" (click)="goToBookPage(review.book_id)">{{review.name}}</div>
                     </div>
                    
                       <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>

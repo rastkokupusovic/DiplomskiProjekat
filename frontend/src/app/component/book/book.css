@@ -1,8 +1,9 @@
 .sve{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     height: 100%;
     margin-top: 10px;
+    gap:15px
 }
 .lista-container{
     width: 100%;
@@ -29,13 +30,18 @@
 
 .search{
     display: flex;
-    flex-direction: row;
-    width: 100%;
+    position: sticky;
+    flex-direction: column;
+    margin-top: 15px;
     gap:30px;
+     align-self: flex-start;
+     top:0;
+     margin-left: 15px;
+   
 }
 .title_author{
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap:15px
 }
 .lista-sidebar{

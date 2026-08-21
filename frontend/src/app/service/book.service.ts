@@ -52,6 +52,9 @@ export class BookService {
        const headers = new HttpHeaders({
         'Authorization':`Bearer ${token}`
       })
+      if (typeof(rate)!='number'){
+          return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_book?book_id=${bookId}`)
+      }
       return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_rating?rate=${rate}&bookId=${bookId}`,{headers})
     }
     }

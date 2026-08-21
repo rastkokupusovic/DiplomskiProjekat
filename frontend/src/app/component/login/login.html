@@ -18,14 +18,17 @@
         </div>
     
         <div *ngIf="modelForActivating==true">
-            <div>
+            <div class="confirmation">
+
+                <div class="aktiviraj">
                 <div>
-                                    VAS NALOG NIJE AKTIVAN
+                                    YOUR ACCOUNT IS NOT ACTIVE
                 </div>
                 <div>
                      <button (click)="activateUser()">
-                            AKTIVIRAJ
+                            Active
                      </button>
+                </div>
                 </div>
             </div>
 

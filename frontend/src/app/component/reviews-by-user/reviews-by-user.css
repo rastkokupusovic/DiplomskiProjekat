@@ -191,3 +191,6 @@
     flex-direction: row;
     gap:10px
 }
+.book_name{
+    font-weight: bold;
+}

@@ -150,6 +150,7 @@ export class BookPage  implements OnInit{
   }
   moreModel(review_id:string){
         this.current_review=review_id
+        console.log(this.current_review)
         if(this.moreModelDots==false){
           this.moreModelDots=true
         }else{
@@ -159,8 +160,10 @@ export class BookPage  implements OnInit{
    modelForEditReview(review_id:string){
        
             this.review_id = review_id
+            console.log(review_id)
             if(this.modelEdit==false){
               this.modelEdit=true
+              this.moreModelDots=false
             }else{
               this.modelEdit=false
             }

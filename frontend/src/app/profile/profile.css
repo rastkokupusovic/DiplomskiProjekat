@@ -15,13 +15,17 @@
     text-align: center;
     position: relative;
 }
-.change_photo{
-    display: none;
-    position: absolute;
+.change_photo {
+    margin-top: 5px;
     
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.za_sliku:hover .change_photo{
-    display: block;
+.change_photo_button{
+    width: 100px;
+    height: 30px;
+    border-radius: 40px;
 }
 .informacije{
     display: flex;
@@ -42,8 +46,18 @@
 .ime_prezime{
     text-align: left;
     width: px;
+    display: flex;
+    flex-direction: row;
+    gap:10px
 
 }
+.prezime::first-letter{
+    text-transform: uppercase;
+}
+.ime::first-letter{
+    text-transform: uppercase;
+}
+
 .followers{
     text-align: right;
 

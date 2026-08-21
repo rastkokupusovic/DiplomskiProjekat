@@ -1,7 +1,8 @@
 .photo_name_full_name{
+    margin-top: 2px;
     display: flex;
     flex-direction: column;
-  
+    
     gap: 1px;
     margin-bottom: 10px;
 }
@@ -10,9 +11,11 @@
     flex-direction: row;
     gap:10px;
     background-color: white;
-    justify-content: space-between;
+    justify-content: center;
     width: 100%;
     min-width: 0;
+    border: 1px solid  #c9c1c1;
+    
 }
 .photo_name{
     display: flex;
@@ -24,12 +27,12 @@
 .photo{
     
     border-radius: 20px;
-
+    
     align-items: center;
     font-size: smaller;
 }
 .username{
-  font-size:medium
+  font-size:smaller
     
 }
 .full_name{

@@ -170,6 +170,31 @@ async def get_details(id:UUID,session):
         "bio": record["bio"],
     }
 async def edit_details(details,current_user,session):
+        
+        valid_email = await session.run(
+                            """
+                                MATCH (u:User{gmail:$gmail})
+                                RETURN u.gmail as gmail,u.id as id
+                            """,
+                            gmail = details.gmail
+                    )
+        ve_r=await valid_email.single()
+        if ve_r is not None and ve_r['id'] !=current_user:
+                            raise HTTPException(400,"this gmail existing in database")
+        valid_username = await session.run(
+                            """
+                                MATCH (u:User{username:$username})
+                                RETURN u.username as username,u.id as id
+                            """,
+                            username=details.username
+                    )
+        ve_u=await valid_username.single()
+        if ve_u is not None and ve_u['id'] != current_user:
+                           raise HTTPException(400,"this username existing in database")
+
+
+
+
         result = await session.run(
                 """
                 MATCH (u:User {id:$id}) 

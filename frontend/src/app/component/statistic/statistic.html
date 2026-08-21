@@ -11,8 +11,10 @@
                     
               <div class = "book "*ngFor="let status of list_books()">
                 <div *ngFor="let book of status.books">
-  
-                    {{book.name}}
+                    <div (click)="goToBookPage(book.id)">
+                             {{book.name}}
+                    </div>
+                   
             
                 </div>
             </div>

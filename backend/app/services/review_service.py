@@ -129,7 +129,7 @@ async def get_reviews_by_book(book_id:UUID,session):
             else:
                 photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
             list_of_reviews.append({
-                   "id":r["id"],
+                   "review_id":r["id"],
                   "username":r["username"],
                   "photo":photo_user,
                   "time_of_post":r["time_of_post"],
@@ -199,7 +199,7 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
 
               """
               MATCH (u:User)-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$bookId})
-              WHERE r.rate = $rate
+              WHERE $rate IS NULL or r.rate = $rate
               RETURN u.username as username,
                      u.photo as photo,
                      r.rate as rate,

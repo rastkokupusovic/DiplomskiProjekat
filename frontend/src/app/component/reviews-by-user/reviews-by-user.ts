@@ -35,6 +35,7 @@ export class ReviewsByUser implements OnInit{
              this.userId=this.route.snapshot.paramMap.get('id')   
         this.userService.getReviewsByUser(this.userId!,token).subscribe(res=>{
           this.list_reviews.set(res)
+          console.log(res)
         })
    }   
 }
@@ -70,5 +71,8 @@ export class ReviewsByUser implements OnInit{
     }
       goToProfile(user_id:string){
     this.router.navigate([`/profile/${user_id}`])
+  }
+  goToBookPage(bookId:string){
+    this.router.navigate([`/getBook/${bookId}`])
   }
 }

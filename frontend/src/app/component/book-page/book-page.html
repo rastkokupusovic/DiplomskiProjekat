@@ -40,6 +40,9 @@
         <div class="filter">
              <select [(ngModel)]="rate">
 
+                <option  [ngValue]="null">
+                    
+                 </option>
                <option *ngFor="let r of rates" [ngValue]="r">
                     {{r}}
                  </option>
@@ -81,7 +84,7 @@
                   
                 </div>
                 <div class="edit-review" *ngIf="modelEdit==true && review_id==review.review_id">
-    <app-edit-review [review_id]="review_id" (reviewEdited)="getBookReviews()" (closePopUp)="modelEdit=false" (reviewEdited)="  getBookInformation()"></app-edit-review>
+    <app-edit-review [review_id]="review_id" (reviewEdited)="getBookReviews()" (reviewEdited)="modelEdit=false" (closePopUp)="modelEdit=false" (reviewEdited)="  getBookInformation()"></app-edit-review>
 
 </div>
         </div>
@@ -89,7 +92,11 @@
         </div>
         <div class="status_button">
             <div class="status">
-                <div class="your_status"><div>Your Status<div>{{status()?.status}}</div></div>
+                <div class="your_status"><div>Your Status<div *ngIf="status()?.status=='done'">done</div>
+                <div *ngIf="status()?.status=='planning_to_read'">planning</div>
+                <div *ngIf="status()?.status=='reading'">reading</div>
+            
+            </div>
             </div>
         </div>
          
