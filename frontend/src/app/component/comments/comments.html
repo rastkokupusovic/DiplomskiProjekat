@@ -4,7 +4,8 @@
     <div class="komentar" *ngFor="let comment of list_comments()">
 
           <div class="glavni_kom">
-           <div class="photo_username"><div class="photo"></div><div>{{comment.username}}</div></div>
+           <div *ngIf="comment.is_active==true" class="photo_username"><div class="photo"></div><div>{{comment.username}}</div></div>
+           <div *ngIf="comment.is_active==false">[Deactived]</div>
            <div class="tekst">{{comment.text}}</div> 
               <div class="lajk_broj">
                 <div    (click)="comment.isLiked? unlikeComment(comment.main_comment_id):likeComment(comment.main_comment_id)" [ngClass]="comment.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comment.number_of_likes}})</div> 
@@ -21,8 +22,9 @@
            
                 <div *ngIf="currentCommentId==comment.main_comment_id">
                 <div class="podkomentar"*ngFor="let comments of comment.comments">
-                   <div class="photo_username"><div class="photo"></div><div class="username">{{comments.username}}</div></div>
-                    <div class="kom">{{comments.text}}</div>
+                   <div *ngIf="comments.is_active==true" class="photo_username"><div class="photo"></div><div class="username">{{comments.username}}</div></div>
+                   <div *ngIf="comments.is_active==false">[Deactived]</div> 
+                   <div class="kom">{{comments.text}}</div>
                       <div class="lajk_broj">
                 <div    (click)="comments.isLiked? unlikeComment(comments.comment_id):likeComment(comments.comment_id)" [ngClass]="comments.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comments.number_of_likes}})</div> 
               </div> 

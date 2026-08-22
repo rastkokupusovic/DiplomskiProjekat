@@ -21,7 +21,7 @@ export class Registration implements OnInit {
   username:string=''
   gmail:string=''
   birth_date:string=''
-  role:string=''
+  role:string='user'
   password:string=''
   password2:string=''
   photo:string=''

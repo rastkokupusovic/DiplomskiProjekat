@@ -13,6 +13,7 @@ export interface ReviewResponse{
     isEdited:boolean
     edited_at:string
     book_id:string
+    is_active:boolean
 }
 export interface CreateReview{
     rate:number,

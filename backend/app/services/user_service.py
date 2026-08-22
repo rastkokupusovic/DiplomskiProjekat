@@ -329,6 +329,7 @@ async def top_readers(session):
         result=await session.run(
                 """
                 MATCH (u:User)-[r:CONNECTION{status:"done"}]-(b:Book)
+                WHERE u.is_active = true
                 RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo,COUNT(b) as count
                 ORDER BY count DESC
                 LIMIT 3

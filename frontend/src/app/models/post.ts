@@ -20,3 +20,11 @@ export interface EditPostModel{
 export interface IsLikedPost{
         isLiked:boolean
 }
+export interface LikeList{
+    id:string,
+    first_name:string,
+    last_name:string,
+    username:string,
+    photo:string
+    
+}

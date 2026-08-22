@@ -1,11 +1,13 @@
-<div>
+<div class = "sve">
+        <div class="registracija">
 
+        
     <div class="first_name">
-            <input type="text" placeholder="first_name"  [(ngModel)]="first_name">
+            <input type="text" placeholder="first name"  [(ngModel)]="first_name">
     </div>
     
     <div class="last_name">
-            <input type="text" placeholder="last_name"  [(ngModel)]="last_name">
+            <input type="text" placeholder="last name"  [(ngModel)]="last_name">
     </div>
     
     <div class="username">
@@ -18,13 +20,11 @@
     </div>
    
     <div class="birth_date">
-        <input type="text" placeholder="birth_date"  [(ngModel)]="birth_date">
+        <input type="date" placeholder="birth date"  [(ngModel)]="birth_date">
 
     </div>
     
-    <div class="role">
-            <input type="text" placeholder="role"  [(ngModel)]="role">
-    </div>
+   
     
     <div class="password">
             <input type="password" placeholder="password" [(ngModel)]="password">
@@ -32,18 +32,16 @@
     <div class="password2">
             <input type="password" placeholder="password"  [(ngModel)]="password2">
     </div>
-    <div class="photo">
-            <input type="text" placeholder="photo"  [(ngModel)]="photo">
-    </div>
+    
     <div class="bio">
             <input type="text" placeholder="bio"  [(ngModel)]="bio">
     </div>
 
     <div>
-        <button (click)=" registration()"> Registruj se</button>
+        <button (click)="registration()"> Registruj se</button>
     </div>
     
 
-
+    </div>
 
 </div>

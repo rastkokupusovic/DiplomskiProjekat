@@ -377,11 +377,11 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
 
                 WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,COUNT(DISTINCT lc2) as comment_number_of_likes, EXISTS((current_user)-[:LIKE_COMMENT]->(c2)) AS comment_isLiked
                 ORDER BY c2.time_of_posting ASC
-                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked} END)  as list_of_comments,number_of_likes,isLiked
+                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked,is_active:u2.is_active} END)  as list_of_comments,number_of_likes,isLiked
                
                 WITH c, u, list_of_comments,number_of_likes,isLiked
                 ORDER BY c.time_of_posting DESC
-                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments,number_of_likes,isLiked
+                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments,number_of_likes,isLiked,u.is_active as is_active
             """,
             post_id=str(post_id),
             user_id=str(user_id)
@@ -399,6 +399,7 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
             "user_photo": r["photo"],
             "number_of_likes":r["number_of_likes"],
             "isLiked":r['isLiked'],
+            "is_active":r['is_active'],
         "comments": [
             {
                 "comment_id":c["comment_id"],
@@ -407,7 +408,8 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
                 "username": c["username"],
                 "photo": c["photo"],
                  "number_of_likes":c["number_of_likes"],
-                 "isLiked":c["isLiked"]
+                 "isLiked":c["isLiked"],
+                 "is_active":c['is_active']
             }
             for c in r["list_of_comments"]
         ]
@@ -540,3 +542,31 @@ async def upload_profile_photo(user_id:UUID,file,session):
 
 def upload(file,post_id):
     s3.upload_fileobj(file.file, "fotografije", f"posts/{post_id}/{file.filename}")
+
+async def get_list_of_likes(post_id:UUID,session):
+      result = await session.run(
+              """
+                  MATCH(u:User)-[lk:LIKE_POST]->(p:Post{id:$post_id})
+                  WHERE u.is_active = true
+                  RETURN u.first_name as first_name,u.last_name as last_name,u.id as id,u.username as username,u.photo as photo
+              """,
+              post_id=str(post_id)
+
+            
+      )
+      list_of_likes=[]
+      async for r in result:
+                      photo_user=None
+                      if r['photo']==None:
+                              photo_user=None
+                      else:
+                              photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                      list_of_likes.append({
+                            "id":r["id"],
+                             "first_name":r["first_name"],
+                             "last_name":r["last_name"],
+                            "username":r["username"],
+                            "photo":photo_user
+                    })
+      return list_of_likes
+      

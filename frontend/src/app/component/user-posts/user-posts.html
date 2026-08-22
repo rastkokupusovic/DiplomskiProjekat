@@ -41,6 +41,7 @@
            
         </div>
         
+        
         <div class="post">
             <div class="text_post">
                 {{post.text_post}}
@@ -54,7 +55,7 @@
         <div class="kom_lajk_napisi">
            <div class="kom_lajk">
             <div class="lajk_broj">
-            <div (click)="post.isLiked? unlikePost(post.id):likePost(post.id)" class="like"  [ngClass]="post.isLiked? 'crvena' : 'bela'"> ❤ </div><div class="broj_lajkova">({{post.number_of_likes}})</div> 
+            <div (click)="post.isLiked? unlikePost(post.id):likePost(post.id)" class="like"  [ngClass]="post.isLiked? 'crvena' : 'bela'"> ❤ </div><div (click)="showModelLikes(post.id)" class="broj_lajkova">({{post.number_of_likes}})</div> 
                        </div>
            <div class="komentar" (click)="getCommentsByPost(post.id)">
             <div>💬</div> <div>({{post.number_of_comments}})</div>
@@ -69,7 +70,13 @@
                      </div>
     </div>
         
-       
+        <div *ngIf="modelLikes==true">
+            <div *ngIf="current_post6==post.id" class="list-of-likes">
+                <app-list-of-likes [postId]="post.id" (closePopUp)="modelLikes=false"></app-list-of-likes>
+
+            </div>
+
+       </div>
         
         <div *ngIf="show_comments==true">
             <div *ngIf="current_post==post.id">

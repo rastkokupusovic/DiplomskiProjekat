@@ -1,0 +1,22 @@
+.sve{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    min-height: 100vh;
+    align-items: center;
+    flex-direction: column;
+   
+}
+.registracija{
+  display: flex;
+        
+        flex-direction: column;
+        background-color: gray;
+        align-items:  center;
+        width: 300px;
+        height: 600px;
+        padding: 20px;
+        border-radius: 10px;
+        gap:20px;
+        justify-content: center;
+}

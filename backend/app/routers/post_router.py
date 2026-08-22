@@ -1,5 +1,5 @@
 from fastapi import APIRouter,Depends,HTTPException
-from app.services.post_service import count_likes,count_comments_by_post,get_post_byId
+from app.services.post_service import count_likes,count_comments_by_post,get_post_byId,get_list_of_likes
 from uuid import UUID
 from app.db.db import db
 from app.auth.auth import get_current_user
@@ -14,3 +14,6 @@ async def get_number_of_comments(post_id,session=Depends(db.get_session),current
 @router.get('/get_post_by_id')
 async def get_post_by_id(post_id,session=Depends(db.get_session),current_user=Depends(get_current_user)):
     return await get_post_byId(post_id,session)
+@router.get("/get_list_of_likes_by_post")
+async def get_list_of_likes_post(post_id,session=Depends(db.get_session),current_user=Depends(get_current_user)):
+    return await get_list_of_likes(post_id,session)

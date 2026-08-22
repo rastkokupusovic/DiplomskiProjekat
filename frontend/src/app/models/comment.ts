@@ -7,7 +7,8 @@ export interface CommentOfCommentRead{
     user_photo:string | null
     number_of_comments:number 
     number_of_likes:number | null
-    isLiked:boolean
+    isLiked:boolean,
+    is_active:boolean
 }
 
 export interface Comment{
@@ -20,6 +21,7 @@ export interface Comment{
     comments:CommentOfCommentRead[]
     number_of_likes:number
     isLiked:boolean
+    is_active:boolean
 }
 
 export interface CommentModel{

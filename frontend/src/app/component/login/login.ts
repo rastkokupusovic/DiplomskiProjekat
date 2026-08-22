@@ -67,7 +67,9 @@ export class Login {
         )
     }
 
-
+    goToRegistration(){
+        this.router.navigate(['registration'])
+    }
 
       }
     

@@ -10,10 +10,11 @@ import { Router } from '@angular/router';
 import { CreateComment } from '../create-comment/create-comment';
 import { EditDetails } from '../edit-details/edit-details';
 import { EditPost } from '../edit-post/edit-post';
+import { ListOfLikes } from '../list-of-likes/list-of-likes';
 
 @Component({
   selector: 'app-post-of-following',
-  imports: [CommonModule,Comments,CreateComment,EditPost],
+  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes],
   templateUrl: './post-of-following.html',
   styleUrl: './post-of-following.css',
 })
@@ -37,6 +38,8 @@ export class PostOfFollowing implements OnInit{
   createCommentModel:boolean=false
   moreModelDots:boolean=false
   modelEdit:boolean = false
+  modelLikes:boolean=false
+  current_post6!:string | null
   confirmation=signal<boolean>(false)
   @Output() addComment=EventEmitter
   @Output() post_id!: string
@@ -163,6 +166,12 @@ export class PostOfFollowing implements OnInit{
         this.current_post5 = post_id
         if (this.confirmation()==false){
           this.confirmation.set(true)
+        }
+      }
+      showModelLikes(post_id:string){
+        this.current_post6=post_id
+        if(this.modelLikes==false){
+          this.modelLikes=true
         }
       }    
   }

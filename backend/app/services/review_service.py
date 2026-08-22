@@ -109,7 +109,7 @@ async def get_reviews_by_book(book_id:UUID,session):
                 WITH u,r,b,r.edited_at IS NOT NULL as isEdited
                 
                 
-                RETURN u.photo as photo,r.time_of_post as time_of_post, u.id as user_id, u.username as username,r.rate as rate,r.description as description,b.name as name,b.id as book_id,r.id as id,isEdited,r.edited_at as edited_at
+                RETURN u.photo as photo,r.time_of_post as time_of_post, u.id as user_id, u.username as username,r.rate as rate,r.description as description,b.name as name,b.id as book_id,r.id as id,isEdited,r.edited_at as edited_at,u.is_active as is_active
 
               """,
               book_id=str(book_id)
@@ -139,7 +139,8 @@ async def get_reviews_by_book(book_id:UUID,session):
                     "book_id":r["book_id"],
                     "name":r["name"],
                     "isEdited":r["isEdited"],
-                    "edited_at":r["edited_at"]
+                    "edited_at":r["edited_at"],
+                    "is_active":r['is_active']
              })
         return list_of_reviews
 async def get_reviews_by_user_for_one_book(user_id:UUID,book_id:UUID,session):

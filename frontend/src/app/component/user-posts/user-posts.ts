@@ -7,10 +7,11 @@ import { CurrentPost } from '../../models/post';
 import { CreateComment } from '../create-comment/create-comment';
 import { EditPost } from '../edit-post/edit-post';
 import { Comments } from '../comments/comments';
+import { ListOfLikes } from '../list-of-likes/list-of-likes';
 
 @Component({
   selector: 'app-user-posts',
-  imports: [CommonModule,CreateComment,EditPost,Comments],
+  imports: [CommonModule,CreateComment,EditPost,Comments,ListOfLikes],
   templateUrl: './user-posts.html',
   styleUrl: './user-posts.css',
 })
@@ -22,7 +23,9 @@ export class UserPosts implements OnInit{
     this.getAllPosts()
     
   }
-  post_id!:string | null 
+  modelLikes:boolean=false
+  post_id!:string | null
+  
   userId!:string | null
   listPosts=signal<PostModel[] | null>(null)
   isLike!:LikedModel | null
@@ -35,6 +38,7 @@ export class UserPosts implements OnInit{
   current_post3!:string | null
   current_post4!:string | null
   current_post5!:string | null
+  current_post6!:string | null
    confirmation=signal<boolean>(false)
   getAllPosts(){
 
@@ -170,6 +174,12 @@ export class UserPosts implements OnInit{
         this.current_post5 = post_id
         if (this.confirmation()==false){
           this.confirmation.set(true)
+        }
+      }
+      showModelLikes(post_id:string){
+        this.current_post6=post_id
+        if(this.modelLikes==false){
+          this.modelLikes=true
         }
       }    
   }
