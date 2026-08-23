@@ -1,0 +1,21 @@
+<div class="sve">
+    <div class="naslov">Notifications</div>
+    <div  *ngFor="let notification of list_of_notification()">
+        
+        <div class="notifikacije">
+                <div class="notifikacija" [ngClass]="notification.is_read? 'white' : 'grey'">
+                       <div><img [src]="notification.sender_photo" class="photo"></div>
+                    <div>
+                       <div *ngIf="notification.type=='liked_post'"><div>{{notification.sender_username }} has liked your post</div></div>
+                     <div *ngIf="notification.type=='comment_to_post'"><div>{{notification.sender_username }} has commented your post</div></div>
+                    <div *ngIf="notification.type=='comment_to_comment'"><div>{{notification.sender_username }} has commented your comment</div></div>   
+                     <div *ngIf="notification.type=='start_follow'"><div>{{notification.sender_username }} has started to follow you</div></div>   
+                    </div>
+                    <div class="datum">{{notification.created_at | date:'yyyy-MM-dd HH:mm'}}</div>
+                 </div>
+        
+
+    </div>
+
+</div>
+</div>

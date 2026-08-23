@@ -13,6 +13,7 @@ import { EditPostModel } from '../models/post';
 import { Profile } from '../profile/profile';
 import { signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { Notification } from '../models/notification';
 @Injectable({
   providedIn: 'root',
 })
@@ -333,6 +334,19 @@ export class User {
   return this.http.post<ProfilePhoto>(this.apiUser + '/upload_profile_photo',formData, { headers }
   );
 }
+  showNotifications(token:string){
+      const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.get<Notification[]>(this.apiUser+`/getNotifications`,{headers})
+  }
+  showNotificationsNav(token:string){
+      const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.get<Notification[]>(this.apiUser+`/getNotificationsNavbar`,{headers})
+  }
+
   }
   
 

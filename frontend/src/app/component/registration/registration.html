@@ -3,45 +3,49 @@
 
         
     <div class="first_name">
-            <input type="text" placeholder="first name"  [(ngModel)]="first_name">
+            <input type="text" required placeholder="first name" #firstNameModel="ngModel" [(ngModel)]="first_name">
     </div>
     
     <div class="last_name">
-            <input type="text" placeholder="last name"  [(ngModel)]="last_name">
+            <input type="text" required placeholder="last name" #lastNameModel="ngModel" [(ngModel)]="last_name">
     </div>
     
     <div class="username">
-        <input type="text" placeholder="username"  [(ngModel)]="username">
+        <input type="text" placeholder="username"  required [(ngModel)]="username">
 
     </div>
     <div class="gmail">
-        <input type="text" placeholder="gmail"  [(ngModel)]="gmail">
+        <input type="email" placeholder="gmail"  required name="gmail" #gmailModel="ngModel"  [(ngModel)]="gmail">
 
     </div>
+    <div *ngIf="gmailModel.invalid && gmailModel.touched">
+        Neispravan email.
+        </div>
    
     <div class="birth_date">
-        <input type="date" placeholder="birth date"  [(ngModel)]="birth_date">
+        <input type="date" placeholder="birth date"  required [(ngModel)]="birth_date">
 
     </div>
     
    
     
     <div class="password">
-            <input type="password" placeholder="password" [(ngModel)]="password">
+            <input type="password" placeholder="password" #passwordModel="ngModel" required [(ngModel)]="password">
     </div>
     <div class="password2">
-            <input type="password" placeholder="password"  [(ngModel)]="password2">
+            <input type="password" placeholder="password" required [(ngModel)]="password2">
     </div>
     
     <div class="bio">
-            <input type="text" placeholder="bio"  [(ngModel)]="bio">
+            <input type="text" placeholder="bio" required [(ngModel)]="bio">
     </div>
 
     <div>
-        <button (click)="registration()"> Registruj se</button>
+        <button (click)="registration()" [disabled]="firstNameModel.invalid || lastNameModel.invalid || gmailModel.invalid || passwordModel.invalid"> Regist</button>
     </div>
-    
+        {{errorMessage()}}
 
     </div>
 
 </div>
+>

@@ -69,3 +69,12 @@
     border-radius: 90px;
     padding: 2px;
 }
+.notifikacija{
+    position: relative;
+}
+
+.notifikacije{
+    position:absolute;
+       top: -5px;
+    right: -5px;
+}

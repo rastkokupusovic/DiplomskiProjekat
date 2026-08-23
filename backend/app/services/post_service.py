@@ -4,6 +4,7 @@ from uuid import UUID
 import uuid
 from fastapi import APIRouter,Depends,HTTPException
 from app.db.db import s3
+from app.services.notification_service import create_notification
 async def create_post(user_id:UUID,text_post:str,file,session):
     
     post_id = str(uuid.uuid4())
@@ -245,18 +246,20 @@ async def like_post(user_id:UUID,post_id:UUID,session):
               """
               MATCH (u:User{id:$user_id})
               MATCH (p:Post{id:$post_id})
+              MATCH (u2:User)-[:CREATE_POST]->(p)
               MERGE (u)-[:LIKE_POST]->(p)
-              RETURN u.username as username,u.photo as photo,p.text_post as text_post
+              RETURN u.username as username,u.photo as photo,p.text_post as text_post,u2.id as receiver
               """,
               user_id=str(user_id),
               post_id=str(post_id)
 
         )
-        
+       
         record=await result.single()
+
         if not record:
                 return None
-        
+        await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="liked_post",session=session,post_id=post_id)   
 
         return {
               "username":record["username"],
@@ -310,7 +313,9 @@ async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None
             MATCH(p:Post{id:$post_id})
             CREATE(c:Comment{id:$comment_id,text_com:$text_com,time_of_posting:$time_of_posting,photo:$photo})
             MERGE (u)-[:CREATE_COMMENT]->(c)-[:COMMENT_TO]->(p)
-            RETURN p.text_post as text_post,u.username as username,u.photo as user_photo,c.text_com as text_com,c.time_of_posting as time_of_posting,c.photo as photo
+            WITH u,p,c
+            MATCH (u2:User)-[:CREATE_POST]->(p)
+            RETURN p.text_post as text_post,u.username as username,u.photo as user_photo,c.text_com as text_com,c.time_of_posting as time_of_posting,c.photo as photo,u2.id as receiver
             """,
             user_id=str(user_id),
             post_id=str(post_id),
@@ -320,7 +325,8 @@ async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None
             photo=photo
       )
       record =await result.single()
-
+      
+      await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="comment_to_post",session=session,post_id=post_id)   
       return {
             "text_post":record["text_post"],
             "username":record["username"],
@@ -336,10 +342,13 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
             """
             MATCH(u:User{id:$user_id})
             MATCH(c1:Comment{id:$comment_id1})
-            WITH u,c1
+            MATCH(u3:User)-[:CREATE_COMMENT]->(c1)
+            WITH u,c1,u3
             CREATE(c2:Comment{id:$comment_id2,text_com:$text_com,time_of_posting:$time_of_posting,photo:$photo})
             MERGE (u)-[:CREATE_COMMENT]->(c2)-[:TO_COMMENT]->(c1)
-            RETURN u.username as username,u.photo as user_photo,c2.text_com as text_com,c2.time_of_posting as time_of_posting,c2.photo as photo
+            WITH u,c1,c2,u3
+          
+            RETURN u.username as username,u.photo as user_photo,c2.text_com as text_com,c2.time_of_posting as time_of_posting,c2.photo as photo,u3.id as receiver
 
             """,
             user_id=str(user_id),
@@ -351,7 +360,7 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
       )
       record =await result.single()
       print(record)
-      
+      await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="comment_to_comment",session=session,comment_id=comment_id)   
       return {
       
             "text_post":record["text_com"],

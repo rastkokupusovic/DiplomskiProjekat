@@ -1,6 +1,7 @@
 from datetime import date,datetime
 from app.models.role import Role
 from app.models.book_status import BookStatus
+from app.services.notification_service import create_notification
 from fastapi import APIRouter,Depends,HTTPException,File,UploadFile
 from uuid import UUID
 from time import timezone
@@ -142,7 +143,7 @@ async def start_following(id1:UUID,id2:UUID,session):
         if record['a_is_active']==False or record['b_is_active']==False:
                 raise HTTPException(401,"user mora biti aktivan")
      
-        
+        await create_notification(sender_id=id1,user_id=id2,notification_type="start_follow",session=session)   
         return {
                 "user1":record["a"],
                 "user2":record["b"]
@@ -744,3 +745,4 @@ async def upload_profile_photo(user_id:UUID,file,session):
 
 def upload(file,user_id):
     s3.upload_fileobj(file.file, "fotografije", f"users/{user_id}/{file.filename}")
+

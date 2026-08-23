@@ -21,6 +21,7 @@ import { HighestRating } from './component/highest-rating/highest-rating';
 import { PopularAuthors } from './component/popular-authors/popular-authors';
 import { AuthGuard } from './service/guards/auth-guard';
 import { Navbar } from './component/navbar/navbar';
+import { Notifications } from './component/notifications/notifications';
 
 export const routes: Routes = [
     {
@@ -120,5 +121,10 @@ export const routes: Routes = [
         component:PopularAuthors,
         canActivate:[AuthGuard]
     },
+    {
+    path:'notifications',
+    component:Notifications,
+    canActivate:[AuthGuard]
+    }
  
 ];
