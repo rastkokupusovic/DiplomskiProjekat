@@ -1,9 +1,10 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BookModel, Genres, HighestRatingBooksModel, NumberOfBooks, PopularAuthorsModel, PopularBooksModel } from '../models/book';
+import { BookModel, BooksForAdminModel, Genres, HighestRatingBooksModel, NumberOfBooks, PopularAuthorsModel, PopularBooksModel } from '../models/book';
 import { Book } from '../component/book/book';
 import { NumberOfReviews, ReviewResponse } from '../models/reviews';
+import { BooksForAdmin } from '../component/books-for-admin/books-for-admin';
 
 @Injectable({
   providedIn: 'root',
@@ -70,5 +71,47 @@ export class BookService {
       });
       return this.http.get<NumberOfReviews>(this.apiBook+`/get_number_of_reviews`,{headers})
       }
+      getBooksForAdmin(token:string){
+          const headers = new HttpHeaders({
+        Authorization: `Bearer ${token}`
+      });
+      return this.http.get<BooksForAdminModel[]>(this.apiBook+`/allBooksForAdmin`,{headers})
+      }
+      deleteBooks(bookId:string,token:string){
+          const headers = new HttpHeaders({
+        Authorization: `Bearer ${token}`
+      });
+      return this.http.delete<BookModel>(this.apiBook+`/deleteBook?bookId=${bookId}`,{headers})
+      }
+
+
+
+       createBook(name: string,author:string,year_released:string,page_count:string,average_rating:number,genre:string,description:string ,file: File | null, token: string) {
+          const form = new FormData();
+      
+          form.append('name',name);
+          form.append('author',author);
+          form.append('year_released',year_released);
+          form.append('average_rating',average_rating.toString());
+          form.append('genre',genre);
+          form.append('page_count',page_count)
+          form.append('description',description);
+
+      
+          if (file != null) {
+            form.append('file', file);
+          }
+      
+          const headers = new HttpHeaders({
+            'Authorization': `Bearer ${token}`
+          });
+      
+          return this.http.post<BookModel>(
+            this.apiBook + '/create_book',
+            form,
+            { headers }
+          );
+        }
+      
     }
   

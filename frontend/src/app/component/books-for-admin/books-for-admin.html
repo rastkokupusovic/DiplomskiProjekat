@@ -1,0 +1,42 @@
+<div>
+
+    <table>
+
+    <tr>
+        <th>name</th>
+         <th>author</th>
+          <th>year released</th>
+           <th>average rating</th>
+            <th>pages</th>
+              <th>genre</th>
+                <th>reading</th>
+                 <th>done</th>
+                  <th>reviews</th>
+                  <th>Action</th>
+            </tr>
+                  <tbody>
+            <tr *ngFor="let book of list_of_books()">
+                <th>{{book.name}}</th>
+                 <th>{{book.author}}</th>
+                 <th>{{book.year_released}}</th>
+                     <th>{{book.average_rating}}</th>
+                <th>{{book.page_count}}</th>
+                <th>{{book.genre}}</th>
+                <th>{{book.number_of_people_reading}}</th>
+                 <th>{{book.number_of_people_done_reading}}</th>
+                 <th>{{book.number_of_reviews}}</th>
+                 <th (click)="deleteBooks(book.id)">&#10060;</th>
+                </tr>
+                </tbody>
+    
+    </table>
+    <button (click)="addBookModal()">
+        add book
+    </button>
+    <div *ngIf="model==true" class="createBook">
+
+     <app-add-book (createdBook)="getAllBooks()" (closePopUp)="model=false"></app-add-book>
+
+    </div>
+
+</div>

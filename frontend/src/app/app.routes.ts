@@ -27,6 +27,7 @@ import { Dashboards } from './component/dashboards/dashboards';
 import { AllUsers } from './component/all-users/all-users';
 import { AdminPanel } from './component/admin-panel/admin-panel';
 import { AdminGuard } from './service/guards/admin-guard';
+import { BooksForAdmin } from './component/books-for-admin/books-for-admin';
 
 export const routes: Routes = [
     {
@@ -126,6 +127,7 @@ export const routes: Routes = [
         component:PopularAuthors,
         canActivate:[AuthGuard]
     },
+    
     {
     path:'notifications',
     component:Notifications,
@@ -143,6 +145,10 @@ export const routes: Routes = [
         path:'admin-panel',
         component:AdminPanel,
         canActivate:[AdminGuard]
+    },
+    {
+        path:'books-for-admin',
+        component:BooksForAdmin
     }
     
 ];

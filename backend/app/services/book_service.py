@@ -312,3 +312,44 @@ async def get_count_of_books(session):
     )
     record=await result.single()
     return record['number_of_books']
+
+async def get_all_books_admin_page(session):
+    result = await session.run(
+        """
+        MATCH (b:Book)
+
+        OPTIONAL MATCH (u:User)-[r:CONNECTION {status:"reading"}]-(b)
+        WITH b, COUNT(DISTINCT r) AS number_of_people_reading
+        OPTIONAL MATCH (u2:User)-[rd:CONNECTION {status:"done"}]-(b)
+        WITH b, number_of_people_reading, COUNT(DISTINCT rd) AS number_of_people_done_reading
+        OPTIONAL MATCH (rw:Review)-[:REVIEW_TO_BOOK]-(b)
+        WITH b, number_of_people_reading, number_of_people_done_reading, COUNT(DISTINCT rw) AS number_of_reviews
+        RETURN b.id AS id,b.name AS name, b.author AS author, b.year_released AS year_released,b.average_rating AS average_rating,b.page_count AS page_count,b.photo AS photo,b.genre AS genre,b.description AS description,number_of_people_reading,number_of_people_done_reading,number_of_reviews
+        """
+    )
+    books = []
+    async for record in result:
+        books.append({
+            "id": record["id"],
+            "name": record["name"],
+            "author": record["author"],
+            "average_rating": record["average_rating"],
+            "page_count": record["page_count"],
+            "genre": record["genre"],
+            "description": record["description"],
+            "number_of_people_reading": record["number_of_people_reading"],
+            "number_of_people_done_reading": record["number_of_people_done_reading"],
+            "number_of_reviews": record["number_of_reviews"],
+            "year_released":record["year_released"]
+        })
+
+    return books
+async def delete_book(bookId,session):
+    result = await session.run(
+        """
+        MATCH(b:Book{id:$bookId})
+        DETACH DELETE b    
+        """,
+        bookId=bookId
+         
+    )

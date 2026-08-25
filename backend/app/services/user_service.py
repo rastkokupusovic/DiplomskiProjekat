@@ -468,8 +468,7 @@ async def like_comment(user_id:UUID,comment_id:UUID,session):
         record = await valid.single()
         if record is not None:
             raise HTTPException(400,"u can't like same post two times")
-        if user_id !=record["receiver"]:
-                    await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="like_comment",session=session,comment_id=comment_id)   
+        
         result = await session.run(
               """
               MATCH (u:User{id:$user_id})

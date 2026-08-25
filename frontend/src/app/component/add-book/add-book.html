@@ -1,0 +1,56 @@
+<div>
+    <div class="sve">
+        
+        
+                <div class="header_model">
+                      
+                        <div class="naslov">Create Post</div>
+                        <div class="iks"><p (click)="popUpClose()">X</div>
+                        
+                </div>
+              
+               <div>
+                <div class="name">
+                    <input type="text" placeholder="name"  [(ngModel)]="name">
+                </div>
+                <div class="author">
+                    <input type="text" placeholder="author"  [(ngModel)]="author">
+                </div>
+                 <div class="year_released">
+                    <input type="text" placeholder="author"  [(ngModel)]="year_released">
+                </div>
+                 <div class="average_rating">
+                    <input type="text" placeholder="rating"  [(ngModel)]="average_rating">
+                </div>
+                 <div class="page_count">
+                    <input type="text" placeholder="page count"  [(ngModel)]="page_count">
+                </div>
+                <div class="genre">
+                        <input type="text" placeholder="genre" [(ngModel)]="genre">
+                </div>
+                <div>
+                           <textarea  class="post_area"  type="text" placeholder="description..." class="input" required maxlength="255" [(ngModel)]="description" name2="text_post" #name2="ngModel"></textarea>
+                </div>
+                        <div>  <input type="file" (change)="onFileSelected($event)" >
+                     
+                 </div>
+                      <div>
+                        <div *ngIf="name2.invalid && name2.touched">
+                                Greskaa
+                        </div>
+                      </div>
+                </div>
+                  
+                 
+               <div>
+                 <button class="dugme" (click)="createBook()" [disabled]="name2.invalid">
+                        add book
+                </button>
+               </div>
+              
+         
+      
+
+    </div>
+</div>
+

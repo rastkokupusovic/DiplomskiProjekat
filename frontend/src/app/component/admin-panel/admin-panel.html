@@ -1,7 +1,8 @@
 <div class="sve">
   <div>
       <div (click)="goToUsersModel()">&#x1F465;</div><div (click)="goToDashboard()">&#x1F4CA;</div>
-  </div>
+      <div (click)="goToBooksModel()">&#128218;</div>
+    </div>
   <div *ngIf="dashboardModel==true">
     <app-dashboards></app-dashboards>
 
@@ -14,8 +15,8 @@
       <app-all-users></app-all-users>
     </div>
 
-    <div>
-
+    <div *ngIf="booksModel==true">
+        <app-books-for-admin></app-books-for-admin>
     </div>
   </div>
 

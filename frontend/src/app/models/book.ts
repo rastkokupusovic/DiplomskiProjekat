@@ -57,3 +57,17 @@ export interface PopularAuthorsModel{
 export interface NumberOfBooks{
     number_of_books:number
 }
+export interface BooksForAdminModel{
+    id:string,
+    name:string,
+    author:string,
+    average_rating:number,
+    page_count:string
+    photo:string
+    genre:string
+    description:string
+    number_of_people_reading:number
+    number_of_people_done_reading:number
+    number_of_reviews:number
+    year_released:string
+}
