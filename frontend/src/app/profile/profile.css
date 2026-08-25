@@ -3,7 +3,7 @@
     display: flex;
     height: 200px;
     justify-content: center;
-    gap:40px;
+    gap:10px;
     margin-bottom: 30px;
 
 }
@@ -30,7 +30,7 @@
 .informacije{
     display: flex;
     background-color: rgb(207, 207, 207);
-    width: 400px;
+    width: 60%;
     gap:30px;
     flex-direction: column;
 }
@@ -45,7 +45,7 @@
 }
 .ime_prezime{
     text-align: left;
-    width: px;
+    margin-right: auto;
     display: flex;
     flex-direction: row;
     gap:10px
@@ -66,9 +66,17 @@
     background-color: rgb(207, 207, 207);
     display: flex;
     align-items: center;
+    flex-direction: column;
     width: 100%;
-    gap:10px
+    gap:10px;
+    margin-top: 5px;
     
+}
+.foll{
+    display: flex;
+    flex-direction: row;
+    margin-right:auto;
+    gap:5px
 }
 .donje_informacije{
     background-color: rgb(207, 207, 207);
@@ -83,6 +91,7 @@
     display: flex;
     flex-direction: column;
     margin-top: 14px;
+    width: 30%;
 }
 .dugme{
     background-color: aliceblue;

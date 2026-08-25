@@ -32,7 +32,7 @@ export class Registration implements OnInit {
 
   registration(){
     if (this.password != this.password2){
-          this.errorMessage.set("Lozinke moraju da se podudaraju")
+          this.errorMessage.set("Passwords need to be same")
           return;
 
     }

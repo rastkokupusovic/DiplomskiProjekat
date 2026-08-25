@@ -5,6 +5,7 @@ import uuid
 
 
 async def create_notification(sender_id,user_id,notification_type,session,post_id=None,comment_id=None):
+
     notification_id = str(uuid.uuid4())
     created_at = datetime.now().astimezone().isoformat()
     result = await session.run(
@@ -52,7 +53,7 @@ async def create_notification(sender_id,user_id,notification_type,session,post_i
             notification_id=notification_id,
             comment_id=str(comment_id)
         )
-
+       
     return notification_id
 
 
@@ -156,3 +157,15 @@ async def get_notifications_navbar(current_user,session):
                 })
         
         return notifications
+
+async def deleteNotifications(userId,session):
+       result = await session.run(
+              """
+                MATCH (user:User{id:$userId})
+                MATCH (n:Notification)-[:NOTIFICATION_FOR]->(user)
+                DETACH DELETE n
+
+              """,
+              userId=userId
+              
+       )

@@ -24,6 +24,7 @@ export class UserPosts implements OnInit{
     
   }
   modelLikes:boolean=false
+  
   post_id!:string | null
   
   userId!:string | null

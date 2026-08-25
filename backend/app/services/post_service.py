@@ -10,7 +10,7 @@ async def create_post(user_id:UUID,text_post:str,file,session):
     post_id = str(uuid.uuid4())
     time_of_post= datetime.now().astimezone()
     photo = None
-    if photo ==None:
+    if  photo !=None:
       upload(file,post_id)
       photo=f"posts/{post_id}/{file.filename}"
     if len(text_post)>250 or len(text_post)<1:
@@ -259,7 +259,8 @@ async def like_post(user_id:UUID,post_id:UUID,session):
 
         if not record:
                 return None
-        await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="liked_post",session=session,post_id=post_id)   
+        if user_id !=record["receiver"]:
+                    await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="liked_post",session=session,post_id=post_id)   
 
         return {
               "username":record["username"],
@@ -325,8 +326,8 @@ async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None
             photo=photo
       )
       record =await result.single()
-      
-      await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="comment_to_post",session=session,post_id=post_id)   
+      if user_id !=record["receiver"]:
+            await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="comment_to_post",session=session,post_id=post_id)   
       return {
             "text_post":record["text_post"],
             "username":record["username"],
@@ -579,3 +580,64 @@ async def get_list_of_likes(post_id:UUID,session):
                     })
       return list_of_likes
       
+async def get_post_byId_for_notifications(post_id, current_user: UUID, session):
+    result = await session.run(
+        """
+        MATCH (u:User)-[:CREATE_POST]->(p:Post {id: $post_id})
+
+        OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
+        OPTIONAL MATCH (u3:User {id: $current_user})-[my_like:LIKE_POST]->(p)
+
+        OPTIONAL MATCH (p)<-[:COMMENT_TO]-(c:Comment)
+        OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+
+        WITH
+            u,
+            p,
+            COUNT(DISTINCT lp) AS number_of_likes,
+            COUNT(DISTINCT c) + COUNT(DISTINCT c2) AS total_comments,
+            my_like IS NOT NULL AS isLiked
+
+        WHERE u.is_active = true
+
+        RETURN
+            u.id AS user_id,
+            u.username AS username,
+            u.photo AS user_photo,
+            p.id AS id,
+            p.text_post AS text_post,
+            p.photo AS photo,
+            p.time_of_posting AS time_of_posting,
+            number_of_likes,
+            total_comments,
+            isLiked
+        """,
+        post_id=str(post_id),
+        current_user=str(current_user)
+    )
+
+    record = await result.single()
+
+    if record is None:
+        return None
+    if record["user_photo"] is not None:
+        photo_user = f"http://localhost:9000/fotografije/{record['user_photo']}"
+    else:
+        photo_user = None
+    if record["photo"] is not None:
+        photo = f"http://localhost:9000/fotografije/{record['photo']}"
+    else:
+        photo = None
+
+    return {
+        "user_id": record["user_id"],
+        "username": record["username"],
+        "user_photo": photo_user,
+        "id": record["id"],
+        "text_post": record["text_post"],
+        "photo": photo,
+        "time_of_posting": record["time_of_posting"],
+        "number_of_likes": record["number_of_likes"],
+        "number_of_comments": record["total_comments"],
+        "isLiked": record["isLiked"]
+    }

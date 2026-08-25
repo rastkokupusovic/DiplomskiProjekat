@@ -1,0 +1,206 @@
+
+.sve{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 3px solid  #e4d1d1;
+    margin-top: 10px;
+    border-radius: 20px;
+    background-color: #f3f1f1;
+    padding: 15px;
+      
+}
+.posts{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:600px;
+    min-width:0;
+    box-sizing:border-box;
+    margin:0 auto;
+}
+.post{
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: break-word;
+    width: 100%;
+    min-width: 0;
+    gap:20px
+    
+   
+}
+
+.photo_username{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+    gap:8px;
+    flex: 1;
+
+}
+.photo_username_time{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap:10px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 10px;
+
+}
+
+.line{
+    max-width: 400px;
+    width: 100%;
+}
+.kom_lajk{
+    display: flex;
+    flex-direction: row;
+    gap:4px
+}
+.time_of_posting{
+    margin-left:auto;
+    flex-shrink:0;
+    
+}
+.kom_lajk_napisi{
+    display: flex;
+    flex-direction: column;
+}
+.komentar_napisi{
+        border-radius: 10px;
+        width: 100%;
+        max-width: 350px;
+        height: 30px;    
+    
+    }   
+.napisi_komentar{
+    margin-top: 10px;
+    margin-left: 10px;
+    display: flex;
+    margin-bottom: 10px;
+    gap:30px;
+    width: 100%;
+
+}
+
+.text_post{
+    overflow-wrap:anywhere;
+}
+.photo{
+    height: 20px;
+    width: 20px;
+    border-radius: 10px;
+    background-color: black;
+}
+.photo_post{
+    height: 500px;
+    width: 100%;
+    
+}
+.createComment {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+}
+.crvena{
+    color: red;
+    
+    
+}
+.bela{
+    color: grey;
+}
+.lajk_broj{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:5px
+}
+.komentar{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:5px
+}
+.time_and_dots{
+    display: flex;
+    flex-direction: row;
+    gap:15px;
+    position: relative;
+}
+.more{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    background-color: azure;
+    gap:10px
+}
+.delete_post{
+    display: flex;
+    flex-direction: row;
+    font-size: small;
+}
+.isEdited{
+    display: flex;
+    margin-left: auto;
+    font-size: xx-small;
+    margin-top: auto;
+}
+.edit-post{
+       position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.confirmation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.confirmation_sure {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.list-of-likes{
+       position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+

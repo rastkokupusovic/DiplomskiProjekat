@@ -346,7 +346,12 @@ export class User {
   });
   return this.http.get<Notification[]>(this.apiUser+`/getNotificationsNavbar`,{headers})
   }
-
+  deleteAllNotifications(token:string){
+    const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.delete(this.apiUser+"/deleteAllNotifications",{headers})
+  }
   }
   
 

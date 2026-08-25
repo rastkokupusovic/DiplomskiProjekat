@@ -59,6 +59,7 @@ export class PostOfFollowing implements OnInit{
     this.list_posts.update(currentList=>[post,...currentList])
   }
    likePost(id:string | null){
+    console.log('vise postova')
     const token = localStorage.getItem("access_token")
 
      if (token != null){

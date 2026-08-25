@@ -22,6 +22,7 @@ import { PopularAuthors } from './component/popular-authors/popular-authors';
 import { AuthGuard } from './service/guards/auth-guard';
 import { Navbar } from './component/navbar/navbar';
 import { Notifications } from './component/notifications/notifications';
+import { Post } from './component/post/post';
 
 export const routes: Routes = [
     {
@@ -125,6 +126,10 @@ export const routes: Routes = [
     path:'notifications',
     component:Notifications,
     canActivate:[AuthGuard]
+    },
+    {
+        path:'get_post_by_id_notifications/:post_id',
+        component:Post
     }
  
 ];

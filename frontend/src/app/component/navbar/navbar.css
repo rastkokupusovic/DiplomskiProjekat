@@ -4,6 +4,7 @@
     flex-direction: row;
     justify-content: space-between;
     height: 50px;
+    width: 100%;
     align-items: center;
 }
 .more{
@@ -34,7 +35,7 @@
     height: 20px;
     width: 20px;
     border-radius: 10px;
-    background-color: black;
+     background-color:#f1f0f0;
   
 }
 .search_prikaz{

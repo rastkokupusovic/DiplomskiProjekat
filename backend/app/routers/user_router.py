@@ -6,7 +6,7 @@ from app.models.post import CreatePost
 from app.models.review import CreateReview
 from app.models.comment import CreateComment
 from app.models.book_status import BookStatus
-from app.services.notification_service import get_notifications,get_notifications_navbar
+from app.services.notification_service import get_notifications,get_notifications_navbar,deleteNotifications
 from app.services.review_service import create_review_to_book,get_reviews_by_user,get_reviews_by_user_for_one_book,editReview
 from app.services.post_service import (
 create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
@@ -266,3 +266,7 @@ async def notification_get(current_user=Depends(get_current_user),session=Depend
 @router.get("/getNotificationsNavbar")
 async def notification_get_nav(current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await get_notifications_navbar(current_user,session)
+
+@router.delete("/deleteAllNotifications")
+async def deleteAllNotifications(current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await deleteNotifications(current_user,session)

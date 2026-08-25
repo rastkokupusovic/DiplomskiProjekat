@@ -1,21 +1,33 @@
 <div class="sve">
-    <div class="naslov">Notifications</div>
+    <div class="head">
+          <div class="naslov">Notifications</div>
+          <button *ngIf="list_of_notification().length>0" class="delete" (click)="deleteAllNotifications()">Delete All</button>
+    </div>
+  
     <div  *ngFor="let notification of list_of_notification()">
         
         <div class="notifikacije">
                 <div class="notifikacija" [ngClass]="notification.is_read? 'white' : 'grey'">
-                       <div><img [src]="notification.sender_photo" class="photo"></div>
+                       <div *ngIf="notification.sender_photo!=null"><img [src]="notification.sender_photo" class="photo"></div>
+                       <div *ngIf="notification.sender_photo==null"><img src="photos/profile.jpg" class="photo"></div>
                     <div>
-                       <div *ngIf="notification.type=='liked_post'"><div>{{notification.sender_username }} has liked your post</div></div>
-                     <div *ngIf="notification.type=='comment_to_post'"><div>{{notification.sender_username }} has commented your post</div></div>
-                    <div *ngIf="notification.type=='comment_to_comment'"><div>{{notification.sender_username }} has commented your comment</div></div>   
-                     <div *ngIf="notification.type=='start_follow'"><div>{{notification.sender_username }} has started to follow you</div></div>   
+                       <div *ngIf="notification.type=='liked_post'"><div class="nota" ><div class="sender" (click)="goToProfile(notification.sender_id)">{{notification.sender_username }}</div> has liked your <div class="post" (click)="postModel(notification!.post_id)">post</div></div></div>
+                     <div *ngIf="notification.type=='comment_to_post'"><div class="nota"><div class="sender" (click)="goToProfile(notification.sender_id)">{{notification.sender_username }}</div> has commented your <div class="post"  (click)="postModel(notification!.post_id)"> post</div></div></div>
+                    <div *ngIf="notification.type=='comment_to_comment'"><div class="nota"><div class="sender" (click)="goToProfile(notification.sender_id)">{{notification.sender_username }}</div> has commented your <div class="comm">comment</div></div></div>   
+                     <div *ngIf="notification.type=='start_follow'"><div class="nota"><div class="sender" (click)="goToProfile(notification.sender_id)"> {{notification.sender_username }}</div> has started to follow <div class="you">you</div></div></div>
+                     <div *ngIf="notification.type=='like_comment'"><div class="nota"><div class="sender" (click)="goToProfile(notification.sender_id)">{{notification.sender_username }}</div> has liked your <div class="comment">comment</div></div></div>
                     </div>
                     <div class="datum">{{notification.created_at | date:'yyyy-MM-dd HH:mm'}}</div>
                  </div>
         
 
     </div>
+
+</div>
+<div  class="postModel" *ngIf="model==true">
+    
+    <app-post [post_id]="current_post" (popUpClose)="model=false"></app-post>
+
 
 </div>
 </div>

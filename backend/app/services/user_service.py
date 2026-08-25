@@ -142,8 +142,8 @@ async def start_following(id1:UUID,id2:UUID,session):
                 return None
         if record['a_is_active']==False or record['b_is_active']==False:
                 raise HTTPException(401,"user mora biti aktivan")
-     
-        await create_notification(sender_id=id1,user_id=id2,notification_type="start_follow",session=session)   
+        if id1 !=id2:
+                await create_notification(sender_id=id1,user_id=id2,notification_type="start_follow",session=session)   
         return {
                 "user1":record["a"],
                 "user2":record["b"]
@@ -468,13 +468,16 @@ async def like_comment(user_id:UUID,comment_id:UUID,session):
         record = await valid.single()
         if record is not None:
             raise HTTPException(400,"u can't like same post two times")
-        
+        if user_id !=record["receiver"]:
+                    await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="like_comment",session=session,comment_id=comment_id)   
         result = await session.run(
               """
               MATCH (u:User{id:$user_id})
               MATCH (c:Comment{id:$comment_id})
+              MATCH (u2:User)-[:CREATE_COMMENT]->(c)
               MERGE (u)-[:LIKE_COMMENT]->(c)
-              RETURN u.username as username,u.photo as photo,c.text_com as text_com
+
+              RETURN u.username as username,u.photo as photo,c.text_com as text_com,u2.id as receiver
               """,
               user_id=str(user_id),
               comment_id=str(comment_id)
@@ -483,9 +486,10 @@ async def like_comment(user_id:UUID,comment_id:UUID,session):
         
         record=await result.single()
         if not record:
+
                 return None
         
-
+        await create_notification(sender_id=user_id,user_id=record["receiver"],notification_type="like_comment",session=session,comment_id=comment_id)   
         return {
               "username":record["username"],
               "photo":record["photo"],

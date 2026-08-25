@@ -38,7 +38,7 @@ export class Profile implements OnInit {
   userId!:string | null 
   ngOnInit(): void {
 
-  this.route.paramMap.subscribe(params => {
+  this.route.paramMap.subscribe(params=>{
 
     this.userId = params.get('id');
 

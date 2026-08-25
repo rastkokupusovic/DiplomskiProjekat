@@ -1,0 +1,98 @@
+<div class="posts">
+<div class="sve" *ngIf="post()">
+    <div>
+        <div class="photo_username_time">
+            <div class="photo_username">
+            <div class="photo"><img [src]="post()?.user_photo" class="photo"></div>
+            <div>{{post()!.username}}</div>
+            </div>
+            <div class="time_and_dots">
+                     <div class="time_of_posting">{{post()!.time_of_posting | date:'yyyy-MM-dd HH:mm'}}</div>
+                   
+                     <div>
+                          <div (click)="moreModel(post()!.id)">&#8942;</div>
+                            <div *ngIf="moreModelDots==true" class="more">
+                                    <div *ngIf="isMyPost(post()!.user_id)">
+                                            <div class="delete_post" (click)="confirmationModel(post()!.id)">Delete</div>
+                                    </div>
+                                    <div *ngIf="isMyPost(post()!.user_id)">
+                                            <div class="delete_post" (click)="modelForEditPost(post()!.id)">Edit</div>
+                                    </div>
+                                    <div *ngIf="current_post5 == post()!.id" class="confirmation">
+                                              <div  class="confirmation_sure">
+                                                Are you sure?
+                                                <button (click)="deletePost(post()!.id)">Yes</button><button>No</button>
+                                              </div> 
+                                    </div>
+                                    <div>
+                                                   <div class="delete_post" (click)="deletePost(post()!.id)">Report</div>
+                                    </div>
+                            </div>
+                        </div>
+                   <div (click)="closePopUp()">x</div>
+            </div>
+           
+
+
+           
+        </div>
+        
+        
+        <div class="post">
+            <div class="text_post">
+                {{post()!.text_post}}
+            
+            </div>
+            <div class="photo_posts" *ngIf="post()!.photo!=null">
+                    <img [src]="post()!.photo" class="photo_post">
+            </div>
+            </div>
+    
+        <div class="kom_lajk_napisi">
+           <div class="kom_lajk">
+            <div class="lajk_broj">
+            <div (click)="post()?.isLiked? unlikePost(post()!.id):likePost(post()!.id)" class="like"  [ngClass]="post()?.isLiked? 'crvena' : 'bela'"> ❤ </div><div (click)="showModelLikes(post()!.id)" class="broj_lajkova">({{post()?.number_of_likes}})</div> 
+                       </div>
+           <div class="komentar" (click)="getCommentsByPost(post()!.id)">
+            <div>💬</div> <div>({{post()?.number_of_comments}})</div>
+           </div> 
+        </div>
+        <div class="napisi_komentar">
+      <div>
+        <input  (click)="createModelComment(post()!.id)" readonly  type="text" placeholder="Add a comment..." class="komentar_napisi">
+      </div>
+         <div class="isEdited" *ngIf="post()?.isEdited==true">
+                                Edited at {{post()!.edited_at | date:'yyyy-MM-dd HH:mm'}}
+                     </div>
+    </div>
+        
+        <div *ngIf="modelLikes==true">
+            <div class="list-of-likes">
+                <app-list-of-likes [postId]="post()!.id" (closePopUp)="modelLikes=false"></app-list-of-likes>
+
+            </div>
+
+       </div>
+        
+        <div *ngIf="show_comments==true">
+           -
+            <app-comments  [postId]="post()!.id" (addedComment)="getPostById()"></app-comments>
+                </div>
+
+        </div>
+        <div *ngIf = "modelEdit==true && post_id==post()?.id" class="edit-post">
+            <app-edit-post [post_id]="post_id" (editedPost)='getPostById()' (closePopUp)="modelEdit=false"></app-edit-post>
+        </div>
+    </div>
+    <div>
+
+</div>
+
+</div>
+</div>
+
+<div *ngIf="createCommentModel==true" class="createComment">
+            <div>
+            <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="current_post3" (createdCommentToPost)="getPostById()"> </app-create-comment>
+            </div>
+        </div>
