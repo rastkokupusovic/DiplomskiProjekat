@@ -28,3 +28,6 @@ export interface LikeList{
     photo:string
     
 }
+export interface NumberofPosts{
+        number_of_posts:number
+}

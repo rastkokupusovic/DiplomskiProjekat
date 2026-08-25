@@ -39,3 +39,7 @@ export interface CreateComment{
         text:string
         photo:string | null
 }
+export interface NumberOfCommenets{
+        number_of_comments:number
+
+}

@@ -1,0 +1,35 @@
+
+.sve{
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  margin-top: 30px;
+  width: 100%;
+  gap:10px;
+  margin-left: 5px;
+}
+.tabela{
+  display: flex;
+  width: 90%;
+  overflow-x: auto;
+}
+table {
+   width: 100%;
+   max-width: 500px;
+    border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  white-space: nowrap;
+}
+.search{
+  display: flex;
+  flex-direction: row;
+}
+.action{
+  display: flex;
+  flex-direction: row;
+  gap:5px
+}

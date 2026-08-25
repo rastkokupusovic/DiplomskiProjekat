@@ -233,4 +233,15 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
                     "time_of_post":r['time_of_post']
               })
         return lista_review
-      
+async def getCountOfReviews(session):
+    result = await session.run(
+        """
+        MATCH(r:Review)
+        RETURN count(distinct r.id) as number_of_reviews        
+        """
+
+            
+    )
+    record=await result.single()
+    return record['number_of_reviews']
+

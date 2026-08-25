@@ -1,9 +1,9 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BookModel, Genres, HighestRatingBooksModel, PopularAuthorsModel, PopularBooksModel } from '../models/book';
+import { BookModel, Genres, HighestRatingBooksModel, NumberOfBooks, PopularAuthorsModel, PopularBooksModel } from '../models/book';
 import { Book } from '../component/book/book';
-import { ReviewResponse } from '../models/reviews';
+import { NumberOfReviews, ReviewResponse } from '../models/reviews';
 
 @Injectable({
   providedIn: 'root',
@@ -57,5 +57,18 @@ export class BookService {
       }
       return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_rating?rate=${rate}&bookId=${bookId}`,{headers})
     }
+        getNumberOfBooks(token:string){
+          const headers = new HttpHeaders({
+        Authorization: `Bearer ${token}`
+      });
+      return this.http.get<NumberOfBooks>(this.apiBook+`/get_number_of_books`,{headers})
+      }
+
+        getNumberOfReviews(token:string){
+          const headers = new HttpHeaders({
+        Authorization: `Bearer ${token}`
+      });
+      return this.http.get<NumberOfReviews>(this.apiBook+`/get_number_of_reviews`,{headers})
+      }
     }
   

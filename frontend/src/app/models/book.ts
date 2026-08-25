@@ -54,3 +54,6 @@ export interface PopularAuthorsModel{
     author:string,
     count:number
 }
+export interface NumberOfBooks{
+    number_of_books:number
+}

@@ -1,0 +1,45 @@
+.numberOfUsers{
+
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  width:30%;
+  height: 150px;
+  gap:20px;
+  background-color:white;
+  box-shadow: 1px 2px;
+  border-radius: 15px;
+  padding: auto;
+
+}
+  
+
+.gore {
+  margin-top: 30px;
+  display:  flex;
+  flex-direction: row;
+  gap:15px;
+    justify-content: space-around;
+}
+.broj{
+  display: flex;
+  justify-content: center;
+}
+
+.naslov_card{
+  display: flex;
+  justify-content: center;
+  
+}
+.sve{
+  display: flex;
+  flex-direction: column;
+  gap:20px
+}
+.sredina{
+   margin-top: 30px;
+  display:  flex;
+  flex-direction: row;
+  gap:15px;
+    justify-content: space-around;
+}

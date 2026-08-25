@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel, IsCorrectPassword, ProfilePhoto } from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel, IsCorrectPassword, ProfilePhoto, NumberOfUsers, NumberOfDeactivatedUsers, AllUsersModel } from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -352,6 +352,41 @@ export class User {
   });
   return this.http.delete(this.apiUser+"/deleteAllNotifications",{headers})
   }
+
+    getNumberOfUsers(token:string){
+      const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.get<NumberOfUsers>(this.apiUser+`/getCountOfUsers`,{headers})
+  }
+
+    getNumberOfDeactivated(token:string){
+      const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.get<NumberOfDeactivatedUsers>(this.apiUser+`/getCountOfDeactivatedUsers`,{headers})
+  }
+
+  getAllUsers(token:string){
+      const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.get<AllUsersModel[]>(this.apiUser+`/getAllUsers`,{headers})
+  }
+  giveAdminRole(user_id:string,token:string){
+        const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+  return this.http.patch(this.apiUser+`/giveAdminRole?user_id=${user_id}`,{},{headers})
+  }
+
+      
+    searchUsersByAdmin(full_name:string,token:string){
+        const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<AllUsersModel[]>(this.apiUser+`/search_user?full_name=${full_name}`,{headers})
+    }
   }
   
 

@@ -19,3 +19,7 @@ export interface CreateReview{
     rate:number,
     description:string
 }
+
+export interface NumberOfReviews{
+    number_of_reviews:number
+}

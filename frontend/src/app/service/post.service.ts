@@ -1,7 +1,8 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { EditPostModel, LikeList, NumberofCommenets } from '../models/post';
+import { EditPostModel, LikeList, NumberofCommenets, NumberofPosts } from '../models/post';
 import { PostModel } from '../models/user';
+import { NumberOfCommenets } from '../models/comment';
 
 
 @Injectable({
@@ -12,6 +13,7 @@ export class PostService {
 
     }
       apiPost:string="http://127.0.0.1:8080/posts"
+      apiComments:string="http://127.0.0.1:8080/comments"
 
       getCountOfComments(postId:string,token:string){
             const headers = new HttpHeaders({
@@ -38,6 +40,18 @@ export class PostService {
 
            return this.http.get<PostModel>(this.apiPost+`/get_post_by_id_notifications?post_id=${post_id}`,{headers})
       }
+      getNumberOfPosts(token:string){
+            const headers = new HttpHeaders({
+          Authorization: `Bearer ${token}`
+        });
+        return this.http.get<NumberofPosts>(this.apiPost+`/get_number_of_posts`,{headers})
+        }
+      getNumberOfComments(token:string){
+            const headers = new HttpHeaders({
+          Authorization: `Bearer ${token}`
+        });
+        return this.http.get<NumberOfCommenets>(this.apiComments+`/number_of_comments`,{headers})
+        }
       }
 
 

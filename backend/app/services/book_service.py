@@ -298,3 +298,17 @@ async def popular_authors(session):
 
 def upload(file,book_id):
     s3.upload_fileobj(file.file, "fotografije", f"books/{book_id}/{file.filename}")
+
+
+async def get_count_of_books(session):
+    result =await session.run(
+
+          """
+          MATCH (b:Book)
+          RETURN count(distinct b.id) as number_of_books 
+          """
+
+    
+    )
+    record=await result.single()
+    return record['number_of_books']

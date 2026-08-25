@@ -40,7 +40,11 @@ from app.services.user_service import (
     top_readers,
     searchUser,
     checkPassowrd,
-    upload_profile_photo
+    upload_profile_photo,
+    count_of_users,
+    count_of_deactivated_users,
+    getAllUsers,
+    giveAdminRole
 
     
 )
@@ -270,3 +274,15 @@ async def notification_get_nav(current_user=Depends(get_current_user),session=De
 @router.delete("/deleteAllNotifications")
 async def deleteAllNotifications(current_user=Depends(get_current_user),session=Depends(db.get_session)):
        return await deleteNotifications(current_user,session)
+@router.get("/getCountOfUsers")
+async def get_count_of_users(current_user=Depends(get_admin),session=Depends(db.get_session)):
+       return {"numberOfUsers":await count_of_users(session)}
+@router.get("/getCountOfDeactivatedUsers")
+async def get_count_of_deactivated_users(current_user=Depends(get_admin),session=Depends(db.get_session)):
+       return {"numberOfDeactivatedUsers":await count_of_deactivated_users(session)}
+@router.get("/getAllUsers")
+async def get_all_users(current_user=Depends(get_admin),session=Depends(db.get_session)):
+       return await getAllUsers(session)
+@router.patch("/giveAdminRole")
+async def giveAdmin(user_id:UUID,current_user=Depends(get_admin),session=Depends(db.get_session)):
+       return await giveAdminRole(user_id,session)

@@ -1,3 +1,5 @@
+import { withInterceptorsFromDi } from "@angular/common/http"
+
 export enum Role {
     ADMIN,
     USER
@@ -117,4 +119,23 @@ export interface IsCorrectPassword{
 export interface ProfilePhoto{
     file:File
     user_id:string
+}
+export interface NumberOfUsers{
+     numberOfUsers:number
+}
+export interface NumberOfDeactivatedUsers{
+    numberOfDeactivatedUsers:number
+}
+export interface AllUsersModel{
+   id:string,
+   first_name:string,
+   last_name:string,
+   username:string,
+   gmail:string,
+   birth_date:string,
+   role:string
+   is_active:boolean
+   
+
+
 }

@@ -641,3 +641,16 @@ async def get_post_byId_for_notifications(post_id, current_user: UUID, session):
         "number_of_comments": record["total_comments"],
         "isLiked": record["isLiked"]
     }
+async def getCountOfPosts(session):
+      result = await session.run(
+            """
+            MATCH (p:Post)
+            RETURN count(distinct p.id) as number_of_posts
+            """
+
+             
+      )
+      record=await result.single()
+
+      return record['number_of_posts']
+

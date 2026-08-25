@@ -20,4 +20,17 @@ export class AuthGuard implements CanActivate {
     this.router.navigate(['/login']);
     return false
   }
+  AdminOnly(){
+    const token = localStorage.getItem("access_token")
+     if (token != null ){
+      const decoded = this.userService.getDecodedAccessToken(token)
+      const role = decoded.role
+      if (role=='admin'){
+        return true
+      }
+
+    }
+    this.router.navigate(['/login']);
+    return false;
+  }
 }

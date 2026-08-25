@@ -692,7 +692,8 @@ async def searchUser(full_name:str,session):
                 MATCH(u:User)
                 WHERE toLower(u.first_name + " " + u.last_name) STARTS WITH $full_name or
                 toLower(u.last_name) STARTS WITH $full_name or
-                toLower(u.first_name) STARTS WITH $full_name
+                toLower(u.first_name) STARTS WITH $full_name or
+                toLower(u.username)  STARTS WITH $full_name
                 RETURN u.id as id,u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio,u.role as role
                 """,
                 full_name=full_name
@@ -750,3 +751,106 @@ async def upload_profile_photo(user_id:UUID,file,session):
 def upload(file,user_id):
     s3.upload_fileobj(file.file, "fotografije", f"users/{user_id}/{file.filename}")
 
+async def count_of_users(session):
+        result = await session.run(
+
+                """
+                MATCH (u:User)
+                RETURN COUNT(distinct u.id) as number_of_users
+                
+                
+                """
+
+
+        )
+        record = await result.single()
+
+        return record['number_of_users']
+
+async def count_of_deactivated_users(session):
+        result = await session.run(
+
+                """
+                MATCH (u:User)
+                WHERE u.is_active=false
+                RETURN COUNT(distinct u) as number_of_deactivated_users
+                
+                
+                """
+
+
+
+
+        )
+        record=await result.single()
+        return record['number_of_deactivated_users']
+
+async def getAllUsers(session):
+        result= await session.run(
+        """
+
+         MATCH(u:User)
+         RETURN u.id as id,u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.is_active as is_active,u.role as role,u.birth_date as birth_date    
+        """
+        )
+
+        record=await result.data()
+        list_users=[]
+        for r in record:
+                list_users.append(
+                        {
+                           "id":r['id'],
+                           "first_name":r['first_name'],
+                           "last_name":r['last_name'],
+                           "username":r['username'],
+                           "gmail":r['gmail'],
+                           "is_active":r['is_active'],
+                           "role":r['role'],
+                           "birth_date":r['birth_date']
+                        }
+                )
+        return list_users
+
+async def giveAdminRole(user_id:UUID,session):
+        result=await session.run(
+
+                """
+                MATCH (u:User{id:$user_id})
+                SET u.role = "admin"
+                RETURN u.role as role,u.username as username
+                """,
+                user_id=str(user_id)
+
+        )
+        
+
+        record=await result.single()
+
+        return record['username']
+
+async def searchUserByAdmin(full_name:str,session):
+        result = await session.run(
+
+                """
+                MATCH(u:User)
+                WHERE toLower(u.first_name + " " + u.last_name) STARTS WITH $full_name or
+                toLower(u.last_name) STARTS WITH $full_name or
+                toLower(u.first_name) STARTS WITH $full_name
+                RETURN u.id as id,u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.bio as bio,u.role as role
+                """,
+                full_name=full_name
+        )
+        user_list = []
+        record = await result.data()
+        
+        for r in record:
+                user_list.append({
+                        "id":r["id"],
+                        "first_name": r["first_name"],
+                        "last_name": r["last_name"],
+                        "username": r["username"],
+                        "gmail": r["gmail"],
+                        "birth_date": r["birth_date"],
+                        "role":r["role"],
+                        "bio": r["bio"]})
+        return user_list

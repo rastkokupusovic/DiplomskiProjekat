@@ -23,6 +23,10 @@ import { AuthGuard } from './service/guards/auth-guard';
 import { Navbar } from './component/navbar/navbar';
 import { Notifications } from './component/notifications/notifications';
 import { Post } from './component/post/post';
+import { Dashboards } from './component/dashboards/dashboards';
+import { AllUsers } from './component/all-users/all-users';
+import { AdminPanel } from './component/admin-panel/admin-panel';
+import { AdminGuard } from './service/guards/admin-guard';
 
 export const routes: Routes = [
     {
@@ -128,8 +132,17 @@ export const routes: Routes = [
     canActivate:[AuthGuard]
     },
     {
-        path:'get_post_by_id_notifications/:post_id',
-        component:Post
+        path:'dashboard',
+        component:Dashboards
+    },
+    {
+        path:'getAllUsers',
+        component:AllUsers
+    },
+    {
+        path:'admin-panel',
+        component:AdminPanel,
+        canActivate:[AdminGuard]
     }
- 
+    
 ];
