@@ -16,16 +16,16 @@
             </tr>
                   <tbody>
             <tr *ngFor="let book of list_of_books()">
-                <th>{{book.name}}</th>
-                 <th>{{book.author}}</th>
-                 <th>{{book.year_released}}</th>
-                     <th>{{book.average_rating}}</th>
-                <th>{{book.page_count}}</th>
-                <th>{{book.genre}}</th>
-                <th>{{book.number_of_people_reading}}</th>
-                 <th>{{book.number_of_people_done_reading}}</th>
-                 <th>{{book.number_of_reviews}}</th>
-                 <th (click)="deleteBooks(book.id)">&#10060;</th>
+                <td>{{book.name}}</td>
+                 <td>{{book.author}}</td>
+                 <td>{{book.year_released}}</td>
+                     <td>{{book.average_rating}}</td>
+                <td>{{book.page_count}}</td>
+                <td>{{book.genre}}</td>
+                <td>{{book.number_of_people_reading}}</td>
+                 <td>{{book.number_of_people_done_reading}}</td>
+                 <td>{{book.number_of_reviews}}</td>
+                 <td (click)="deleteBooks(book.id)">&#10060;</td>
                 </tr>
                 </tbody>
     

@@ -2,6 +2,7 @@
   <div>
       <div (click)="goToUsersModel()">&#x1F465;</div><div (click)="goToDashboard()">&#x1F4CA;</div>
       <div (click)="goToBooksModel()">&#128218;</div>
+      <div (click)="goToReports()">&#128462;</div>
     </div>
   <div *ngIf="dashboardModel==true">
     <app-dashboards></app-dashboards>
@@ -17,6 +18,10 @@
 
     <div *ngIf="booksModel==true">
         <app-books-for-admin></app-books-for-admin>
+    </div>
+
+    <div *ngIf="reportModel==true">
+      <app-all-reports></app-all-reports>
     </div>
   </div>
 

@@ -28,6 +28,7 @@ import { AllUsers } from './component/all-users/all-users';
 import { AdminPanel } from './component/admin-panel/admin-panel';
 import { AdminGuard } from './service/guards/admin-guard';
 import { BooksForAdmin } from './component/books-for-admin/books-for-admin';
+import { ReportForPost } from './component/report-for-post/report-for-post';
 
 export const routes: Routes = [
     {
@@ -148,7 +149,13 @@ export const routes: Routes = [
     },
     {
         path:'books-for-admin',
-        component:BooksForAdmin
+        component:BooksForAdmin,
+        canActivate:[AdminGuard]
+    },
+    {
+        path:'reportForPost/:post_id',
+        component:ReportForPost,
+        canActivate:[AdminGuard]
     }
     
 ];

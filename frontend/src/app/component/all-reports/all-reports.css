@@ -1,0 +1,11 @@
+table {
+   width: 100%;
+   max-width: 500px;
+    border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  white-space: nowrap;
+}

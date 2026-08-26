@@ -11,7 +11,7 @@ from app.auth.auth import (
    
 
 )
-from app.services.report_service import createReportForPost,getReports
+from app.services.report_service import createReportForPost,getReports,getReportsByPost
 from app.db.db import db
 router=APIRouter(prefix="/reports",tags=["reports"])
 
@@ -22,3 +22,6 @@ async def createReport(reason:str,post_id:UUID,current_user=Depends(get_current_
 @router.get('/getReports')
 async def getAllReports(session=Depends(db.get_session),current_user=Depends(get_admin)):
   return await getReports(session)
+@router.get('/getReportsByPost')
+async def getReportsByOnePost(post_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
+  return await getReportsByPost(post_id,session)

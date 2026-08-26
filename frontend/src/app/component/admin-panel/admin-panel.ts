@@ -3,10 +3,12 @@ import { AllUsers } from '../all-users/all-users';
 import { Dashboards } from '../dashboards/dashboards';
 import { CommonModule } from '@angular/common';
 import { BooksForAdmin } from '../books-for-admin/books-for-admin';
+import { ReportPost } from '../report-post/report-post';
+import { AllReports } from '../all-reports/all-reports';
 
 @Component({
   selector: 'app-admin-panel',
-  imports: [AllUsers,Dashboards,CommonModule,BooksForAdmin],
+  imports: [AllUsers,Dashboards,CommonModule,BooksForAdmin,AllReports],
   templateUrl: './admin-panel.html',
   styleUrl: './admin-panel.css',
 })
@@ -14,6 +16,7 @@ export class AdminPanel implements OnInit{
   dashboardModel:boolean=true
   usersModel:boolean=false
   booksModel:boolean=false
+  reportModel:boolean=false
   ngOnInit(): void {
     
   }
@@ -23,6 +26,7 @@ export class AdminPanel implements OnInit{
       this.dashboardModel=true
       this.usersModel=false
       this.booksModel=false
+      this.reportModel=false
 
     }
   }
@@ -32,6 +36,7 @@ export class AdminPanel implements OnInit{
       this.usersModel=true
       this.dashboardModel=false
       this.booksModel=false
+      this.reportModel==false
     }
 
   }
@@ -40,6 +45,16 @@ export class AdminPanel implements OnInit{
         this.booksModel=true
         this.usersModel=false
         this.dashboardModel=false
+        this.reportModel=false
     }
+  }
+  goToReports(){
+    if(this.reportModel==false){
+      this.reportModel=true
+      this.booksModel=false
+        this.usersModel=false
+        this.dashboardModel=false
+    }
+
   }
 }

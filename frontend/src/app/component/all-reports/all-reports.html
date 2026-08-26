@@ -1,0 +1,33 @@
+<div>
+
+<table>
+    <tr>
+     <th>id</th>
+    <th>author</th>
+    <th>number of reports</th>
+    <th>status</th>
+    </tr>
+    
+    <tbody>
+        <tr *ngFor="let rep of  list_reports()">
+            <td>{{rep.post_id}}</td>
+            <td>{{rep.username}}</td>
+            <td>{{rep.number_of_reports}}</td>
+            
+        </tr>
+
+    </tbody>
+
+
+
+
+</table>
+
+
+
+
+
+
+
+
+</div>
