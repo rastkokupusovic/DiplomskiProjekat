@@ -11,10 +11,11 @@ import { CreateComment } from '../create-comment/create-comment';
 import { EditDetails } from '../edit-details/edit-details';
 import { EditPost } from '../edit-post/edit-post';
 import { ListOfLikes } from '../list-of-likes/list-of-likes';
+import { ReportPost } from '../report-post/report-post';
 
 @Component({
   selector: 'app-post-of-following',
-  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes],
+  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes,ReportPost],
   templateUrl: './post-of-following.html',
   styleUrl: './post-of-following.css',
 })
@@ -35,14 +36,16 @@ export class PostOfFollowing implements OnInit{
   current_post3!:string | null
   current_post4!:string | null
   current_post5!:string | null
+  current_post_report!:string | null
   createCommentModel:boolean=false
   moreModelDots:boolean=false
   modelEdit:boolean = false
   modelLikes:boolean=false
   current_post6!:string | null
   confirmation=signal<boolean>(false)
+  repModel:boolean=false
   @Output() addComment=EventEmitter
-  @Output() post_id!: string
+  @Output() post_id!: string | null
   getPosts(){
           const token = localStorage.getItem("access_token")
 
@@ -174,7 +177,16 @@ export class PostOfFollowing implements OnInit{
         if(this.modelLikes==false){
           this.modelLikes=true
         }
-      }    
+      }
+      reportModel(user_id:string){
+        this.current_post_report=user_id
+        if(this.repModel==false){
+          this.repModel=true
+        }else{
+          this.repModel=false
+        }
+        
+      }
   }
 
 

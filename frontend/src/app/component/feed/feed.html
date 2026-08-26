@@ -5,6 +5,10 @@
     </div>
 
     <div class="sredina">
+        <div *ngIf="user()!.role=='admin'" class="strana">
+        
+            <div (click)="goToFollowingPost()">Following posts</div><div (click)="goToAllPost()">All posts</div>
+        </div>
             <div class="gornji_deo">
                      <input class="input_klasa"  readonly type="text" placeholder="Type..."(click)="createModelPost()">
             </div>
@@ -15,8 +19,11 @@
                 </div> 
             </div>
             <div class="donji_deo">
-                <div class="objave">
+                <div class="objave" *ngIf="followingPostModel==true">
                         <app-post-of-following></app-post-of-following>
+                </div>
+                <div class="objave" *ngIf="allPostModel==true">
+                        <app-all-posts></app-all-posts>
                 </div>
             </div>
 

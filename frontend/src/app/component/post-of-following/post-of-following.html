@@ -27,11 +27,13 @@
                                                 <button (click)="deletePost(post.id)">Yes</button><button>No</button>
                                               </div> 
                                             </div>
-                                                        
+                                                       
                                          
                                             <div>
-                                                   <div class="delete_post" (click)="deletePost(post.id)">Report</div>
+                                                   <div class="delete_post" (click)="reportModel(post.id)">Report</div>
                                             </div>
+
+                                           
                                     </div>
                             </div>
                         </div>
@@ -79,6 +81,7 @@
 
        </div>
         
+        </div>
         <div *ngIf="show_comments==true">
             <div *ngIf="current_post==post.id">
             <app-comments  [postId]="post.id" (addedComment)="getPosts()"></app-comments>
@@ -98,14 +101,19 @@
 
 
 
-
 </div>
 
+   
 </div>
 </div>
-
+          <div class="report_post" *ngIf="repModel==true">
+      
+            <app-report-post [postId]="current_post_report" (popUpClose)="repModel=false"></app-report-post>
+         
+                                                           
+            </div>
 <div *ngIf="createCommentModel==true" class="createComment">
             <div>
             <app-create-comment  (closePopUp)="createCommentModel=false"  [postId]="current_post3" (createdCommentToPost)="getPosts()"> </app-create-comment>
             </div>
-        </div>
+ 

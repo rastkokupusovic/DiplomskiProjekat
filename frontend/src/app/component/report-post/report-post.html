@@ -1,0 +1,25 @@
+<div class="sve">
+
+    <div class="x" (click)="closePopUp()">
+      X
+    </div>
+    <div class="naslov">
+      REPORT POST
+    </div>
+  <div class="tekst">
+
+
+    <div>
+    <textarea  class="post_area"  type="text" placeholder="Type..." class="input" required maxlength="255" [(ngModel)]="reason" name="reason" #name="ngModel"></textarea>
+                </div>
+
+
+  </div>
+
+    <div>
+       <button (click)="reportPost()">
+         Report Post
+       </button>
+    </div>
+
+</div>

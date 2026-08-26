@@ -654,3 +654,66 @@ async def getCountOfPosts(session):
 
       return record['number_of_posts']
 
+async def allPosts(user_id,session):
+        result = await session.run(
+          """
+            MATCH (u:User{id:$user_id})
+            MATCH (u2:User)-[:CREATE_POST]->(p:Post)
+            
+
+            OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
+            OPTIONAL MATCH (u)-[l:LIKE_POST]->(p)
+            OPTIONAL MATCH (p)<-[:COMMENT_TO]-(c:Comment)
+            OPTIONAL MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+
+            WITH 
+            u2,
+            p,
+            COUNT(DISTINCT lp) as number_of_likes,
+            (COUNT(DISTINCT c) + COUNT(DISTINCT c2)) as total_comments,
+            l IS NOT NULL AS isLiked,
+            p.edited_at IS NOT NULL as isEdited,
+            u2 = u AS myPost
+
+            WHERE u2.is_active = true
+            RETURN  u2.id as user_id,u2.username as username,u2.photo as user_photo,p.text_post as text_post,p.photo as photo,p.time_of_posting as time_of_posting,p.edited_at as edited_at,
+            p.id as id,
+            number_of_likes,
+            total_comments,
+            isLiked,
+            myPost,
+            isEdited
+
+            ORDER BY p.time_of_posting DESC
+            """,
+            user_id=user_id
+        )
+        posts=[]
+        
+        async for r in result:
+            photo_user=None
+            if r['user_photo']==None:
+                  photo_user=None
+            else:
+                  photo_user=f"http://localhost:9000/fotografije/{r['user_photo']}"
+            if r['photo']!=None:
+                  photo=f"http://localhost:9000/fotografije/{r['photo']}"
+            else:
+                  photo=r['photo']
+            posts.append({
+                    "id":r["id"],
+                    "username":r["username"],
+                    "user_photo":photo_user,
+                    "text_post":r["text_post"],
+                    "photo":photo,
+                    "time_of_posting":r["time_of_posting"],
+                    "number_of_likes":r["number_of_likes"],
+                    "number_of_comments":r['total_comments'],
+                    "user_id":r["user_id"],
+                    "isLiked":r['isLiked'],
+                    "myPost":r['myPost'],
+                    "edited_at":r['edited_at'],
+                    "isEdited":r['isEdited']
+    
+            })
+        return posts

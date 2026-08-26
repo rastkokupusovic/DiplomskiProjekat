@@ -31,6 +31,7 @@ export class AdminPanel implements OnInit{
       console.log('radii')
       this.usersModel=true
       this.dashboardModel=false
+      this.booksModel=false
     }
 
   }

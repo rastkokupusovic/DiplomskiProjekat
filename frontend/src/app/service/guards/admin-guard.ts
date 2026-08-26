@@ -19,6 +19,10 @@ export class AdminGuard implements CanActivate {
       const role = decoded.role
       if (role=='admin'){
         return true
+      }else{
+        this.router.navigate(['/feed'])
+        return false;
+        
       }
 
     }

@@ -29,3 +29,14 @@ td {
     justify-content: center;
     align-items: center;
 }
+.sve{
+  display: flex;
+  flex-direction: row;
+  gap:15px;
+  margin-left: 10px;
+}
+.dugme{
+  height: 40px;
+  width: 100px;
+  border-radius: 30px;
+}

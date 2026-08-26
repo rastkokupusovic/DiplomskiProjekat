@@ -20,7 +20,7 @@
     justify-content:space-between ;
     align-items: center;
     width: 400px;
-    height: 350px;
+    height: 600px;
     border-radius: 70px;
     padding: 30px;
     
@@ -53,4 +53,11 @@
 
 .naslov{
     margin: auto;
+}
+.inputi{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    justify-content: center;
+    align-items: center;
 }

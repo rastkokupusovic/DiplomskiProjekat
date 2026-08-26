@@ -11,7 +11,21 @@ export interface UserModel{
    username:string,
    gmail:string,
    birth_date:string,
-   role:Role,
+   role:Role | string,
+   password:string,
+   photo:string,
+   bio:string
+   is_active:boolean
+}
+
+export interface UserModelRead{
+   id:string,
+   first_name:string,
+   last_name:string,
+   username:string,
+   gmail:string,
+   birth_date:string,
+   role:string,
    password:string,
    photo:string,
    bio:string
@@ -93,7 +107,7 @@ export interface UserModelEdit{
    username:string,
    gmail:string,
    birth_date:string,
-   role:Role,
+   role:Role | string,
    photo:string,
    bio:string
 }

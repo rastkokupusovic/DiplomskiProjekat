@@ -353,3 +353,49 @@ async def delete_book(bookId,session):
         bookId=bookId
          
     )
+async def sorting_books(session,lower_value:float | None=0,higher_value:float | None=10,name: str|None = None,author:str | None = None,genre:str | None=None):
+    name = name or ""
+    author = author or ""
+    genre = genre or ""
+    lower_value = 0 if lower_value is None else lower_value
+    higher_value = 10 if higher_value is None else higher_value
+    result = await session.run(
+        """
+        MATCH (b:Book)
+        WHERE ($name = "" OR toLower(b.name) CONTAINS toLower($name))
+          AND ($author = "" OR toLower(b.author) CONTAINS toLower($author))
+          AND  (b.average_rating >=$lower_value AND b.average_rating<=$higher_value)
+          AND ($genre = "" OR toLower(b.genre) CONTAINS toLower($genre))
+        RETURN b.id AS id,
+               b.name AS name,
+               b.author AS author,
+               b.average_rating AS average_rating,
+               b.page_count AS page_count,
+               b.photo AS photo,
+               b.genre AS genre,
+               b.description AS description
+        """,
+        name=name,
+        author=author,
+        lower_value=lower_value,
+        higher_value=higher_value,
+        genre=genre
+    
+    )
+
+    books = []
+   
+    async for record in result:
+        photo=f"http://localhost:9000/fotografije/{record['photo']}"
+        books.append({
+            "id": record["id"],
+            "name": record["name"],
+            "author": record["author"],
+            "average_rating": record["average_rating"],
+            "page_count": record["page_count"],
+            "photo":photo,
+            "genre": record["genre"],
+            "description": record["description"]
+        })
+
+    return books

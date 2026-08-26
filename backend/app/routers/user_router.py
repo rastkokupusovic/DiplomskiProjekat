@@ -10,7 +10,7 @@ from app.services.notification_service import get_notifications,get_notification
 from app.services.review_service import create_review_to_book,get_reviews_by_user,get_reviews_by_user_for_one_book,editReview
 from app.services.post_service import (
 create_post,get_posts_by_userId,following_user_posts,like_post,unlike_post,create_comment,
-create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin,post_liked_by_user,edit_post)
+create_comment_to_comment,read_comments_for_post,delete_post,delete_comment,delete_post_by_admin,delete_comment_by_admin,post_liked_by_user,edit_post,allPosts)
 from app.services.user_service import (
     registration,
     get_users,
@@ -286,3 +286,6 @@ async def get_all_users(current_user=Depends(get_admin),session=Depends(db.get_s
 @router.patch("/giveAdminRole")
 async def giveAdmin(user_id:UUID,current_user=Depends(get_admin),session=Depends(db.get_session)):
        return await giveAdminRole(user_id,session)
+@router.get("/all_post")
+async def all_post_for_admin(current_user=Depends(get_current_user),role=Depends(get_admin),session=Depends(db.get_session)):
+       return await allPosts(current_user,session)
