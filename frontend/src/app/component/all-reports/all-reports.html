@@ -6,6 +6,7 @@
     <th>author</th>
     <th>number of reports</th>
     <th>status</th>
+    <th>action</th>
     </tr>
     
     <tbody>
@@ -13,7 +14,9 @@
             <td>{{rep.post_id}}</td>
             <td>{{rep.username}}</td>
             <td>{{rep.number_of_reports}}</td>
-            
+            <td *ngIf="rep.is_reviewed==false">not checked</td>
+             <td *ngIf="rep.is_reviewed==true">not checked</td>
+            <td (click)="goToReportPostPage(rep.post_id)">page</td>
         </tr>
 
     </tbody>

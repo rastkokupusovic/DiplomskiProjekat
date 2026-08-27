@@ -12,10 +12,11 @@ import { EditDetails } from '../edit-details/edit-details';
 import { EditPost } from '../edit-post/edit-post';
 import { ListOfLikes } from '../list-of-likes/list-of-likes';
 import { ReportPost } from '../report-post/report-post';
+import { ReportComment } from '../report-comment/report-comment';
 
 @Component({
   selector: 'app-post-of-following',
-  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes,ReportPost],
+  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes,ReportPost,ReportComment],
   templateUrl: './post-of-following.html',
   styleUrl: './post-of-following.css',
 })
@@ -187,6 +188,7 @@ export class PostOfFollowing implements OnInit{
         }
         
       }
+      
   }
 
 

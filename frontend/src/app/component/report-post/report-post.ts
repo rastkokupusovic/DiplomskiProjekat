@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { ReportService } from '../../service/report-service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Type } from '../../models/report';
 
 @Component({
   selector: 'app-report-post',
@@ -15,14 +16,18 @@ export class ReportPost {
   }
   @Input() postId!:string | null
   reason:string=''
+  type=Type
+  selectedType:Type=Type.OTHER
+  types=[this.type.HARASSMENT,this.type.HATE_SPEECH,this.type.MISINFORMATION,this.type.SPAM,this.type.OTHER]
+  
   @Output() popUpClose = new EventEmitter
   reportPost(){
         const token = localStorage.getItem("access_token")
 
      if (token != null ){
-        this.reportService.createReport(token,this.reason,this.postId!).subscribe(res=>{
+        this.reportService.createReport(token,this.reason,this.postId!,this.selectedType).subscribe(res=>{
           console.log(res)
-
+            this.popUpClose.emit()  
         })
     }
 

@@ -4,10 +4,11 @@ import { User } from '../../service/user';
 import { Comment } from '../../models/comment';
 import { CommonModule } from '@angular/common';
 import { CreateComment } from '../create-comment/create-comment';
+import { ReportComment } from '../report-comment/report-comment';
 
 @Component({
   selector: 'app-comments',
-  imports: [CommonModule,CreateComment],
+  imports: [CommonModule,CreateComment,ReportComment],
   templateUrl: './comments.html',
   styleUrl: './comments.css',
 })

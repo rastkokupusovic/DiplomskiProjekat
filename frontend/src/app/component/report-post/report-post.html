@@ -6,6 +6,24 @@
     <div class="naslov">
       REPORT POST
     </div>
+
+    <select [(ngModel)]="selectedType">
+               <option [ngValue]="type.HARASSMENT">
+                     HARASSMENT
+                 </option>
+                <option [ngValue]="type.SPAM">
+                  SPAM
+                </option>
+                <option [ngValue]="type.OTHER">
+                  OTHER
+                </option>
+                <option [ngValue]="type.HATE_SPEECH">
+                  HATE SPEECH
+                </option>
+                <option [ngValue]="type.MISINFORMATION">
+                  MISINFORMATION
+                </option>
+            </select>
   <div class="tekst">
 
 

@@ -23,9 +23,18 @@ export interface ReportPostModel{
   report_id:string
   reason:string
   time_of_report:string
-  is_reviewed:string
+  is_reviewed:boolean
   number_of_reports:string
   post_user_id:string
   post_user_photo:string
   post_username:string
+  time_of_posting:string
+  type:string
+}
+export enum Type{
+    SPAM='SPAM',
+    HARASSMENT='HARASSMENT',
+    HATE_SPEECH='HATE SPEECH',
+    MISINFORMATION='MISINFORMATION',
+    OTHER='OTHER',
 }

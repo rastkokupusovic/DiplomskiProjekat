@@ -10,7 +10,7 @@ async def create_post(user_id:UUID,text_post:str,file,session):
     post_id = str(uuid.uuid4())
     time_of_post= datetime.now().astimezone()
     photo = None
-    if  photo !=None:
+    if  file !=None:
       upload(file,post_id)
       photo=f"posts/{post_id}/{file.filename}"
     if len(text_post)>250 or len(text_post)<1:
@@ -479,6 +479,23 @@ async def delete_post_by_admin(post_id:UUID,session):
 
       return result
 
+async def delete_post_by_admin(post_id:UUID,session):
+      result= await session.run(
+
+            """
+            MATCH(u:User)-[:CREATE_POST]->(p:Post{id:$post_id})
+            WITH u,p
+            MATCH(c:Comment)-[:COMMENT_TO]->(p)
+            WITH u,p,c
+            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
+            DETACH DELETE p,c,c2
+
+            """,
+            post_id=str(post_id),
+    
+      )
+
+      return result
 
 async def delete_comment_by_admin(comment_id:UUID,session):
       result = await session.run(

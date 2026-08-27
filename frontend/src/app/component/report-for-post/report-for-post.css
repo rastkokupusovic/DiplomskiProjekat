@@ -1,0 +1,117 @@
+.text_post{
+    overflow-wrap:anywhere;
+}
+
+.post{
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: break-word;
+    width: 100%;
+    min-width: 0;
+    gap:20px;
+    border: 3px solid  #e4d1d1;
+    background-color: #f3f1f1;
+    border-radius: 20px;
+    padding: 15px;
+    
+}
+.sve{
+    display: flex;
+    flex-direction: column;
+    max-width:  600px;
+    margin-top: 10px;
+    border-radius: 20px;
+    padding: 15px;
+    gap:40px;
+    justify-content: center;
+
+}
+.report{
+   overflow-wrap:anywhere;
+}
+.photo_username{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+    gap:8px;
+    flex: 1;
+
+}
+.photo_username_time{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap:10px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 10px;
+
+}
+.photo{
+    height: 20px;
+    width: 20px;
+    border-radius: 10px;
+    background-color: black;
+}
+.photo_post{
+    height: 500px;
+    width: 100%;
+    
+}
+.objava{
+  
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: break-word;
+    width: 100%;
+    min-width: 0;
+    gap:20px
+
+}
+.reports{
+  display: flex;
+  flex-direction:column;
+  gap:9px
+}
+.report{
+  display: flex;
+    flex-direction: column;
+    overflow-wrap: break-word;
+    width: 100%;
+    min-width: 0;
+    gap:20px;
+    border: 3px solid  #e4d1d1;
+    background-color: #f3f1f1;
+    border-radius: 20px;
+    padding: 15px;
+    height: 100px;
+    
+}
+.naslov_reports{
+  display: flex;
+  flex-direction: row;
+}
+.number_of_reports{
+  margin-left: auto;
+}
+.podnaslov{
+    display: flex;
+    font-size: 20px;
+}
+.type{
+  font-weight: bold;
+}
+.zeleni_krug{
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: green;
+}
+.crveni_krug{
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: red;
+}

@@ -3,6 +3,7 @@ import { GetReport } from '../../models/report';
 import { ReportService } from '../../service/report-service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-all-reports',
@@ -11,7 +12,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './all-reports.css',
 })
 export class AllReports implements OnInit {
-  constructor(private reportService:ReportService){
+  constructor(private reportService:ReportService,private router:Router){
 
   }
   list_reports=signal<GetReport[]>([])
@@ -29,5 +30,10 @@ export class AllReports implements OnInit {
        })
      }
    
+  }
+  goToReportPostPage(post_id:string){
+
+    this.router.navigate([`reportForPost/${post_id}`])
+
   }
 }

@@ -4,11 +4,11 @@ import uuid
 
 
 
-async def create_notification(sender_id,user_id,notification_type,session,post_id=None,comment_id=None):
+async def create_notification(sender_id,user_id,notification_type,session,post_id=None,comment_id=None,report_id=None):
 
-    notification_id = str(uuid.uuid4())
-    created_at = datetime.now().astimezone().isoformat()
-    result = await session.run(
+        notification_id = str(uuid.uuid4())
+        created_at = datetime.now().astimezone().isoformat()
+        result = await session.run(
         """
         MATCH (sender:User {id:$sender_id})
         MATCH (user:User {id:$user_id})
@@ -25,15 +25,15 @@ async def create_notification(sender_id,user_id,notification_type,session,post_i
         created_at=created_at
     )
 
-    record = await result.single()
+        record = await result.single()
 
-    if not record:
-        return None
+        if not record:
+         return None
 
-    notification_id = record["id"]
+        notification_id = record["id"]
 
-    if post_id is not None:
-        await session.run(
+        if post_id is not None:
+         await session.run(
             """
             MATCH (n:Notification {id:$notification_id})
             MATCH (p:Post {id:$post_id})
@@ -43,8 +43,8 @@ async def create_notification(sender_id,user_id,notification_type,session,post_i
             post_id=str(post_id)
         )
 
-    if comment_id is not None:
-        await session.run(
+        if comment_id is not None:
+         await session.run(
             """
             MATCH (n:Notification {id:$notification_id})
             MATCH (c:Comment {id:$comment_id})
@@ -53,8 +53,17 @@ async def create_notification(sender_id,user_id,notification_type,session,post_i
             notification_id=notification_id,
             comment_id=str(comment_id)
         )
-       
-    return notification_id
+        if report_id is not None:
+          await session.run(
+            """
+                MATCH (n:Notification {id:$notification_id})
+                MATCH (r:Report {id:$report_id})
+                CREATE (n)-[:ABOUT]->(r)
+            """,
+            notification_id=notification_id,
+            report_id=report_id
+        )
+        return notification_id
 
 
 async def get_notifications(current_user,session):
