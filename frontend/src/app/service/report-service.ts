@@ -42,6 +42,6 @@ export class ReportService {
         const headers = new HttpHeaders({
           'Authorization':`Bearer ${token}`
            });
-       return  this.http.post<ReportModel>(this.apiReport+`/report_post?reason=${reason}&comment_id=${comment_id}&type=${type}`,{},{headers})
+       return  this.http.post<ReportModel>(this.apiReport+`/report_comment?reason=${reason}&comment_id=${comment_id}&type=${type}`,{},{headers})
    }
 }

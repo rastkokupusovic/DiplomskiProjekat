@@ -387,11 +387,11 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
 
                 WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,COUNT(DISTINCT lc2) as comment_number_of_likes, EXISTS((current_user)-[:LIKE_COMMENT]->(c2)) AS comment_isLiked
                 ORDER BY c2.time_of_posting ASC
-                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked,is_active:u2.is_active} END)  as list_of_comments,number_of_likes,isLiked
+                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,user_id:u2.id,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked,is_active:u2.is_active} END)  as list_of_comments,number_of_likes,isLiked
                
                 WITH c, u, list_of_comments,number_of_likes,isLiked
                 ORDER BY c.time_of_posting DESC
-                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.photo AS photo,list_of_comments,number_of_likes,isLiked,u.is_active as is_active
+                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.id as user_id ,u.photo AS photo,list_of_comments,number_of_likes,isLiked,u.is_active as is_active
             """,
             post_id=str(post_id),
             user_id=str(user_id)
@@ -401,12 +401,20 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
             lista = []
 
             for r in record:
+                  photo_user=None
+                  if r['photo']==None:
+                              photo_user=None
+                  else:
+                              photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+            
+                  
                   lista.append({
             "main_comment_id":r["main_comment_id"],
             "text": r["main_text_com"],
             "time": r["main_comment_time_of_posting"],
             "username": r["username"],
-            "user_photo": r["photo"],
+            "user_photo":photo_user,
+            "user_id":r["user_id"],
             "number_of_likes":r["number_of_likes"],
             "isLiked":r['isLiked'],
             "is_active":r['is_active'],
@@ -416,12 +424,18 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
                 "text": c["text_com"],
                 "time": c["time_of_posting"],
                 "username": c["username"],
-                "photo": c["photo"],
+                  "photo": (
+                    None
+                    if c["photo"] is None
+                    else f"http://localhost:9000/fotografije/{c['photo']}"
+                ),
+                "user_id":c['user_id'],
                  "number_of_likes":c["number_of_likes"],
                  "isLiked":c["isLiked"],
                  "is_active":c['is_active']
             }
             for c in r["list_of_comments"]
+            
         ]
     })
 

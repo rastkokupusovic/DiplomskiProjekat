@@ -16,7 +16,7 @@ import { ReportComment } from '../report-comment/report-comment';
 
 @Component({
   selector: 'app-post-of-following',
-  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes,ReportPost,ReportComment],
+  imports: [CommonModule,Comments,CreateComment,EditPost,ListOfLikes,ReportPost],
   templateUrl: './post-of-following.html',
   styleUrl: './post-of-following.css',
 })

@@ -5,6 +5,7 @@ import { Comment } from '../../models/comment';
 import { CommonModule } from '@angular/common';
 import { CreateComment } from '../create-comment/create-comment';
 import { ReportComment } from '../report-comment/report-comment';
+import { SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-comments',
@@ -18,13 +19,16 @@ export class Comments implements OnInit {
   }
  
   @Input() postId!:string | null
-  
+  moreModelDots:boolean=false
   list_comments=signal<Comment[] | []>([])
   view:boolean=false
   currentCommentId!:string | null
   currentComment!:string | null
   createCommentModel:boolean=false
   replyCommentId!:string | null
+  current_comment_dots!:string | null
+  current_comment_report!:string| null
+  repModel:boolean=false
   @Output() addedComment=new EventEmitter
   ngOnInit(): void {
       this.getCommentsByPost()
@@ -89,5 +93,30 @@ export class Comments implements OnInit {
       }
 
   }    
+
+  moreModel(commentId:string | null){
+  
+    if (this.moreModelDots===false){
+         this.current_comment_dots=commentId
+         this.moreModelDots=true
+    }else{
+      this.moreModelDots=false
+    }
+   
+    
+  
+  }
+
+  
+  
+
+  reportModel(comment_id:string | null){
+        this.current_comment_report=comment_id
+        if(this.repModel==false){
+          this.repModel=true
+        }else{
+          this.repModel=false
+        }
     }    
 
+  }

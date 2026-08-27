@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, EventEmitter, OnInit, signal } from '@angular/core';
 import { User } from '../../service/user';
 import { BookService } from '../../service/book.service';
 import { signalGetFn } from '@angular/core/primitives/signals';
@@ -23,9 +23,10 @@ export class BooksForAdmin implements OnInit{
   }
   list_of_books=signal<BooksForAdminModel[]>([])
   model:boolean=false
+
   addBook(){
 
-    
+
   }
   getAllBooks(){
      const token = localStorage.getItem("access_token")
@@ -49,5 +50,8 @@ export class BooksForAdmin implements OnInit{
   }
   addBookModal(){
     this.model=true
+  }
+  closePopUp(){
+
   }
 }

@@ -4,8 +4,25 @@
     <div class="komentar" *ngFor="let comment of list_comments()">
 
           <div class="glavni_kom">
-           <div *ngIf="comment.is_active==true" class="photo_username"><div class="photo"></div><div>{{comment.username}}</div></div>
+            <div class="username_slika_vreme_dot">
+                <div *ngIf="comment.is_active==true" class="photo_username"><div class="photo">  <img *ngIf="comment.user_photo!=null" [src]="comment.user_photo" class="photo">
+          <img *ngIf="comment.user_photo==null" src="photos/profile.jpg" class="photo"></div><div>{{comment.username}}</div></div>
            <div *ngIf="comment.is_active==false">[Deactived]</div>
+           <div class="dot">
+                <div (click)="moreModel(comment.main_comment_id)">&#8942;</div>
+           <div *ngIf="moreModelDots==true">
+              <div *ngIf="current_comment_dots==comment.main_comment_id">
+                      <div>
+                           <div class="delete_post" (click)="reportModel(comment.main_comment_id)">Report</div>
+                         </div>
+
+              </div>
+            </div>
+           </div>
+      
+           
+
+           </div>
            <div class="tekst">{{comment.text}}</div> 
               <div class="lajk_broj">
                 <div    (click)="comment.isLiked? unlikeComment(comment.main_comment_id):likeComment(comment.main_comment_id)" [ngClass]="comment.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comment.number_of_likes}})</div> 
@@ -22,8 +39,24 @@
            
                 <div *ngIf="currentCommentId==comment.main_comment_id">
                 <div class="podkomentar"*ngFor="let comments of comment.comments">
-                   <div *ngIf="comments.is_active==true" class="photo_username"><div class="photo"></div><div class="username">{{comments.username}}</div></div>
-                   <div *ngIf="comments.is_active==false">[Deactived]</div> 
+                  <div class="username_slika_vreme_dot">
+                     <div *ngIf="comments.is_active==true" class="photo_username"><div class="photo"><img *ngIf="comments?.photo!=null" [src]="comments.photo" class="photo">
+          <img *ngIf="comments?.photo==null" src="photos/profile.jpg" class="photo"></div><div class="username">{{comments.username}}</div></div>
+                   <div *ngIf="comments.is_active==false">[Deactived]</div>
+
+                    <div class="dot">
+                <div (click)="moreModel(comments.comment_id)">&#8942;</div>
+           <div *ngIf="moreModelDots==true">
+              <div *ngIf="current_comment_dots==comments.comment_id">
+                      <div>
+                           <div class="delete_post" (click)="reportModel(comments.comment_id)">Report</div>
+                         </div>
+
+              </div>
+            </div>
+           </div>
+                  </div>
+                  
                    <div class="kom">{{comments.text}}</div>
                       <div class="lajk_broj">
                 <div    (click)="comments.isLiked? unlikeComment(comments.comment_id):likeComment(comments.comment_id)" [ngClass]="comments.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comments.number_of_likes}})</div> 
@@ -45,5 +78,10 @@
         </div>
 
     </div>
-
+      <div class="report_comment" *ngIf="repModel==true">
+      
+            <app-report-comment [comment_id]="current_comment_report" (popUpClose)="repModel=false"></app-report-comment>
+         
+                                                           
+            </div>
 </div>
