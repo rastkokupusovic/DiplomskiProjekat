@@ -29,6 +29,8 @@ import { AdminPanel } from './component/admin-panel/admin-panel';
 import { AdminGuard } from './service/guards/admin-guard';
 import { BooksForAdmin } from './component/books-for-admin/books-for-admin';
 import { ReportForPost } from './component/report-for-post/report-for-post';
+import { ReportForComment } from './component/report-for-comment/report-for-comment';
+import { ReportsForReviewsBooks } from './component/reports-for-reviews-books/reports-for-reviews-books';
 
 export const routes: Routes = [
     {
@@ -156,6 +158,15 @@ export const routes: Routes = [
         path:'reportForPost/:post_id',
         component:ReportForPost,
         canActivate:[AdminGuard]
-    }
-    
+    },
+     {
+        path:'reportForComment/:comment_id',
+        component:ReportForComment,
+        canActivate:[AdminGuard]
+    },
+     {
+        path:'reportForReview/:review_id',
+        component:ReportsForReviewsBooks,
+        canActivate:[AdminGuard]
+    },
 ];

@@ -15,14 +15,14 @@ import { PostModel } from '../../models/user';
 })
 export class ReportForPost implements OnInit {
   ngOnInit(): void {
-    
+    this.getReportsForPost()
+    this.getPostById() 
   }
   list_reports=signal<ReportPostModel[]>([])
   postId!:string | null
   post=signal<PostModel | null>(null)
   constructor(private reportService:ReportService,private route:ActivatedRoute,private router:Router,private postService:PostService){
-    this.getReportsForPost()
-    this.getPostById()
+   
   }
 
   getReportsForPost(){

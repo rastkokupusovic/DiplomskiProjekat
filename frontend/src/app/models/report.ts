@@ -13,6 +13,25 @@ export interface GetReport{
   user_id:string
   post_id:string
 }
+export interface GetReportComment{
+  time_of_posting:string
+  username:string
+  is_reviewed:boolean
+  number_of_reports:number
+  user_id:string
+  comment_id:string
+  post_id:string
+}
+export interface GetReportReview{
+  time_of_posting:string
+  username:string
+  is_reviewed:boolean
+  number_of_reports:number
+  user_id:string
+  comment_id:string
+  review_id:string
+  book_id:string
+}
 export interface ReportPostModel{
   post_id:string,
   text_post:string
@@ -30,6 +49,30 @@ export interface ReportPostModel{
   post_username:string
   time_of_posting:string
   type:string
+}
+export interface ReportCommentModel{
+ 
+  reporter_id:string
+  reporter_photo:string
+  reporter_username:string
+  report_id:string
+  reason:string
+  time_of_report:string
+  is_reviewed:boolean
+  type:string
+  post_id:string
+}
+export interface ReportReviewModel{
+ 
+  reporter_id:string
+  reporter_photo:string
+  reporter_username:string
+  report_id:string
+  reason:string
+  time_of_report:string
+  is_reviewed:boolean
+  type:string
+  book_id:string
 }
 export enum Type{
     SPAM='SPAM',

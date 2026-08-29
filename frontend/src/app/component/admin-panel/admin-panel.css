@@ -1,3 +1,14 @@
 .sve{
-  background-color: #dfdede;
+  display: flex;
+  flex-direction: column;
+ 
+  gap:30px
+}
+.prikaz{
+  display: flex;
+  background-color: antiquewhite;
+}
+.opcije{
+  background-color: rgb(232, 229, 229);
+
 }

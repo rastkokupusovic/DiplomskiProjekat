@@ -22,7 +22,7 @@ export class ReportComment {
   @Output() popUpClose = new EventEmitter
   reportComment(){
         const token = localStorage.getItem("access_token")
-
+   
      if (token != null ){
         this.reportService.createReportForComment(token,this.reason,this.comment_id!,this.selectedType).subscribe(res=>{
           console.log(res)

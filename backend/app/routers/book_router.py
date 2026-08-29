@@ -3,7 +3,7 @@ from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
 from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres,popular_books,books_with_best_rating,popular_authors,get_count_of_books,get_all_books_admin_page,delete_book
-from app.services.review_service import get_reviews_by_book,getReviewByRate,getCountOfReviews
+from app.services.review_service import get_reviews_by_book,getReviewByRate,getCountOfReviews,get_reviews_by_id
 from app.db.db import db,s3
 from app.auth.auth import get_current_user,get_admin
 router= APIRouter(prefix="/books",tags=["books"])
@@ -71,3 +71,6 @@ async def get_all_books_by_admin(session=Depends(db.get_session),current_user=De
 @router.delete("/deleteBook")
 async def deleteBookAdmin(bookId,session=Depends(db.get_session),current_user=Depends(get_admin)):
       return await delete_book(bookId,session)
+@router.get("/getReviewById")
+async def getReview(review_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
+      return await get_reviews_by_id(review_id,session)

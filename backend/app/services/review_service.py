@@ -245,3 +245,33 @@ async def getCountOfReviews(session):
     record=await result.single()
     return record['number_of_reviews']
 
+async def get_reviews_by_id(review_id:UUID,session):
+        result =await session.run(
+              """
+                MATCH (u:User)-[:CREATED_REVIEW]->(r:Review{id:$review_id})-[:REVIEW_TO_BOOK]->(b:Book)
+                RETURN u.id as user_id,u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id,r.time_of_post as time_of_post
+
+              """,
+              review_id=str(review_id)
+ 
+        )
+       
+        
+        record=await result.single()
+        photo_user=None
+        if record['photo']==None:
+                          photo_user=None
+        else:
+                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+        return {
+                  'username':record['username'],
+                  'user_id':record['user_id'],
+                  "photo":photo_user,
+                  'rate':record['rate'],
+                  'description':record['description'],
+                  'name':record['name'],
+                  'review_id':record['review_id'],
+                  'book_id':record['book_id'],
+                  'time_of_post':record['time_of_post']
+             }
+

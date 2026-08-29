@@ -6,16 +6,16 @@
     <div class="home_books">
 
       <div (click)="goToFeed()">
-       &#x1F3E0;
+       HOME
         
        <hr class="linija" *ngIf="isFeed==true">
       </div>
       <div (click)="goToBooks()">
-        &#128214;
+       BOOKS
           <hr class="linija" *ngIf="isBookPage==true">
       </div>
       <div class="notifikacija" (click)="goToNotifications()">
-       &#128276;<div  class="notifikacije" *ngIf="hasUnreadNotifications()">&#128308;</div>
+       NOTIFICATIONS<div  class="notifikacije" *ngIf="hasUnreadNotifications()">&#128308;</div>
           <hr class="linija" *ngIf="isNotificationPage==true">
       </div>
         </div>

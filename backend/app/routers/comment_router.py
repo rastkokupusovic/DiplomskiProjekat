@@ -1,7 +1,7 @@
 from fastapi import APIRouter,Depends,HTTPException
 from uuid import UUID
 from app.db.db import db
-from app.services.comment_service import count_likes,getCountOfComments
+from app.services.comment_service import count_likes,getCountOfComments,getCommentById
 from app.auth.auth import get_current_user,get_admin
 router= APIRouter(prefix="/comments",tags=["comments"])
 
@@ -12,3 +12,7 @@ async def get_number_of_likes(comment_id:UUID,session=Depends(db.get_session),cu
 @router.get("/number_of_comments")
 async def get_number_of_comments(session=Depends(db.get_session),current_user=Depends(get_admin)):
     return  {"number_of_comments": await getCountOfComments(session)}
+
+@router.get("/getCommentById")
+async def getComment(comment_id,session=Depends(db.get_session)):
+    return await getCommentById(comment_id,session)

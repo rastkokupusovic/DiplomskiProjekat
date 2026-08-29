@@ -60,6 +60,37 @@ async def createReportComment(user_id:UUID,reason:str,type:Type,comment_id:UUID,
           return {
             "reason":record['reason']
             }
+
+async def createReportReview(user_id:UUID,reason:str,type:Type,review_id:UUID,session):
+        report_id=uuid.uuid4()
+        is_reviewed=False
+        time_of_report=datetime.now().astimezone().isoformat()
+
+        result = await session.run(
+        """
+        MATCH(u:User{id:$user_id})
+        MATCH(re:Review{id:$review_id})
+        WITH u,re
+        CREATE (r:Report{id:$report_id,reason:$reason,type:$type,time_of_report:$time_of_report,is_reviewed:$is_reviewed})
+        WITH u,re,r
+        MERGE (u)-[:CREATE_REPORT]->(r)-[:REPORT_REVIEW]->(re)
+        RETURN r.reason as reason
+        """,
+        user_id=str(user_id),
+        reason=reason,
+        type=type,
+        report_id=str(report_id),
+        review_id=str(review_id),
+        time_of_report=time_of_report,
+        is_reviewed=is_reviewed
+        )
+        record=await result.single()
+        if record is not None:
+          return {
+            "reason":record['reason']
+            }
+
+
 async def getReportsKas(session):
         result =await session.run(
 
@@ -195,11 +226,12 @@ async def getReportsComments(session):
                 """
                 MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_COMMENT]->(c:Comment)
                 WITH u,r,c
+                MATCH(c)-[:COMMENT_TO]->(p:Post)
                 MATCH (uc:User)-[:CREATE_COMMENT]->(c)
-                WITH u,r,c,uc
+                WITH u,r,c,uc,p
                 
                
-                RETURN  c.id as comment_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,c.time_of_posting as time_of_posting,COUNT(r) as number_of_reports  
+                RETURN  c.id as comment_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,c.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,p.id as post_id  
                 """
 
 
@@ -215,7 +247,8 @@ async def getReportsComments(session):
                    "comment_id":r['comment_id'],
                    "is_reviewed":r['is_reviewed'],
                    "number_of_reports":r['number_of_reports'],
-                   "user_id":r["user_id"]
+                   "user_id":r["user_id"],
+                   "post_id":r['post_id']
             })
             print(lista_reports)
 
@@ -227,8 +260,9 @@ async def getReportsByComment(comment_id,session):
           """
              MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_COMMENT]->(c:Comment{id:$comment_id})
              MATCH (u2:User)-[CREATE_COMMENT]->(c)
-             WITH u,u2,r,cr,c
-             RETURN  u.id as reporter_id,u.username as reporter_username,u.photo as reporter_photo,r.id as report_id,r.reason as reason,r.time_of_report as time_of_report,r.is_reviewed as is_reviewed,r.type as type   
+             MATCH (c)-[:COMMENT_TO]->(p:Post)
+             WITH u,u2,r,cr,c,p
+             RETURN  u.id as reporter_id,u.username as reporter_username,u.photo as reporter_photo,r.id as report_id,r.reason as reason,r.time_of_report as time_of_report,r.is_reviewed as is_reviewed,r.type as type,p.id as post_id  
 
           """,
           comment_id=str(comment_id)
@@ -253,7 +287,81 @@ async def getReportsByComment(comment_id,session):
               'reason':r['reason'],
               'time_of_report':r['time_of_report'],
               'is_reviewed':r['is_reviewed'],
-              'type':r['type']
+              'type':r['type'],
+              "post_id":r['post_id']
+              
+         })
+    return list_reports
+
+async def getReportsOfReviews(session):
+        result =await session.run(
+
+                """
+                MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_REVIEW]->(rew:Review)
+                WITH u,r,rew
+                MATCH (uc:User)-[:CREATED_REVIEW]->(rew)-[:REVIEW_TO_BOOK]->(b:Book)
+                WITH u,r,rew,uc,b
+                
+               
+                RETURN  rew.id as review_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,r.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,b.id as book_id  
+                """
+
+
+        )
+       
+        lista_reports=[]
+        async for r in result:
+            
+            lista_reports.append({
+                  "time_of_posting":r['time_of_posting'],
+
+                  "username":r['username'],
+                   "review_id":r['review_id'],
+                   "is_reviewed":r['is_reviewed'],
+                   "number_of_reports":r['number_of_reports'],
+                   "user_id":r["user_id"],
+                   "book_id":r['book_id']
+            })
+            print(lista_reports)
+
+        return lista_reports
+async def getReportsByReview(review_id,session):
+
+    result =await session.run(
+
+          """
+             MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_REVIEW]->(rew:Review{id:$review_id})
+             WITH u,cr,r,rew
+             MATCH (u2:User)-[:CREATED_REVIEW]->(rew)
+             WITH u2,rew,cr,r,u
+             MATCH (rew)-[:REVIEW_TO_BOOK]->(b:Book)
+             WITH u,u2,r,cr,rew,b
+             RETURN  u.id as reporter_id,u.username as reporter_username,u.photo as reporter_photo,r.id as report_id,r.reason as reason,r.time_of_report as time_of_report,r.is_reviewed as is_reviewed,r.type as type,rew.id as review_id,b.id as book_id  
+
+          """,
+          review_id=str(review_id)
+     )
+
+    list_reports=[] 
+    async for r  in result:
+        reporter_photo=None
+        
+        if r['reporter_photo']==None:
+            reporter_photo=None
+        else:
+            reporter_photo=f"http://localhost:9000/fotografije/{r['reporter_photo']}"
+     
+        list_reports.append({
+              
+              "reporter_id":r['reporter_id'],
+              'reporter_username':r['reporter_username'],
+              'reporter_photo':reporter_photo,
+              'report_id':r['report_id'],
+              'reason':r['reason'],
+              'time_of_report':r['time_of_report'],
+              'is_reviewed':r['is_reviewed'],
+              'type':r['type'],
+              "book_id":r['book_id']
               
          })
     return list_reports

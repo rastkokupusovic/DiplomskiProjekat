@@ -5,7 +5,7 @@
     </div>
 
     <div class="sredina">
-        <div *ngIf="user()!.role=='admin'" class="strana">
+        <div *ngIf="user()?.role=='admin'" class="strana">
         
             <div (click)="goToFollowingPost()">Following posts</div><div (click)="goToAllPost()">All posts</div>
         </div>

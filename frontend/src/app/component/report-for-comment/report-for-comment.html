@@ -1,0 +1,60 @@
+<div  class="sve">
+        <div class="post">
+          <div class="photo_username_time">
+            <div class="photo_username">
+            <div class="photo"><img *ngIf="comment()?.user_photo!=null" [src]="comment()?.user_photo" class="photo">
+          <img *ngIf="comment()?.user_photo==null" src="photos/profile.jpg" class="photo">
+          </div>
+            <div (click)="goToProfile(comment()!.user_id)">{{comment()?.username}}</div>
+            </div>
+            <div class="time_and_dots">
+                     <div class="time_of_posting">{{comment()?.time   | date:'yyyy-MM-dd HH:mm'}}</div>
+                   
+                     </div>
+        </div> 
+        <div class="objava">
+            <div class="text_post">
+                {{comment()?.text}}
+        </div>
+            
+        </div>    
+        </div>
+     
+
+
+<div class="reports">
+        <div class="podnaslov">
+           <div>Reports</div> 
+        
+        </div>
+        <div class="report" *ngFor="let report of list_reports()">
+
+               <div class="photo_username_time">
+            <div class="photo_username">
+            <div class="photo"><img *ngIf="report.reporter_photo!=null" [src]="report.reporter_photo" class="photo">
+          <img *ngIf="report.reporter_photo==null" src="photos/profile.jpg" class="photo">
+          </div>
+            <div (click)="goToProfile(report.reporter_id)">{{report.reporter_username}}</div>
+            </div>
+            <div class="type">{{report.type}}</div>
+            <div class="time_and_dots">
+                     <div class="time_of_posting">{{report.time_of_report   | date:'yyyy-MM-dd HH:mm'}}</div>
+                     </div>
+            <div>
+                <button *ngIf="report.is_reviewed==false" (click)="checkReport(report.report_id)">check</button>
+            </div>
+            <div *ngIf="report.is_reviewed==true">
+                <div class="zeleni_krug"></div>
+            </div>
+            <div *ngIf="report.is_reviewed==false">
+                  <div class="crveni_krug"></div>
+            </div>
+        </div> 
+            <div>{{report.reason}}</div>
+            <div></div>
+
+        </div>
+
+        </div>
+
+</div>

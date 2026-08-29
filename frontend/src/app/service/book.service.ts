@@ -112,7 +112,12 @@ export class BookService {
             { headers }
           );
         }
-      
+       getReviewById(reviewId:string,token:string){
+      const headers = new HttpHeaders({
+        'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<ReviewResponse>(this.apiBook+`/getReviewById?review_id=${reviewId}`,{headers})
+    }
     
     }
   

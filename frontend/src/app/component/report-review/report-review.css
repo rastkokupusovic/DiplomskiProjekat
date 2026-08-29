@@ -1,0 +1,29 @@
+
+
+
+.sve{
+    display: flex;
+    border: 3px solid  #0c0505;
+    background-color: grey;
+    flex-direction: column;    
+    justify-content:space-between ;
+    align-items: center;
+    width: 400px;
+    height: 300px;
+    border-radius: 40px;
+    padding: 30px;
+    
+   
+
+}
+.tekst{
+  margin-top: 10px;
+}
+.input{
+    width: 350px;
+    height: 100px;
+     resize: none;
+}
+.x{
+  margin-left: auto;
+}

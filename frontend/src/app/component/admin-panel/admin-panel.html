@@ -1,16 +1,17 @@
 <div class="sve">
-  <div>
+  <div class="opcije">
       <div (click)="goToUsersModel()">&#x1F465;</div><div (click)="goToDashboard()">&#x1F4CA;</div>
       <div (click)="goToBooksModel()">&#128218;</div>
       <div (click)="goToReports()">&#128462;</div>
     </div>
-  <div *ngIf="dashboardModel==true">
+    <div clss="prikaz">
+       <div *ngIf="dashboardModel==true">
     <app-dashboards></app-dashboards>
 
   </div>
 
 
-  <div>
+  <div> 
 
     <div *ngIf="usersModel==true">
       <app-all-users></app-all-users>
@@ -24,6 +25,8 @@
       <app-all-reports></app-all-reports>
     </div>
   </div>
+    </div>
+ 
 
 
 </div>

@@ -1,0 +1,38 @@
+<div class="sve">
+
+<table>
+    <tr>
+     <th>id</th>
+    <th>author</th>
+    <th>book_id</th>
+    <th>number of reports</th>
+    <th>status</th>
+    <th>action</th>
+    </tr>
+    
+    <tbody>
+        <tr *ngFor="let rep of  list_reports()">
+            <td>{{rep.review_id}}</td>
+            <td>{{rep.book_id}}</td>
+            <td>{{rep.username}}</td>
+            <td>{{rep.number_of_reports}}</td>
+            <td *ngIf="rep.is_reviewed==false">not checked</td>
+             <td *ngIf="rep.is_reviewed==true">not checked</td>
+            <td (click)="goToReportPostReview(rep.review_id)">page</td>
+        </tr>
+
+    </tbody>
+
+
+
+
+</table>
+
+
+
+
+
+
+
+
+</div>

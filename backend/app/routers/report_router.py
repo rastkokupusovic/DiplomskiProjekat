@@ -11,7 +11,7 @@ from app.auth.auth import (
    
 
 )
-from app.services.report_service import createReportForPost,getReports,getReportsByPost,checkReport,createReportComment,getReportsComments,getReportsByComment
+from app.services.report_service import createReportForPost,getReports,getReportsByPost,checkReport,createReportComment,getReportsComments,getReportsByComment,getReportsOfReviews,createReportReview,getReportsByReview
 from app.db.db import db
 router=APIRouter(prefix="/reports",tags=["reports"])
 
@@ -37,3 +37,12 @@ async def getAllReportsComments(session=Depends(db.get_session),current_user=Dep
 @router.get('/getReportsByComment')
 async def getReportsByOneComment(comment_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
   return await getReportsByComment(comment_id,session)
+@router.post('/report_review')
+async def createReportForComment(reason:str,review_id:UUID,type:Type,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+  return await createReportReview(current_user,reason,type,review_id,session)
+@router.get('/getAllReportsByReviews')
+async def getAllReportByReviews(session=Depends(db.get_session),current_user=Depends(get_admin)):
+  return await getReportsOfReviews(session)
+@router.get('/getReportsByReview')
+async def getReportsForReview(review_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
+  return await getReportsByReview(review_id,session)

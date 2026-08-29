@@ -1,11 +1,19 @@
-table {
-   width: 100%;
-   max-width: 500px;
-    border-collapse: collapse;
+.sve{
+  display: flex;
+  flex-direction: column;
+  gap:30px
 }
-th,
-td {
-  padding: 10px;
-  border: 1px solid #ccc;
-  white-space: nowrap;
+.gore{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap:30px
+}
+.dugmad{
+  background-color: aliceblue;
+}
+.prikaz{
+    display: flex;
+    justify-content: center;
 }

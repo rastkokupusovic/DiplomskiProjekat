@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { GetReport, ReportModel, ReportPostModel, Type } from '../models/report';
+import { GetReport, GetReportComment, GetReportReview, ReportModel, ReportPostModel, ReportReviewModel, Type } from '../models/report';
 
 @Injectable({
   providedIn: 'root',
@@ -43,5 +43,37 @@ export class ReportService {
           'Authorization':`Bearer ${token}`
            });
        return  this.http.post<ReportModel>(this.apiReport+`/report_comment?reason=${reason}&comment_id=${comment_id}&type=${type}`,{},{headers})
+   }
+   getAllReportsForComment(token:string){
+        const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+        return  this.http.get<GetReportComment[]>(this.apiReport+'/getReportsByComments',{headers})
+        
+   }
+    getReportsForComment(token:string,comment_id:string){
+    const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+      return this.http.get<ReportPostModel[]>(this.apiReport+`/getReportsByComment?comment_id=${comment_id}`,{headers})
+   }
+    createReportForReview(token:string,reason:string,review_id:string,type:Type){
+        const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+       return  this.http.post<ReportModel>(this.apiReport+`/report_review?reason=${reason}&review_id=${review_id}&type=${type}`,{},{headers})
+   }
+     getAllReportsForReview(token:string){
+        const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+        return  this.http.get<GetReportReview[]>(this.apiReport+'/getAllReportsByReviews',{headers})
+        
+   }
+   getReportsForReview(token:string,review_id:string){
+    const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+      return this.http.get<ReportReviewModel[]>(this.apiReport+`/getReportsByReview?review_id=${review_id}`,{headers})
    }
 }

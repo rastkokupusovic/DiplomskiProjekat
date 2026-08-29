@@ -2,7 +2,7 @@ import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { EditPostModel, LikeList, NumberofCommenets, NumberofPosts } from '../models/post';
 import { PostModel } from '../models/user';
-import { NumberOfCommenets } from '../models/comment';
+import { CommentModel, NumberOfCommenets } from '../models/comment';
 
 
 @Injectable({
@@ -52,6 +52,14 @@ export class PostService {
         });
         return this.http.get<NumberOfCommenets>(this.apiComments+`/number_of_comments`,{headers})
         }
+
+         getCommentById(comment_id:string,token:string){
+           const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+
+           return this.http.get<CommentModel>(this.apiComments+`/getCommentById?comment_id=${comment_id}`,{headers})
+      }
       }
 
 

@@ -26,13 +26,11 @@
 .desna_strana{
     display: flex;
     flex-direction: column;
-    
+    position: sticky;
     min-width: 0;
     background-color:rgb(255, 255, 255);
     justify-content:space-evenly;
     flex:1;
-
-
 }
 .objave{
     display:flex;

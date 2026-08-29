@@ -68,7 +68,9 @@
                             <div *ngIf="moreModelDots==true" class="more">
                                     <div *ngIf="review.review_id == current_review">
                                           
-                                             
+                                                <div>
+                                                   <div class="delete_post" (click)="reportModel(review.review_id)">Report</div>
+                                            </div>  
                                                 <div *ngIf="isMyReview(review.user_id)" class="delete_post" (click)="modelForEditReview(review.review_id)">Edit</div>
                             
                                          
@@ -117,7 +119,12 @@
     
 </div>
 </div>
-
+   <div class="report_post" *ngIf="repModel==true">
+      
+            <app-report-review [reviewId]="current_review_report" (popUpClose)="repModel=false"></app-report-review>
+         
+                                                           
+            </div>
 
 <div class="modal-review" *ngIf="reviewModel==true">
        

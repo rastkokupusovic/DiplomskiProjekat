@@ -10,10 +10,11 @@ import { HighestRating } from '../highest-rating/highest-rating';
 import { FormsModule } from '@angular/forms';
 import { EditReview } from '../edit-review/edit-review';
 import { UserActive } from '../../models/user';
+import { ReportReview } from '../report-review/report-review';
 
 @Component({
   selector: 'app-book-page',
-  imports: [CommonModule,CreateReview,FormsModule,EditReview],
+  imports: [CommonModule,CreateReview,FormsModule,EditReview,ReportReview],
   templateUrl: './book-page.html',
   styleUrl: './book-page.css',
 })
@@ -34,6 +35,8 @@ export class BookPage  implements OnInit{
   review_id!:string
   current_review!:string
   rates:number[]=[1,2,3,4,5,6,7,8,9,10]
+  current_review_report!:string
+  repModel:boolean=false
   status_to_done=signal<ChangeStatus | null>(null)
   ngOnInit(): void {
       this.getBookInformation()
@@ -176,4 +179,15 @@ export class BookPage  implements OnInit{
                 
           })
         }
+         reportModel(reviewId:string){
+        console.log("kliknuo sam")
+        this.current_review_report=reviewId
+        console.log("taj je",this.current_review)
+        if(this.repModel==false){
+          this.repModel=true
+        }else{
+          this.repModel=false
+        }
+        
+      }
 }
