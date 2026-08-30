@@ -57,9 +57,9 @@
         </div>
 
         <div class="dole">
-                <div (click)="showStatistic()">Statistic</div>
-                <div (click)="showPosts()">Posts</div>
-                <div (click)="showReviews()">Reviews</div>
+                <div class="stats" (click)="showStatistic() ">Statistic</div>
+                <div class="stats"  (click)="showPosts()">Posts</div>
+                <div  class="stats"  (click)="showReviews()">Reviews</div>
         </div>
                 <div  class = "popUp" *ngIf="popUpFollowers==true"><app-list-of-followers (closePopUp)="popUpFollowers=false" (addFollowing)="get_number_of_following()"></app-list-of-followers></div>
                  <div  class = "popUp" *ngIf="popUpFollowing==true"><app-list-of-following (closePopUp)="popUpFollowing=false" (addFollowing)="get_number_of_following()"></app-list-of-following></div>

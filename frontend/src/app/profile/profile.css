@@ -21,11 +21,20 @@
     display: flex;
     justify-content: center;
     align-items: center;
+  
+   
 }
 .change_photo_button{
     width: 100px;
     height: 30px;
     border-radius: 40px;
+    border: 1px solid #cfcece;
+    cursor: pointer;
+}
+
+.change_photo_button:hover{
+    opacity: 0.9;
+
 }
 .informacije{
     display: flex;
@@ -60,7 +69,7 @@
 
 .followers{
     text-align: right;
-
+     cursor: pointer;
 }
 .gornje_informacije{
     background-color: rgb(207, 207, 207);
@@ -81,6 +90,7 @@
 .donje_informacije{
     background-color: rgb(207, 207, 207);
     display: flex;
+    
 }
 .popUp{
     display: flex;
@@ -97,6 +107,7 @@
     background-color: aliceblue;
     border-radius: 10px;
     width: 100px;
+    cursor: pointer;
 }
 .sve{
     display: flex;
@@ -139,4 +150,16 @@
 .select{
     display: flex;
     flex-direction: row;
+}
+.following{
+     cursor: pointer;
+}
+.stats{
+    cursor: pointer;
+}
+.settings_photo{
+    cursor: pointer;
+}
+.settings_photo:hover{
+opacity: 0.9;
 }

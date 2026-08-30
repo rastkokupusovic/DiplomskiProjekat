@@ -262,7 +262,7 @@ async def get_reviews_by_id(review_id:UUID,session):
         if record['photo']==None:
                           photo_user=None
         else:
-                photo_user=f"http://localhost:9000/fotografije/{r['photo']}"
+                photo_user=f"http://localhost:9000/fotografije/{record['photo']}"
         return {
                   'username':record['username'],
                   'user_id':record['user_id'],

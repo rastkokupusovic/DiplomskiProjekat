@@ -2,7 +2,7 @@ from fastapi import APIRouter,Depends,HTTPException,Form,UploadFile,File
 from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
-from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres,popular_books,books_with_best_rating,popular_authors,get_count_of_books,get_all_books_admin_page,delete_book
+from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres,popular_books,books_with_best_rating,popular_authors,get_count_of_books,get_all_books_admin_page,delete_book,get_all_books_admin_page_sorting,edit_book,get_book_id
 from app.services.review_service import get_reviews_by_book,getReviewByRate,getCountOfReviews,get_reviews_by_id
 from app.db.db import db,s3
 from app.auth.auth import get_current_user,get_admin
@@ -74,3 +74,14 @@ async def deleteBookAdmin(bookId,session=Depends(db.get_session),current_user=De
 @router.get("/getReviewById")
 async def getReview(review_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
       return await get_reviews_by_id(review_id,session)
+@router.get("/searchBooksAdmin")
+async def searcBooksAdmin(lower_value:float | None=0,higher_value:float | None=10,name:str | None = None,author:str | None =None,genre:str | None=None ,session=Depends(db.get_session),current_user=Depends(get_admin)):
+       return await get_all_books_admin_page_sorting(session,lower_value,higher_value,name,author,genre)
+
+@router.patch("/edit_book")
+async def book_edit(name:str=Form(...),author:str=Form(...),year_released:str=Form(...),page_count:str=Form(...),description:str=Form(...),genre:str=Form(...),book_id:UUID=Form(...),file: UploadFile | None = File(None),current_user=Depends(get_current_user),session=Depends(db.get_session)):
+       return await edit_book(name,author,year_released,page_count,description,genre,file,book_id,session) 
+
+@router.get("/getBookByIdForEdit")
+async def getBookId(bookId,session=Depends(db.get_session)):
+      return await get_book_by_id(bookId,session)

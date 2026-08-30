@@ -23,14 +23,16 @@
     min-width:0;
   
 }
-.desna_strana{
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    min-width: 0;
+.desna_strana {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
     background-color:rgb(255, 255, 255);
     justify-content:space-evenly;
-    flex:1;
+    flex: 1;
+    position:sticky;
+    top:0;
+    height:100vh;
 }
 .objave{
     display:flex;
@@ -53,14 +55,22 @@
     border-radius: 25px;
      width: 350px;
     height: 50px;
-     
+    cursor: pointer;
+
 }
-.input_klasa{
+.input_klasa:hover{
+    opacity: 0.8;
+}
+.input_klasa {
     width: 100%;
     max-width: 350px;
     height: 50px;
+    padding: 0 20px;
+    border: 1px solid #ddd;
     border-radius: 25px;
-
+    outline: none;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 .pisi_objavu {
     position: fixed;
@@ -68,7 +78,7 @@
     left: 50%;
    
     background: rgba(0, 0, 0, 0.4); 
-
+        cursor: pointer;
     
 }
 .post_write {
@@ -78,18 +88,23 @@
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.4);
+
     display: flex;
     justify-content: center;
     align-items: center;
-  
+
+    cursor: pointer;
+
+    z-index: 9999;
 }
 .suggestions{
     display: flex;
     width: 100%;
-    
+      
 }
 .top_reader{
     margin-left: 3px;
+        cursor: pointer;
 }
 @media (max-width:800px) {
         .desna_strana{
@@ -110,4 +125,11 @@ app-post-of-following{
     justify-content: center;
     gap:20px;
     margin-top: 10px;
+}
+.type_of_post{
+        cursor: pointer;
+        height: 30px;
+}
+.type_of_post:hover{
+    opacity: 0.8;
 }

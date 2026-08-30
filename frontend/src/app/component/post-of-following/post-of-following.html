@@ -6,13 +6,13 @@
             <div class="photo"><img *ngIf="post?.user_photo!=null" [src]="post?.user_photo" class="photo">
           <img *ngIf="post?.user_photo==null" src="photos/profile.jpg" class="photo">
           </div>
-            <div (click)="goToProfile(post.user_id)">{{post.username}}</div>
+            <div class="username" (click)="goToProfile(post.user_id)">{{post.username}}</div>
             </div>
             <div class="time_and_dots">
                      <div class="time_of_posting">{{post.time_of_posting   | date:'yyyy-MM-dd HH:mm'}}</div>
                    
                      <div>
-                          <div (click)="moreModel(post.id)">&#8942;</div>
+                          <div  class= "moreModel"(click)="moreModel(post.id)">&#8942;</div>
                             <div *ngIf="moreModelDots==true" class="more">
                                     <div *ngIf="post.id == current_post4">
                                             <div *ngIf="isMyPost(post.user_id)">

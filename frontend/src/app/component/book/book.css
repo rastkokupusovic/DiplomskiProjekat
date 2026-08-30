@@ -49,13 +49,17 @@
     flex-direction: row;
    
 }
-.desna_strana{
+.desna_strana { 
     display: flex;
     flex-direction: column;
-    
-    background-color:rgb(255, 255, 255);
-    justify-content:space-evenly;
+    background-color: rgb(255, 255, 255);
+    justify-content: space-evenly;
     flex: 1;
+
+    position: sticky;
+    top: 10px;
+    height: 90vh;
+    align-self: flex-start;
 }
 .lista-card{
     display: flex;

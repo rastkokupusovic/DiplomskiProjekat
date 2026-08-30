@@ -1,3 +1,5 @@
+import { SafeResourceUrl } from "@angular/platform-browser"
+
 export interface BookModel {
     id:string,
     name:string,
@@ -70,4 +72,13 @@ export interface BooksForAdminModel{
     number_of_people_done_reading:number
     number_of_reviews:number
     year_released:string
+}
+export interface EditBookModel{
+    name:string,
+    author:string,
+    year_released:string
+    page_count:string,
+    genre:string,
+    photo:string
+    description:string
 }

@@ -49,7 +49,7 @@
             </select>
    
         <div>
-            <button (click)=" filterByRateReview()">Filter</button>
+            <button (click)=" filterByRateReview()" class="button">Filter</button>
         </div>
              </div>
         <div class="all_reviews" *ngFor="let review of listReviews()">
@@ -64,7 +64,7 @@
                     <div class="rate">{{review.rate}}/10</div>
                       <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
                       <div>
-                      <div (click)="moreModel(review.review_id)">&#8942;</div>
+                      <div (click)="moreModel(review.review_id)" class="moreModel">&#8942;</div>
                             <div *ngIf="moreModelDots==true" class="more">
                                     <div *ngIf="review.review_id == current_review">
                                           

@@ -1,5 +1,33 @@
 <div class="sve">
+    <div class="search">
+    <div class="title_author"><div><input type="text" placeholder="search by title..." [(ngModel)]="name"></div>
+       
+        
+        <div><input type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
+        <div><input type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
+        <div><input type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
+          <div>
+              <select [(ngModel)]="selectedGenre">
+                <option [ngValue]="''">
+                    None
+                    
+                </option>
+               <option *ngFor="let g of genres()" [ngValue]="g.genre">
+                     {{ g.genre }} ({{g.count}})
+                 </option>
+            </select>
+            </div>
+    </div>
+     <div>
+         <div><button (click)="searchBook()" class="dugme_search">search</button></div>
+    </div>
+    <div>
 
+    </div>
+    </div>
+    <div>
+
+  
     <table>
 
     <tr>
@@ -25,12 +53,19 @@
                 <td>{{book.number_of_people_reading}}</td>
                  <td>{{book.number_of_people_done_reading}}</td>
                  <td>{{book.number_of_reviews}}</td>
-                 <td (click)="deleteBooks(book.id)">&#10060;</td>
+                 <td>
+
+                    <div (click)="deleteBooks(book.id)" class="delete_book">&#10060;</div>
+                    <div (click)="goToEdit(book.id)" class="edit_book">&#x1F4DD;</div>
+                 </td>
                 </tr>
                 </tbody>
     
     </table>
+
+      </div>
     <div>
+
     <button (click)="addBookModal()" class="dugme">
         add book
     </button>
@@ -41,5 +76,10 @@
      <app-add-book (createdBook)="getAllBooks()" (closePopUp)="model=false"></app-add-book>
 
     </div>
+    <div *ngIf="editBookModel==true" class="edit_model">
 
+        <app-edit-book [book_id]="bookId" (editedBook)="getAllBooks()" (closePopUp)="editBookModel=false"></app-edit-book>
+
+
+    </div>
 </div>

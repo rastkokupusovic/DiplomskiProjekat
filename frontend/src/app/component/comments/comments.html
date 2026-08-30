@@ -5,7 +5,7 @@
 
           <div class="glavni_kom">
             <div class="username_slika_vreme_dot">
-                <div *ngIf="comment.is_active==true" class="photo_username"><div class="photo">  <img *ngIf="comment.user_photo!=null" [src]="comment.user_photo" class="photo">
+                <div *ngIf="comment.is_active==true" class="photo_username"><div class="photo"><img *ngIf="comment.user_photo!=null" [src]="comment.user_photo" class="photo">
           <img *ngIf="comment.user_photo==null" src="photos/profile.jpg" class="photo"></div><div>{{comment.username}}</div></div>
            <div *ngIf="comment.is_active==false">[Deactived]</div>
            <div class="dot">

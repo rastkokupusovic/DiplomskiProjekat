@@ -6,16 +6,16 @@
     <div class="home_books">
 
       <div (click)="goToFeed()">
-       HOME
+        &#x1F3E0;
         
        <hr class="linija" *ngIf="isFeed==true">
       </div>
       <div (click)="goToBooks()">
-       BOOKS
+          &#128214;
           <hr class="linija" *ngIf="isBookPage==true">
       </div>
       <div class="notifikacija" (click)="goToNotifications()">
-       NOTIFICATIONS<div  class="notifikacije" *ngIf="hasUnreadNotifications()">&#128308;</div>
+              &#128276;<div  class="notifikacije" *ngIf="hasUnreadNotifications()">&#128308;</div><div  class="notifikacije" *ngIf="hasUnreadNotifications()">&#128308;</div>
           <hr class="linija" *ngIf="isNotificationPage==true">
       </div>
         </div>
@@ -25,8 +25,10 @@
     <div class="desno">
      <div class="search">
     <input placeholder="search" class="input" [(ngModel)]="full_name">
-    <button (click)="searchUser()">search</button>
+    <button class="dugme_search" (click)="searchUser()">search</button>
     <div class="search_prikaz">
+    
+    
          <div *ngFor="let u of listUsers()" class="userSearch">
           <div class="slika"><img *ngIf="u.photo!=null" class="slika" [src]="u.photo">
               <img *ngIf="u.photo==null" class="slika" src="photos/profile.jpg"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>

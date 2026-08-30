@@ -5,19 +5,25 @@
     </div>
 
     <div class="sredina">
-        <div *ngIf="user()?.role=='admin'" class="strana">
-        
-            <div (click)="goToFollowingPost()">Following posts</div><div (click)="goToAllPost()">All posts</div>
+        <div  *ngIf="user()?.role=='admin'" class="strana">
+            <div>
+                 <div   class="type_of_post"   (click)="goToFollowingPost()">Following posts
+                
+                    <hr *ngIf="followingPostModel==true">
+                 </div>
+                </div>
+            <div>
+                   <div  class="type_of_post"  (click)="goToAllPost()">All posts
+                    <hr *ngIf="allPostModel==true">
+                    </div>   
+                </div>
+         
         </div>
             <div class="gornji_deo">
                      <input class="input_klasa"  readonly type="text" placeholder="Type..."(click)="createModelPost()">
             </div>
             
-            <div class="pisi_objavu">
-                 <div *ngIf="createPostModel==true" class="post_write">
-            <app-create-post (closePopUp)="createPostModel=false"></app-create-post>
-                </div> 
-            </div>
+           
             <div class="donji_deo">
                 <div class="objave" *ngIf="followingPostModel==true">
                         <app-post-of-following></app-post-of-following>
@@ -51,3 +57,8 @@
     </div>
   
 </div>
+
+                 <div *ngIf="createPostModel==true" class="post_write">
+            <app-create-post (closePopUp)="createPostModel=false"></app-create-post>
+                </div> 
+            

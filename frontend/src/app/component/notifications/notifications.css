@@ -72,9 +72,10 @@
     width:100px;
     height: 30px;
     border-radius: 10px;
+    border: 1px solid #cfcece;
 }
 .delete:hover{
-    opacity: 0.9;
+    opacity: 0.8;
 }
 .delete:active{
     background-color: gray;

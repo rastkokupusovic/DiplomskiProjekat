@@ -37,10 +37,7 @@
     border-radius: 10px;
     height: 100%;
 }
-.dugme:active{
-    transform: scale(0.95);
-}
-  
+
 .dugme:hover{
     opacity: 0.7;
 }

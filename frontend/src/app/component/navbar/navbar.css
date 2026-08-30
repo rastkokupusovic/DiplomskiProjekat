@@ -1,11 +1,31 @@
-.navbar{
-    display: flex;
+.navbar {
+    display:flex;
     background-color:#f1f0f0;
-    flex-direction: row;
-    justify-content: space-between;
-    height: 50px;
-    width: 100%;
-    align-items: center;
+    height:50px;
+    width:100%;
+    align-items:center;
+}
+
+.name {
+    flex: 1;
+}
+
+.home_books {
+    flex: 1;
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    gap: 10px;
+    cursor:pointer;
+}
+
+.desno {
+    flex: 1;
+    display:flex;
+    flex-direction:row;
+    justify-content:flex-end;
+    gap: 25px;
+    margin-right: 20px;
 }
 .more{
     display: flex;
@@ -24,23 +44,20 @@
     position: relative;
     margin-right: 10px;  
 }
-.home_books{
-    display: flex;
-    flex-direction: row;
-    gap:10px;
 
-
+.name{
+    cursor: pointer;
 }
 .slika{
     height: 20px;
     width: 20px;
     border-radius: 10px;
      background-color:#f1f0f0;
-  
+    cursor: pointer;
 }
 .search_prikaz{
     display: flex;
-    border: 1px solid  #c9c1c1;
+   
     top:100%;
     left: 0;
     width: 100%;
@@ -58,17 +75,20 @@
     display: flex;
     position: relative;
     gap: 10px;
+ 
+
 }
 .desno{
     display: flex;
     flex-direction: row;
     gap:25px;
-    margin-right: 15px;
+    margin-right: 20px;
 }
 .input{
     width: 180px;
     border-radius: 90px;
     padding: 2px;
+    border: 1px solid #cfcdcd;
 }
 .notifikacija{
     position: relative;
@@ -78,4 +98,25 @@
     position:absolute;
        top: -5px;
     right: -5px;
+}
+
+.logout{
+    cursor: pointer;
+}
+.settings{
+    cursor: pointer;
+}
+.profile{
+    cursor: pointer;
+}
+.dugme_search{
+    cursor: pointer;
+    border: 1px solid #cfcece;
+    border-radius: 10px;
+}
+.dugme_search:hover{
+    opacity: 0.8;
+}
+.search_manje{
+    display: none;
 }

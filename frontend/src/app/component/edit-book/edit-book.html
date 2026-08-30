@@ -1,0 +1,45 @@
+    <div class="sve">
+        
+        
+                <div class="header_model">
+                      
+                        <div class="naslov">Edit Book</div>
+                        <div class="iks"><p (click)="popUpClose()">X</div>
+          
+
+                </div>
+               <div class="polja">
+                <div class="name">
+                    <input type="text" placeholder="name"   [(ngModel)]="book().name">
+                </div>
+                <div class="author">
+                    <input type="text" placeholder="author"  [(ngModel)]="book().author">
+                </div>
+                 <div class="year_released">
+                    <input type="year" placeholder="year_released"  [(ngModel)]="book().year_released">
+                </div>
+                 <div class="page_count">
+                    <input type="text" placeholder="page count"  [(ngModel)]="book().page_count">
+                </div>
+                <div class="genre">
+                        <input type="text" placeholder="genre" [(ngModel)]="book().genre">
+                </div>
+                <div>
+                           <textarea  class="post_area"  type="text" placeholder="description..." class="input" required maxlength="255" [(ngModel)]="book().description" name2="text_post" #name2="ngModel"></textarea>
+                </div>
+                        <div>  <input type="file" (change)="onFileSelected($event)" >
+                     
+                 </div>
+                  
+                 
+               <div>
+                 <button class="dugme" (click)="editBook()" [disabled]="name2.invalid">
+                        edit book
+                </button>
+               </div>
+              
+         
+      
+
+    </div>
+</div>

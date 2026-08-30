@@ -1,7 +1,7 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BookModel, BooksForAdminModel, Genres, HighestRatingBooksModel, NumberOfBooks, PopularAuthorsModel, PopularBooksModel } from '../models/book';
+import { BookModel, BooksForAdminModel, EditBookModel, Genres, HighestRatingBooksModel, NumberOfBooks, PopularAuthorsModel, PopularBooksModel } from '../models/book';
 import { Book } from '../component/book/book';
 import { NumberOfReviews, ReviewResponse } from '../models/reviews';
 import { BooksForAdmin } from '../component/books-for-admin/books-for-admin';
@@ -20,6 +20,7 @@ export class BookService {
 
     }
     getBookById(id:string){
+          
           return this.http.get<BookModel>(this.apiBook+`/get_book_by_id?book_id=${id}`)
     }
     getReviewsByBookId(id:string){
@@ -118,6 +119,37 @@ export class BookService {
       })
       return this.http.get<ReviewResponse>(this.apiBook+`/getReviewById?review_id=${reviewId}`,{headers})
     }
-    
+    searchBooksByAdmin(name:string,author:string,lower_value:number,higher_value:number,genre:string,token:string){
+       const headers = new HttpHeaders({
+        'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<BooksForAdminModel[]>(this.apiBook+`/searchBooksAdmin?lower_value=${lower_value}&higher_value=${higher_value}&name=${name}&author=${author}&genre=${genre}`,{headers})
+    }
+
+     editBook(name:string,author:string,year_released:string,page_count:string,description:string,genre:string,file:File | null,book_id:string,token:string){
+          const form=new FormData()
+          form.append('name',name)
+          form.append('author',author)
+          form.append('year_released',year_released)
+          form.append('page_count',page_count)
+          form.append('description',description)
+          form.append('book_id',book_id)
+          form.append('genre',genre)
+          if (file !=null){
+             form.append('file',file)
+          }
+        
+          const headers  =new HttpHeaders({
+             'Authorization':`Bearer ${token}`
+          })
+        return this.http.patch<EditBookModel>(this.apiBook+`/edit_book`,form,{headers})
+        }
+      getBookByIdForEdit(bookId:string,token:string){
+               
+          const headers  =new HttpHeaders({
+             'Authorization':`Bearer ${token}`
+          })
+      return this.http.get<EditBookModel>(this.apiBook+`/getBookByIdForEdit?bookId=${bookId}`,{headers})
+      }
     }
   

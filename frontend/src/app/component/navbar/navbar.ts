@@ -25,7 +25,7 @@ listUsers=signal<UserModel[] | []>([])
 currentUrl:string=""
 isLogged = signal(false) 
 list_of_notification=signal<Notification[]>([])
-
+searchModal=false
   constructor(private router:Router,private userService:User){
     this.isLogged = this.userService.isLogged;
   }
@@ -148,5 +148,12 @@ openBooksPage(){
 }
   hasUnreadNotifications(): boolean {
   return this.list_of_notification().some(not=>not.is_read==false)
+}
+openSearchModal(){
+  if(this.searchModal==false){
+    this.searchModal=true
+  }else{
+    this.searchModal=false
+  }
 }
 } 

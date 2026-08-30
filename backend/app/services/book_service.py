@@ -26,7 +26,50 @@ async def add_book(name:str,author:str,year_released:str,average_rating:float,pa
     record=await result.single()
     book = record['b']
     return dict(book)
+async def edit_book(name,author,year_released:str,page_count,description,genre:str,file,book_id:UUID,session):
+    
+      photo=None
+      if file:
+            upload(file,book_id)
+            photo=f"books/{book_id}/{file.filename}"
+      result = await session.run(
+            
+            """
+            MATCH(b:Book{id:$book_id})
+            SET b.name=$name,
+                b.author=$author,
+                b.year_released=$year_released,
+                b.page_count=$page_count,
+                b.genre=$genre,
+                b.description=$description
+            SET b.photo = CASE 
+                  WHEN $photo IS NOT NULL THEN $photo 
+                  ELSE b.photo 
+            END
+            RETURN b.name as name,b.author as author,b.year_released as year_released,b.page_count as page_count,b.genre as genre,b.id as id,b.description as description
 
+            """,
+            book_id=str(book_id),
+            name=name,
+            author=author,
+            year_released=year_released,
+            page_count=page_count,
+            genre=genre,
+            description=description,
+            photo = photo
+          
+      )
+      
+      record = await result.single()
+      return {
+              "id":record['id'],
+              "name":record["name"],
+              "author":record['author'],
+              "year_released":record['year_released'],
+              "page_count":record["page_count"],
+              "genre":record["genre"],
+              "description":record['description']
+          }
 async def get_all_books(session):
     result = await session.run(
         """
@@ -353,7 +396,7 @@ async def delete_book(bookId,session):
         bookId=bookId
          
     )
-async def sorting_books(session,lower_value:float | None=0,higher_value:float | None=10,name: str|None = None,author:str | None = None,genre:str | None=None):
+async def get_all_books_admin_page_sorting(session,lower_value:float | None=0,higher_value:float | None=10,name: str|None = None,author:str | None = None,genre:str | None=None):
     name = name or ""
     author = author or ""
     genre = genre or ""
@@ -362,40 +405,64 @@ async def sorting_books(session,lower_value:float | None=0,higher_value:float | 
     result = await session.run(
         """
         MATCH (b:Book)
-        WHERE ($name = "" OR toLower(b.name) CONTAINS toLower($name))
-          AND ($author = "" OR toLower(b.author) CONTAINS toLower($author))
-          AND  (b.average_rating >=$lower_value AND b.average_rating<=$higher_value)
-          AND ($genre = "" OR toLower(b.genre) CONTAINS toLower($genre))
-        RETURN b.id AS id,
-               b.name AS name,
-               b.author AS author,
-               b.average_rating AS average_rating,
-               b.page_count AS page_count,
-               b.photo AS photo,
-               b.genre AS genre,
-               b.description AS description
-        """,
-        name=name,
-        author=author,
-        lower_value=lower_value,
-        higher_value=higher_value,
-        genre=genre
-    
-    )
 
+        OPTIONAL MATCH (u:User)-[r:CONNECTION {status:"reading"}]-(b)
+        WITH b, COUNT(DISTINCT r) AS number_of_people_reading
+        OPTIONAL MATCH (u2:User)-[rd:CONNECTION {status:"done"}]-(b)
+        WITH b, number_of_people_reading, COUNT(DISTINCT rd) AS number_of_people_done_reading
+        OPTIONAL MATCH (rw:Review)-[:REVIEW_TO_BOOK]-(b)
+        WITH b, number_of_people_reading, number_of_people_done_reading, COUNT(DISTINCT rw) AS number_of_reviews
+         WHERE ($name = "" OR toLower(b.name) CONTAINS toLower($name))
+                  AND ($author = "" OR toLower(b.author) CONTAINS toLower($author))
+                  AND  (b.average_rating >=$lower_value AND b.average_rating<=$higher_value)
+                  AND ($genre = "" OR toLower(b.genre) CONTAINS toLower($genre))
+        RETURN b.id AS id,b.name AS name, b.author AS author, b.year_released AS year_released,b.average_rating AS average_rating,b.page_count AS page_count,b.photo AS photo,b.genre AS genre,b.description AS description,number_of_people_reading,number_of_people_done_reading,number_of_reviews
+        """,
+                name=name,
+                author=author,
+                lower_value=lower_value,
+                higher_value=higher_value,
+                genre=genre
+    )
     books = []
-   
     async for record in result:
-        photo=f"http://localhost:9000/fotografije/{record['photo']}"
         books.append({
             "id": record["id"],
             "name": record["name"],
             "author": record["author"],
             "average_rating": record["average_rating"],
             "page_count": record["page_count"],
-            "photo":photo,
             "genre": record["genre"],
-            "description": record["description"]
+            "description": record["description"],
+            "number_of_people_reading": record["number_of_people_reading"],
+            "number_of_people_done_reading": record["number_of_people_done_reading"],
+            "number_of_reviews": record["number_of_reviews"],
+            "year_released":record["year_released"]
         })
 
     return books
+
+async def get_book_id(book_id,session):
+    result = await session.run(
+            """
+            MATCH(b:Book{id:$book_id})
+            RETURN b.id as id,b.name as name,b.author as author,b.average_rating as average rating,b.page_count as page_count,b.genre as genre,b.photo as photo,b.description as description,b.year_released
+
+            """,
+            book_id=book_id
+
+
+          
+    )
+    record=await result.single()
+
+    return {
+         "id":record['id'],
+         "name":record['name'],
+         "author":record['author'],
+         "average_rating":record['average_rating'],
+         "genre":record['genre'],
+         "year_released":record['year_released'],
+         "page_count":record['page_count'],
+         "photo":record['photo']
+    }
