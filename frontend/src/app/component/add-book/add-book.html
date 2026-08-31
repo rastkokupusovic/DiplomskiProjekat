@@ -5,7 +5,7 @@
                 <div class="header_model">
                       
                         <div class="naslov">Add Book</div>
-                        <div class="iks"><p (click)="popUpClose()">X</div>
+                        <div class="iks" (click)="popUpClose()">X</div>
                         
                 </div>
               
@@ -17,7 +17,7 @@
                     <input type="text" placeholder="author"  [(ngModel)]="author">
                 </div>
                  <div class="year_released">
-                    <input type="year" placeholder="year_released"  [(ngModel)]="year_released">
+                    <input type="year" placeholder="year released"  [(ngModel)]="year_released">
                 </div>
                  <div class="average_rating">
                     <input type="text" placeholder="rating" disabled [(ngModel)]="average_rating">

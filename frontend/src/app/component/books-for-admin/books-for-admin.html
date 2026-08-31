@@ -54,9 +54,11 @@
                  <td>{{book.number_of_people_done_reading}}</td>
                  <td>{{book.number_of_reviews}}</td>
                  <td>
-
-                    <div (click)="deleteBooks(book.id)" class="delete_book">&#10060;</div>
+                    <div class="akcije">
+                        <div (click)="deleteBooks(book.id)" class="delete_book">&#10060;</div>
                     <div (click)="goToEdit(book.id)" class="edit_book">&#x1F4DD;</div>
+                    </div>
+                    
                  </td>
                 </tr>
                 </tbody>

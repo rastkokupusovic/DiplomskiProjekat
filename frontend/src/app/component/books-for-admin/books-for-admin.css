@@ -93,3 +93,8 @@ td {
 
     z-index: 9999;
 }
+.akcije{
+  display: flex;
+  flex-direction: row;
+  gap:5px
+}

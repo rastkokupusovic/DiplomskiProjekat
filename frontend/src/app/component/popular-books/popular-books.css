@@ -17,7 +17,7 @@
     width: 100%;
     padding: 5px;
     max-width: 250px;
-
+    cursor:default
 }
 .photo_name{
     display: flex;
@@ -63,6 +63,7 @@
 .naslov{
     display: flex;
     justify-content: center;
+    
 }
 .mutuals_dugme{
     display: flex;

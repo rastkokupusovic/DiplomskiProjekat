@@ -1,5 +1,6 @@
 <div  class="sve">
-        <div class="post">
+    <div class="post_report">
+         <div class="post">
           <div class="photo_username_time">
             <div class="photo_username">
             <div class="photo"><img *ngIf="post()?.user_photo!=null" [src]="post()?.user_photo" class="photo">
@@ -20,7 +21,14 @@
                     <img [src]="post()?.photo" class="photo_post">
             </div>
             
-        </div>    
+        </div> 
+
+        <div>
+
+         
+
+
+        </div>
         </div>
      
 
@@ -60,4 +68,16 @@
 
         </div>
 
+    </div>
+<div>
+<div>
+       <button *ngIf="post()!.isDeleted==false" (click)="openDeleteModel(post()!.id)">DELETE POST</button>
+        <div *ngIf="post()!.isDeleted==true">THIS POST IS DELETED</div>
+
+    </div>
+
+</div>
+</div>
+<div *ngIf="modelDelete==true" class="delete_model"> 
+    <app-delete-post-admin [postId]="postForDelete" (popUpClose)="modelDelete=false"></app-delete-post-admin>
 </div>

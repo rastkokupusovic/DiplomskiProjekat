@@ -9,20 +9,20 @@
     width: 100%;
     min-width: 0;
     gap:20px;
-    border: 3px solid  #e4d1d1;
-    background-color: #f3f1f1;
+    border: 1px solid  #dfdada;
+    background-color: white;
     border-radius: 20px;
     padding: 15px;
     
 }
 .sve{
     display: flex;
-    flex-direction: column;
-    max-width:  600px;
+    flex-direction: row;
+    max-width:  800px;
     margin-top: 10px;
     border-radius: 20px;
     padding: 15px;
-    gap:40px;
+    gap:50px;
     justify-content: center;
 
 }
@@ -82,8 +82,8 @@
     width: 100%;
     min-width: 0;
     gap:20px;
-    border: 3px solid  #e4d1d1;
-    background-color: #f3f1f1;
+    border: 1px solid  #e2dddd;
+    background-color: white;
     border-radius: 20px;
     padding: 15px;
     height: 100px;
@@ -114,4 +114,25 @@
   height: 20px;
   border-radius: 10px;
   background-color: red;
+}
+.delete_model{
+   position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.post_report{
+     display: flex;
+    flex-direction: column;
+    max-width:  600px;
+    border-radius: 20px;
+    padding: 15px;
+    gap:50px;
+    justify-content: center;
 }

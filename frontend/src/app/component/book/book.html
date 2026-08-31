@@ -7,7 +7,7 @@
         <div><input type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
         <div><input type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
           <div>
-              <select [(ngModel)]="selectedGenre">
+              <select [(ngModel)]="selectedGenre" class="selectedGenre">
                 <option [ngValue]="''">
                     None
                     
@@ -19,7 +19,7 @@
             </div>
     </div>
      <div>
-         <div><button (click)="searchBook()">search</button></div>
+         <div><button (click)="searchBook()" class="dugme_search">search</button></div>
     </div>
     <div>
 

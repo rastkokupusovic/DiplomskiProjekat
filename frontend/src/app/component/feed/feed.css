@@ -38,7 +38,7 @@
     display:flex;
     justify-content:center;
     width:100%;
-    min-width: 0;
+     box-sizing: border-box;
 }
 
 .gornji_deo{
@@ -115,6 +115,11 @@
         }
 }
 app-post-of-following{
+    display: block;
+    width: 100%;
+}
+
+app-all-posts{
     display: block;
     width: 100%;
 }

@@ -87,6 +87,7 @@ export interface PostModel{
     myPost:boolean,
     edited_at:string | null,
     isEdited:boolean | null
+    isDeleted:boolean | null
 
 }
 export interface LikedModel{

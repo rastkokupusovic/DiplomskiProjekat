@@ -35,7 +35,7 @@ export class CreatePost implements OnInit{
         if (token != null ){
           this.userService.createPost(this.text_post,this.file,token).subscribe(res=>{
             console.log("Izvrseno je",res)
-            this.createdPost.emit(res)
+            this.createdPost.emit()
             this.popUpClose()
           })
         }

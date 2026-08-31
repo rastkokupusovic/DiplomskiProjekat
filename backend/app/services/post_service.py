@@ -82,8 +82,11 @@ async def get_posts_by_userId(current_user:UUID,user_id:UUID,session):
       
         result =await session.run(
            """
+            
             MATCH (u:User {id: $user_id})-[:CREATE_POST]->(p:Post)
-
+            WHERE NOT EXISTS{
+                                    MATCH (:User)-[:DELETED]->(p)
+                                    }
             OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
             OPTIONAL MATCH (u3:User {id: $current_user})-[my_like:LIKE_POST]->(p)
 
@@ -150,7 +153,10 @@ async def following_user_posts(user_id:UUID,session):
           """
             MATCH (u:User{id:$user_id})
             MATCH (u2:User)-[:CREATE_POST]->(p:Post)
-            WHERE u2 = u OR (u)-[:FOLLOWING]->(u2)
+            WHERE ( u2 = u OR (u)-[:FOLLOWING]->(u2))
+            AND NOT EXISTS {
+              MATCH (:User)-[:DELETED]->(p)
+          }
 
             OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
             OPTIONAL MATCH (u)-[l:LIKE_POST]->(p)
@@ -246,6 +252,9 @@ async def like_post(user_id:UUID,post_id:UUID,session):
               """
               MATCH (u:User{id:$user_id})
               MATCH (p:Post{id:$post_id})
+                  WHERE NOT EXISTS{
+                                        MATCH (:User)-[:DELETED]->(p)
+                                    }
               MATCH (u2:User)-[:CREATE_POST]->(p)
               MERGE (u)-[:LIKE_POST]->(p)
               RETURN u.username as username,u.photo as photo,p.text_post as text_post,u2.id as receiver
@@ -312,7 +321,11 @@ async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None
             """
             MATCH(u:User{id:$user_id})
             MATCH(p:Post{id:$post_id})
+            WHERE NOT EXISTS{
+                   MATCH (:User)-[:DELETED]->(p)
+                  }
             CREATE(c:Comment{id:$comment_id,text_com:$text_com,time_of_posting:$time_of_posting,photo:$photo})
+         
             MERGE (u)-[:CREATE_COMMENT]->(c)-[:COMMENT_TO]->(p)
             WITH u,p,c
             MATCH (u2:User)-[:CREATE_POST]->(p)
@@ -553,18 +566,32 @@ async def get_post_byId(post_id,session):
       result = await session.run(
             """
             MATCH(p:Post{id:$post_id})
-            RETURN p.id as id,p.text_post as text_post,p.photo as photo
+            MATCH (u:User)-[:CREATE_POST]->(p)
+            OPTIONAL MATCH(admin:User)-[d:DELETED]->(p)
+            WITH p,d,u,
+            d is not NULL as isDeleted
+            RETURN u.id as user_id,u.username as username,u.photo as user_photo,p.id as id,p.text_post as text_post,p.photo as photo,isDeleted
 
 
             """,
             post_id=str(post_id)
       )
       record=await result.single()
-
+      user_photo=None
+      photo=None
+      if record["photo"] is not None:
+              photo = f"http://localhost:9000/fotografije/{record['photo']}"
+      
+      if record['user_photo'] is not None:
+              user_photo=f"http://localhost:9000/fotografije/{record['user_photo']}"
       return {
-              "id":record['id'],       
+             "user_id":record['user_id'],
+              "id":record['id'],
+              "username":record['username'],
+              "user_photo":user_photo,       
               "text_post":record["text_post"],
-              "photo":record["photo"],
+              "photo":photo,
+              "isDeleted":record['isDeleted']
       
             
           }
@@ -615,7 +642,7 @@ async def get_post_byId_for_notifications(post_id, current_user: UUID, session):
     result = await session.run(
         """
         MATCH (u:User)-[:CREATE_POST]->(p:Post {id: $post_id})
-
+        OPTIONAL MATCH (admin:User)-[d:DELETED]->(p)
         OPTIONAL MATCH (u2:User)-[lp:LIKE_POST]->(p)
         OPTIONAL MATCH (u3:User {id: $current_user})-[my_like:LIKE_POST]->(p)
 
@@ -690,7 +717,9 @@ async def allPosts(user_id,session):
           """
             MATCH (u:User{id:$user_id})
             MATCH (u2:User)-[:CREATE_POST]->(p:Post)
-            
+            WHERE NOT EXISTS{
+              MATCH (:User)-[:DELETED]->(p)
+          }
 
             OPTIONAL MATCH (u3:User)-[lp:LIKE_POST]->(p)
             OPTIONAL MATCH (u)-[l:LIKE_POST]->(p)
@@ -748,3 +777,46 @@ async def allPosts(user_id,session):
     
             })
         return posts
+async def deletePostByAdmin(adminId, postId, reason, session):
+    id = str(uuid.uuid4())
+    deleted_at = datetime.now().astimezone()
+
+    valid = await session.run(
+        """
+        MATCH(admin:User{id:$adminId})-[d:DELETED]->(post:Post{id:$postId})
+        RETURN d
+        """,
+        adminId=adminId,
+        postId=postId
+    )
+
+    record1 = await valid.single()
+
+    if record1 is not None:
+        raise HTTPException(400, "Ova objava je vec brisana")
+
+    result = await session.run(
+        """
+        MATCH(admin:User{id:$adminId})
+        MATCH(post:Post{id:$postId})
+        MATCH(u)-[:CREATE_POST]->(post)
+        MERGE(admin)-[d:DELETED{id:$id,reason:$reason,deleted_at:$deleted_at}]->(post)
+        RETURN admin.id as adminId,
+               d.deleted_at as deleted_at,
+               post.id as postId,
+               u.id as id
+        """,
+        id=id,
+        deleted_at=deleted_at,
+        reason=reason,
+        adminId=adminId,
+        postId=postId
+    )
+
+    record = await result.single()
+    await create_notification(sender_id=adminId,user_id=record["id"],notification_type="post_deleted",session=session,post_id=postId)   
+    return {
+        "deletedPost": record["postId"],
+        "deleted_at": record["deleted_at"],
+        "deleted_by": record["adminId"]
+    }

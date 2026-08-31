@@ -50,7 +50,7 @@
 .komplet{
     display: flex;
     flex-direction: column;
-    border: 1px solid  #c9c1c1;
+    border: 1px solid  #d8d6d6;
     margin-top: 10px;
     border-radius: 15px;
     background-color: #f3f1f1;
@@ -64,12 +64,14 @@
 .naslov{
     display: flex;
     justify-content: center;
+    cursor: default;
 }
 .mutuals_dugme{
     display: flex;
     flex-direction: column;
      flex-shrink: 0;
     align-items: flex-end;
+   
 }
 .photo{
     height: 20px;
@@ -80,4 +82,9 @@
 }
 .follow-dugme{
     cursor: pointer;
+     border:1px solid rgb(226, 223, 223);
+     border-radius: 5px;
+}
+.follow-dugme:hover{
+    opacity: 0.8;
 }

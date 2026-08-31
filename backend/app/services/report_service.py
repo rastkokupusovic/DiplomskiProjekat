@@ -165,8 +165,8 @@ async def getReportsByPost(post_id,session):
 
           """
              MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_POST]->(p:Post{id:$post_id})
-             MATCH (u2:User)-[CREATE_POST]->(p)
-             WITH u,u2,r,cr,p
+        
+             WITH u,r,cr,p
              RETURN  u.id as reporter_id,u.username as reporter_username,u.photo as reporter_photo,r.id as report_id,r.reason as reason,r.time_of_report as time_of_report,r.is_reviewed as is_reviewed,r.type as type   
 
           """,

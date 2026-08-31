@@ -11,12 +11,67 @@
   display: flex;
         
         flex-direction: column;
-        background-color: gray;
+        background-color: rgb(255, 255, 255);
+        border:1px solid rgb(224, 223, 223);
         align-items:  center;
-        width: 300px;
+        width: 400px;
         height: 600px;
         padding: 20px;
         border-radius: 10px;
         gap:20px;
         justify-content: center;
+}
+.model_poruke{
+        position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    z-index: 9999;
+}
+
+.poruka_dugme{
+    display: flex;
+    flex-direction: column;
+    border:1px solid rgb(231, 229, 229);
+    background-color: white;
+    height: 200px;
+    width: 300px;
+    justify-content: center;
+    gap:40px;
+    align-items: center;
+}
+.poruka{
+    align-items: center;
+
+
+}
+.dugme_start{
+     border: 1px solid rgb(226, 223, 223);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.dugme_start:hover{
+    opacity: 0.8;
+}
+.element{
+    border-radius: 10px;
+    border:1px solid rgb(229, 227, 227);
+    height: 25px;
+    width: 160px;
+}
+.dugme_registracija{
+         border: 1px solid rgb(226, 223, 223);
+    border-radius: 10px;
+    cursor: pointer;
+    width: 130px;
+    height: 25px;
 }

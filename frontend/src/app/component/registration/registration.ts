@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { User } from '../../service/user';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-registration',
@@ -10,7 +11,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './registration.css',
 })
 export class Registration implements OnInit {
-  constructor(private userService:User){
+  constructor(private userService:User,private router:Router){
 
   }
   ngOnInit(): void {
@@ -28,7 +29,7 @@ export class Registration implements OnInit {
   photo:string=''
   bio:string=''
   errorMessage=signal('')
-
+  successRegistration:boolean=false
 
   registration(){
     if (this.password != this.password2){
@@ -39,7 +40,9 @@ export class Registration implements OnInit {
         if (this.password.length<8  || !/[A-Z]/.test(this.password) || !/[!@#$%^&*(),.?":{}|<>_\-]/.test(this.password)){
           this.errorMessage.set("Password need to be in correct form")
         }
-          return this.userService.registration(this.first_name,this.last_name,this.username,this.gmail,this.birth_date,this.role,this.password,this.password2,this.photo,this.bio).subscribe({next: res=>{
+         this.successRegistration=true  
+        return this.userService.registration(this.first_name,this.last_name,this.username,this.gmail,this.birth_date,this.role,this.password,this.password2,this.photo,this.bio).subscribe({next: res=>{
+           
             console.log(res)
 
       
@@ -68,5 +71,8 @@ export class Registration implements OnInit {
     
   
 }
+ goToLogin(){
+  this.router.navigate(['/login'])
+ }
 }
 

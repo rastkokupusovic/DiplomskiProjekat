@@ -1,51 +1,64 @@
 <div class = "sve">
+
+
+    <div>
+       <h1>Sign Up</h1> 
+    </div>
         <div class="registracija">
 
         
     <div class="first_name">
-            <input type="text" required placeholder="first name" #firstNameModel="ngModel" [(ngModel)]="first_name">
+            <input type="text" class="element" required placeholder="first name" #firstNameModel="ngModel" [(ngModel)]="first_name">
     </div>
     
     <div class="last_name">
-            <input type="text" required placeholder="last name" #lastNameModel="ngModel" [(ngModel)]="last_name">
+            <input type="text" class="element"  required placeholder="last name" #lastNameModel="ngModel" [(ngModel)]="last_name">
     </div>
     
     <div class="username">
-        <input type="text" placeholder="username"  required [(ngModel)]="username">
+        <input type="text" class="element" placeholder="username"  required [(ngModel)]="username">
 
     </div>
     <div class="gmail">
-        <input type="email" placeholder="gmail"  required name="gmail" #gmailModel="ngModel"  [(ngModel)]="gmail">
+        <input type="email" class="element" placeholder="gmail"  required name="gmail" #gmailModel="ngModel"  [(ngModel)]="gmail">
 
     </div>
     <div *ngIf="gmailModel.invalid && gmailModel.touched">
-        Neispravan email.
+        Email is incorrect!
         </div>
    
     <div class="birth_date">
-        <input type="date" placeholder="birth date"  required [(ngModel)]="birth_date">
+        <input type="date" class="element" placeholder="birth date"  required [(ngModel)]="birth_date">
 
     </div>
     
    
     
     <div class="password">
-            <input type="password" placeholder="password" #passwordModel="ngModel" required [(ngModel)]="password">
+            <input type="password" class="element" placeholder="password" #passwordModel="ngModel" required [(ngModel)]="password">
     </div>
     <div class="password2">
-            <input type="password" placeholder="password" required [(ngModel)]="password2">
+            <input type="password" class="element" placeholder="password" required [(ngModel)]="password2">
     </div>
     
     <div class="bio">
-            <input type="text" placeholder="bio" required [(ngModel)]="bio">
+            <input type="text" class="element" placeholder="bio" required [(ngModel)]="bio">
     </div>
 
     <div>
-        <button (click)="registration()" [disabled]="firstNameModel.invalid || lastNameModel.invalid || gmailModel.invalid || passwordModel.invalid"> Regist</button>
+        <button (click)="registration()" class="dugme_registracija" [disabled]="firstNameModel.invalid || lastNameModel.invalid || gmailModel.invalid || passwordModel.invalid"> Sign Up</button>
     </div>
         {{errorMessage()}}
 
     </div>
 
 </div>
->
+<div *ngIf="successRegistration==true" class="model_poruke"> 
+   <div class="poruka_dugme">
+    <div class="poruka">Thank you for registration</div>
+
+    <button (click)="goToLogin()" class="dugme_start">Start</button>
+   </div>
+    
+
+</div>

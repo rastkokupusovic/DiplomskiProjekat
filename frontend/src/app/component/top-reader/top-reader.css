@@ -34,8 +34,8 @@
     font-size: smaller;
 }
 .username{
-  font-size:medium
-    
+  font-size:medium;
+  cursor:pointer
 }
 .full_name{
     font-size: x-small;
@@ -63,6 +63,7 @@
 .naslov{
     display: flex;
     justify-content: center;
+    cursor: default;
 }
 .mutuals_dugme{
     display: flex;

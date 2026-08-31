@@ -31,3 +31,8 @@ export interface LikeList{
 export interface NumberofPosts{
         number_of_posts:number
 }
+export interface deletePost{
+        postId:string,
+        reason:string,
+        
+}

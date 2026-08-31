@@ -1,5 +1,5 @@
 from fastapi import APIRouter,Depends,HTTPException
-from app.services.post_service import getCountOfPosts,count_likes,count_comments_by_post,get_post_byId,get_list_of_likes,get_post_byId_for_notifications
+from app.services.post_service import deletePostByAdmin,getCountOfPosts,count_likes,count_comments_by_post,get_post_byId,get_list_of_likes,get_post_byId_for_notifications
 from uuid import UUID
 from app.db.db import db
 from app.auth.auth import get_current_user,get_admin
@@ -25,3 +25,6 @@ async def get_post_by_id_notifications(post_id,session=Depends(db.get_session),c
 @router.get("/get_number_of_posts")
 async def get_number_of_posts(session=Depends(db.get_session),current_user=Depends(get_admin)):
     return {"number_of_posts":await getCountOfPosts(session)}
+@router.post("/deletePostByAdmin")
+async def postDeleteByAdmin(postId,reason,session=Depends(db.get_session),adminId=Depends(get_current_user),rola=Depends(get_admin)):
+    return await deletePostByAdmin(adminId,postId,reason,session)

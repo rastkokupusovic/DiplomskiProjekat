@@ -18,6 +18,7 @@ import { EditBook } from '../edit-book/edit-book';
 export class BooksForAdmin implements OnInit{
   ngOnInit(): void {
     this.getAllBooks()
+    this.getAllGenres()
   }
 
   constructor( private bookService:BookService){
