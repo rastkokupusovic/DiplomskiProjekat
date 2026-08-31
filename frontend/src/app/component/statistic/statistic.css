@@ -2,8 +2,8 @@
     display: flex;
     flex-direction: row;
     gap:30px;
-    background-color: #f3f1f1;
-    border: 3px solid  #e4d1d1;
+    background-color: white;
+     border: 1px solid  #d8d5d5;
 }
 .books{
     display: flex;
@@ -23,7 +23,8 @@
 .sve{
     display: flex;
     flex-direction: column;
-    background-color: #f3f1f1;
-    border: 3px solid  #e4d1d1;
-    gap:10px
+    background-color: white;
+    border: 1px solid  #d8d5d5;
+    gap:10px;
+    margin-top:10px
 }

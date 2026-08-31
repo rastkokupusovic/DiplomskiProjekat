@@ -3,9 +3,26 @@
     display: flex;
     height: 200px;
     justify-content: center;
+    align-items: flex-start;
     gap:10px;
     margin-bottom: 30px;
 
+}
+.za_sliku {
+    width: 150px;
+    flex-shrink: 0;
+}
+.informacije {
+    width: 60%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.mesto_dugmeta,
+.settings {
+    width: 150px;
+    flex-shrink: 0;
 }
 .slika{
     background-color: rgb(255, 255, 255);
@@ -97,11 +114,12 @@
     justify-self: center;
 
 }
-.mesto_dugmeta{
+.mesto_dugmeta {
     display: flex;
     flex-direction: column;
     margin-top: 14px;
-    width: 30%;
+    width: 150px;
+    flex-shrink: 0;
 }
 .dugme{
     background-color: aliceblue;
