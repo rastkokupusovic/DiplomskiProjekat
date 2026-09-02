@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BookModel, BooksForAdminModel, EditBookModel, Genres, HighestRatingBooksModel, NumberOfBooks, PopularAuthorsModel, PopularBooksModel } from '../models/book';
 import { Book } from '../component/book/book';
-import { DeleteReview, NumberOfReviews, ReviewResponse } from '../models/reviews';
+import { DeleteReview, NumberOfDeletedReviews, NumberOfReviews, ReviewResponse } from '../models/reviews';
 import { BooksForAdmin } from '../component/books-for-admin/books-for-admin';
 import { deletePost } from '../models/post';
 
@@ -159,5 +159,13 @@ export class BookService {
                  });
                  return this.http.post<DeleteReview>(this.apiBook+`/deleteReviewByAdmin?reviewId=${reviewId}&reason=${reason}`,{},{headers})
             }
+
+             getNumberOfDeletedReviews(token:string){
+                        const headers = new HttpHeaders({
+                      Authorization: `Bearer ${token}`
+                    });
+                    return this.http.get<NumberOfDeletedReviews>(this.apiBook+`/get_number_of_deleted_reviews`,{headers})
+                    }
+            
     }
   

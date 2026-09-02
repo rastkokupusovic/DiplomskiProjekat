@@ -90,5 +90,5 @@ async def deleteReviewAdmin(reviewId,reason,adminId=Depends(get_current_user),se
       return await deleteReviewByAdmin(adminId,reviewId,reason,session)
 
 @router.get("/get_number_of_deleted_reviews")
-async def get_number_of_reviews(session=Depends(db.get_session),current_user=Depends(get_admin)):
+async def get_number_of_deleted_reviews(session=Depends(db.get_session),current_user=Depends(get_admin)):
       return {"number_of_deleted_reviews":await getCountOfDeletedReviews(session)}

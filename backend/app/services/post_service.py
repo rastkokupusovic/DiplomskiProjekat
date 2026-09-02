@@ -491,23 +491,7 @@ async def delete_comment(comment_id:UUID,user_id:UUID,session):
       return result
 
 
-async def delete_post_by_admin(post_id:UUID,session):
-      result= await session.run(
 
-            """
-            MATCH(u:User)-[:CREATE_POST]->(p:Post{id:$post_id})
-            WITH u,p
-            MATCH(c:Comment)-[:COMMENT_TO]->(p)
-            WITH u,p,c
-            MATCH (c2:Comment)-[:TO_COMMENT*..5]->(c)
-            DETACH DELETE p,c,c2
-
-            """,
-            post_id=str(post_id),
-    
-      )
-
-      return result
 
 async def delete_post_by_admin(post_id:UUID,session):
       result= await session.run(
@@ -828,7 +812,7 @@ async def getCountOfDeletedPosts(session):
       result = await session.run(
             """
             MATCH ()-[:DELETED]-(p:Post)
-            RETURN count(distinct p.id) as number_of_posts
+            RETURN count(distinct p.id) as number_of_deleted_posts
             """
 
              

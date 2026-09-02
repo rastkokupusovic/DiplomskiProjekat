@@ -29,5 +29,5 @@ async def get_number_of_posts(session=Depends(db.get_session),current_user=Depen
 async def postDeleteByAdmin(postId,reason,session=Depends(db.get_session),adminId=Depends(get_current_user),rola=Depends(get_admin)):
     return await deletePostByAdmin(adminId,postId,reason,session)
 @router.get("/get_number_of_deleted_posts")
-async def get_number_of_posts(session=Depends(db.get_session),current_user=Depends(get_admin)):
+async def get_number_of_posts_deleted(session=Depends(db.get_session),current_user=Depends(get_admin)):
     return {"number_of_deleted_posts":await getCountOfDeletedPosts(session)}

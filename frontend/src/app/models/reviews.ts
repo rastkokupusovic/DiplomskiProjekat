@@ -28,3 +28,6 @@ export interface DeleteReview{
     reviewId:string
     reason:string
 }
+export interface NumberOfDeletedReviews{
+    number_of_deleted_reviews:number
+}

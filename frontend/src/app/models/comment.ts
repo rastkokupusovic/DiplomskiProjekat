@@ -56,3 +56,6 @@ export interface DeleteComment{
     reason:string
     comment_id:string
 }
+export interface NumberOfDeletedComments{
+    number_of_deleted_comments:number
+}

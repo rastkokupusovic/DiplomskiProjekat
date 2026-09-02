@@ -17,6 +17,9 @@ export class Dashboards implements OnInit{
   number_of_reviews=signal(0)
   number_of_posts=signal(0)
   number_of_comments=signal(0)
+  number_of_deleted_posts=signal(0)
+  number_of_deleted_reviews=signal(0)
+  number_of_deleted_comments=signal(0)
   constructor(private userService:User,private bookService:BookService,private postService:PostService){
 
 
@@ -28,6 +31,9 @@ export class Dashboards implements OnInit{
     this.getNumberOfReviews()
     this.getNumberOfPosts()
     this.getNumberOfComments()
+    this.getNumberOfDeletedPosts()
+    this.getNumberOfDeletedComments()
+    this.getNumberOfDeletedReviews()
   }
   getNumberOfUsers(){
       const token = localStorage.getItem("access_token")
@@ -89,12 +95,48 @@ export class Dashboards implements OnInit{
         }
 
   }
+  getNumberOfDeletedPosts(){
+      const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.postService.getNumberOfDeletedPosts(token).subscribe(res=>{
+            this.number_of_deleted_posts.set(res.number_of_deleted_posts)
+            console.log(res)
+          })
+
+        }
+
+  }
    getNumberOfComments(){
       const token = localStorage.getItem("access_token")
 
         if (token != null ){
           this.postService.getNumberOfComments(token).subscribe(res=>{
             this.number_of_comments.set(res.number_of_comments)
+            console.log(res)
+          })
+
+        }
+
+  }
+     getNumberOfDeletedReviews(){
+      const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.bookService.getNumberOfDeletedReviews(token).subscribe(res=>{
+            this.number_of_comments.set(res.number_of_deleted_reviews)
+            console.log(res)
+          })
+
+        }
+
+  }
+  getNumberOfDeletedComments(){
+      const token = localStorage.getItem("access_token")
+
+        if (token != null ){
+          this.postService.getNumberOfDeletedComments(token).subscribe(res=>{
+            this.number_of_deleted_comments.set(res.number_of_deleted_comments)
             console.log(res)
           })
 

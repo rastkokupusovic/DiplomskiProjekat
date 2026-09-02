@@ -1,8 +1,8 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { deletePost, EditPostModel, LikeList, NumberofCommenets, NumberofPosts } from '../models/post';
+import { deletePost, EditPostModel, LikeList, NumberofCommenets, NumberofDeletedPosts, NumberofPosts } from '../models/post';
 import { PostModel } from '../models/user';
-import { CommentModel, DeleteComment, NumberOfCommenets } from '../models/comment';
+import { CommentModel, DeleteComment, NumberOfCommenets, NumberOfDeletedComments } from '../models/comment';
 
 
 @Injectable({
@@ -82,6 +82,21 @@ export class PostService {
            });
            return this.http.post<DeleteComment>(this.apiComments+`/deleteCommentByAdmin?comment_id=${comment_id}&reason=${reason}`,{},{headers})
       }
+
+    
+        getNumberOfDeletedPosts(token:string){
+            const headers = new HttpHeaders({
+          Authorization: `Bearer ${token}`
+        });
+        return this.http.get<NumberofDeletedPosts>(this.apiPost+`/get_number_of_deleted_posts`,{headers})
+        }
+  
+        getNumberOfDeletedComments(token:string){
+            const headers = new HttpHeaders({
+          Authorization: `Bearer ${token}`
+        });
+        return this.http.get<NumberOfDeletedComments>(this.apiComments+`/number_of_deleted_comments`,{headers})
+        }
       }
 
 
