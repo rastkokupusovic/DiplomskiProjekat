@@ -5,10 +5,11 @@ import { ReportService } from '../../service/report-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PostService } from '../../service/post.service';
 import { CommonModule } from '@angular/common';
+import { DeleteCommentAdmin } from '../delete-comment-admin/delete-comment-admin';
 
 @Component({
   selector: 'app-report-for-comment',
-  imports: [CommonModule],
+  imports: [CommonModule,DeleteCommentAdmin],
   templateUrl: './report-for-comment.html',
   styleUrl: './report-for-comment.css',
 })
@@ -22,6 +23,8 @@ ngOnInit(): void {
   postId!:string | null
   commentId!:string | null
   comment=signal<CommentModel | null>(null)
+  commentForDelete!:string
+  modelDelete:boolean=false
   constructor(private reportService:ReportService,private route:ActivatedRoute,private router:Router,private postService:PostService){
   
   }
@@ -66,5 +69,13 @@ checkReport(reportId:string){
   }
 
 }
+openDeleteModel(commentId:string){
+   this.commentForDelete=commentId
+ if(this.modelDelete==false){
 
+  this.modelDelete=true
+ }else{
+  this.modelDelete=false
+ }
+}
 }

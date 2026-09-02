@@ -4,7 +4,7 @@ import uuid
 
 
 
-async def create_notification(sender_id,user_id,notification_type,session,post_id=None,comment_id=None,report_id=None):
+async def create_notification(sender_id,user_id,notification_type,session,post_id=None,comment_id=None,report_id=None,review_id=None):
 
         notification_id = str(uuid.uuid4())
         created_at = datetime.now().astimezone().isoformat()
@@ -63,6 +63,16 @@ async def create_notification(sender_id,user_id,notification_type,session,post_i
             notification_id=notification_id,
             report_id=report_id
         )
+          if review_id is not None:
+                  await session.run(
+                    """
+                        MATCH (n:Notification {id:$notification_id})
+                        MATCH (r:Review {id:$review_id})
+                        CREATE (n)-[:ABOUT]->(r)
+                    """,
+                    notification_id=notification_id,
+                    review_id=review_id
+                )  
         return notification_id
 
 

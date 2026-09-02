@@ -1,0 +1,27 @@
+<div class="sve">
+
+      <div class="header_model">
+                      
+                        <div class="naslov">Delete review</div>
+                        <div class="iks" (click)="closePopUp()">X</div>
+          
+
+                </div>
+
+  <div class="tekst">
+
+
+    <div>
+    <textarea  class="post_area"  type="text" placeholder="Type..." class="input" required maxlength="255" [(ngModel)]="reason" name="reason" #name="ngModel"></textarea>
+                </div>
+
+
+  </div>
+
+    <div>
+       <button (click)="deleteReview()">
+         Delete Review
+       </button>
+    </div>
+
+</div>

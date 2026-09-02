@@ -3,7 +3,7 @@ from uuid import UUID
 from app.models.book import CreateBook,ReadBook
 from app.models.book_status import BookStatus
 from app.services.book_service import add_book,get_books_by_author,count_of_reviews,sum_of_reviews,get_books_by_genre,get_book_by_rating,get_book_by_name_or_author,get_all_books,get_book_by_id,get_all_genres,popular_books,books_with_best_rating,popular_authors,get_count_of_books,get_all_books_admin_page,delete_book,get_all_books_admin_page_sorting,edit_book,get_book_id
-from app.services.review_service import get_reviews_by_book,getReviewByRate,getCountOfReviews,get_reviews_by_id
+from app.services.review_service import get_reviews_by_book,getReviewByRate,getCountOfReviews,get_reviews_by_id,deleteReviewByAdmin,getCountOfDeletedReviews
 from app.db.db import db,s3
 from app.auth.auth import get_current_user,get_admin
 router= APIRouter(prefix="/books",tags=["books"])
@@ -85,3 +85,10 @@ async def book_edit(name:str=Form(...),author:str=Form(...),year_released:str=Fo
 @router.get("/getBookByIdForEdit")
 async def getBookId(bookId,session=Depends(db.get_session)):
       return await get_book_by_id(bookId,session)
+@router.post("/deleteReviewByAdmin")
+async def deleteReviewAdmin(reviewId,reason,adminId=Depends(get_current_user),session=Depends(db.get_session)):
+      return await deleteReviewByAdmin(adminId,reviewId,reason,session)
+
+@router.get("/get_number_of_deleted_reviews")
+async def get_number_of_reviews(session=Depends(db.get_session),current_user=Depends(get_admin)):
+      return {"number_of_deleted_reviews":await getCountOfDeletedReviews(session)}

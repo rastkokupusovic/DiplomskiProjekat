@@ -1,4 +1,7 @@
 <div  class="sve">
+    <div>
+
+    
         <div class = "review">
                     
                      <div class="user_photo_username_rate">
@@ -38,7 +41,7 @@
                      <div class="time_of_posting">{{report.time_of_report   | date:'yyyy-MM-dd HH:mm'}}</div>
                      </div>
             <div>
-                <button *ngIf="report.is_reviewed==false" (click)="checkReport(report.report_id)">check</button>
+                <button *ngIf="report.is_reviewed==false" (click)="checkReport(report.report_id)" class="check_dugme">check</button>
             </div>
             <div *ngIf="report.is_reviewed==true">
                 <div class="zeleni_krug"></div>
@@ -54,4 +57,14 @@
 
         </div>
 
+
+    </div>
+    <div>
+       <button *ngIf="review()!.isDeleted==false" (click)="openDeleteModel(review()!.review_id)">DELETE POST</button>
+        <div *ngIf="review()!.isDeleted==true">THIS POST IS DELETED</div>
+
+    </div>
+</div>
+<div *ngIf="modelDelete==true" class="delete_model"> 
+    <app-delete-review-admin [reviewId]="reviewForDelete" (popUpClose)="modelDelete=false"></app-delete-review-admin>
 </div>

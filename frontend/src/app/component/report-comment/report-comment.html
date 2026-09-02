@@ -1,11 +1,14 @@
 <div class="sve">
 
-    <div class="x" (click)="closePopUp()">
+        <div class="header_model">
+          <div class="naslov">
+      Report Comment
+    </div>
+           <div class="iks" (click)="closePopUp()">
       X
     </div>
-    <div class="naslov">
-      REPORT COMMENT
-    </div>
+         </div>
+ 
 
     <select [(ngModel)]="selectedType">
                <option [ngValue]="type.HARASSMENT">
@@ -36,7 +39,7 @@
 
     <div>
        <button (click)="reportComment()">
-         Report Post
+         Report Comment
        </button>
     </div>
 

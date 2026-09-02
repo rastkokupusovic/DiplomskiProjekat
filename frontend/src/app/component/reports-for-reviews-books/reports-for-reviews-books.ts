@@ -7,10 +7,11 @@ import { PostService } from '../../service/post.service';
 import { BookService } from '../../service/book.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DeleteReviewAdmin } from '../delete-review-admin/delete-review-admin';
 
 @Component({
   selector: 'app-reports-for-reviews-books',
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,DeleteReviewAdmin],
   templateUrl: './reports-for-reviews-books.html',
   styleUrl: './reports-for-reviews-books.css',
 })
@@ -22,6 +23,8 @@ ngOnInit(): void {
   list_reports=signal<ReportReviewModel[]>([])
   reviewId!:string | null
   review=signal<ReviewResponse | null>(null)
+  reviewForDelete!:string
+  modelDelete:boolean=false
   constructor(private reportService:ReportService,private route:ActivatedRoute,private router:Router,private bookService:BookService){
   
   }
@@ -66,6 +69,14 @@ checkReport(reportId:string){
   }
 
 }
+openDeleteModel(reviewId:string){
+   this.reviewForDelete=reviewId
+ if(this.modelDelete==false){
 
+  this.modelDelete=true
+ }else{
+  this.modelDelete=false
+ }
+}
 }
 

@@ -4,13 +4,13 @@
     justify-content: center;
     
 }
-.review{
+.comment{
     display: flex;
     flex-direction: column;
-    border: 3px solid  #e4d1d1;
+    border: 1px solid  rgb(211, 209, 209);
      border-radius: 10px;
      padding: 10px;
-     background-color: #f3f1f1;
+     background-color: white;
     gap:7px
     }
 .username{
@@ -55,6 +55,7 @@
     min-width: 0;
     gap:8px;
     flex: 1;
+    cursor: pointer;
 
 }
 .photo_username_time{
@@ -99,8 +100,8 @@
     width: 100%;
     min-width: 0;
     gap:20px;
-    border: 3px solid  #e4d1d1;
-    background-color: #f3f1f1;
+    border: 1px solid  rgb(211, 209, 209);
+    background-color: white;
     border-radius: 20px;
     padding: 15px;
     height: 100px;
@@ -131,4 +132,15 @@
   height: 20px;
   border-radius: 10px;
   background-color: red;
+}
+.check_dugme{
+    border:1px solid rgb(212, 208, 208);
+    border-radius: 15px;
+    cursor: pointer;
+}
+.check_dugme:hover{
+    opacity: 0.8;
+}
+.time_of_posting{
+    cursor: default;
 }

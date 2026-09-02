@@ -391,6 +391,7 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
                 MATCH (u:User)-[:CREATE_COMMENT]->(c:Comment)-[:COMMENT_TO]->(p:Post{id:$post_id})
                 OPTIONAL MATCH (u2:User)-[:CREATE_COMMENT]->(c2:Comment)-[:TO_COMMENT *..5]->(c)
                 OPTIONAL MATCH (:User)-[lc:LIKE_COMMENT]->(c)
+                OPTIONAL MATCH ()-[d2:DELETED]-(c)
                 MATCH (current_user:User{id:$user_id})
 
                 OPTIONAL MATCH (current_user)-[lk:LIKE_COMMENT]->(c)
@@ -398,13 +399,13 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
                 OPTIONAL MATCH(:User)-[lc2:LIKE_COMMENT]->(c2)
                 OPTIONAL MATCH (current_user)-[lk2:LIKE_COMMENT]->(c2)
 
-                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,COUNT(DISTINCT lc2) as comment_number_of_likes, EXISTS((current_user)-[:LIKE_COMMENT]->(c2)) AS comment_isLiked
+                WITH c, u, c2, u2,COUNT(DISTINCT lc) as number_of_likes,lk is NOT NULL AS isLiked,d2 is NOT NULL as isDeleted,COUNT(DISTINCT lc2) as comment_number_of_likes, EXISTS((current_user)-[:LIKE_COMMENT]->(c2)) AS comment_isLiked,EXISTS(()-[:DELETED]->(c2)) as commentIsDeleted
                 ORDER BY c2.time_of_posting ASC
-                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,user_id:u2.id,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked,is_active:u2.is_active} END)  as list_of_comments,number_of_likes,isLiked
+                WITH c, u, collect(CASE WHEN c2 is NOT NULL THEN {comment_id:c2.id,text_com:c2.text_com,time_of_posting:c2.time_of_posting,username:u2.username,user_id:u2.id,photo:u2.photo,number_of_likes:comment_number_of_likes,isLiked:comment_isLiked,is_active:u2.is_active,isDeleted:commentIsDeleted} END)  as list_of_comments,number_of_likes,isLiked,isDeleted
                
-                WITH c, u, list_of_comments,number_of_likes,isLiked
+                WITH c, u, list_of_comments,number_of_likes,isLiked,isDeleted
                 ORDER BY c.time_of_posting DESC
-                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.id as user_id ,u.photo AS photo,list_of_comments,number_of_likes,isLiked,u.is_active as is_active
+                RETURN  c.id AS main_comment_id,c.text_com AS main_text_com,c.time_of_posting AS main_comment_time_of_posting,u.username AS username,u.id as user_id ,u.photo AS photo,list_of_comments,number_of_likes,isLiked,u.is_active as is_active,isDeleted
             """,
             post_id=str(post_id),
             user_id=str(user_id)
@@ -431,6 +432,7 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
             "number_of_likes":r["number_of_likes"],
             "isLiked":r['isLiked'],
             "is_active":r['is_active'],
+            "isDeleted":r['isDeleted'],
         "comments": [
             {
                 "comment_id":c["comment_id"],
@@ -445,7 +447,8 @@ async def read_comments_for_post(post_id:UUID,user_id:UUID,session):
                 "user_id":c['user_id'],
                  "number_of_likes":c["number_of_likes"],
                  "isLiked":c["isLiked"],
-                 "is_active":c['is_active']
+                 "is_active":c['is_active'],
+                 'isDeleted':c['isDeleted'],
             }
             for c in r["list_of_comments"]
             
@@ -820,3 +823,16 @@ async def deletePostByAdmin(adminId, postId, reason, session):
         "deleted_at": record["deleted_at"],
         "deleted_by": record["adminId"]
     }
+
+async def getCountOfDeletedPosts(session):
+      result = await session.run(
+            """
+            MATCH ()-[:DELETED]-(p:Post)
+            RETURN count(distinct p.id) as number_of_posts
+            """
+
+             
+      )
+      record=await result.single()
+
+      return record['number_of_deleted_posts']

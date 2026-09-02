@@ -134,11 +134,14 @@ async def getReports(session):
                 """
                 MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_POST]->(p:Post)
                 WITH u,r,p
+
                 MATCH (uc:User)-[:CREATE_POST]->(p)
-                WITH u,r,p,uc
+                OPTIONAL MATCH ()-[d:DELETED]->(p)
+                WITH u,r,p,uc,
+                d IS NOT NULL as IsDeleted
                 
                
-                RETURN  p.id as post_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,p.time_of_posting as time_of_posting,COUNT(r) as number_of_reports  
+                RETURN  p.id as post_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,p.time_of_posting as time_of_posting,IsDeleted,COUNT(r) as number_of_reports
                 """
 
 
@@ -154,7 +157,8 @@ async def getReports(session):
                    "post_id":r['post_id'],
                    "is_reviewed":r['is_reviewed'],
                    "number_of_reports":r['number_of_reports'],
-                   "user_id":r["user_id"]
+                   "user_id":r["user_id"],
+                   'IsDeleted':r['IsDeleted']
             })
             print(lista_reports)
 
@@ -226,12 +230,14 @@ async def getReportsComments(session):
                 """
                 MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_COMMENT]->(c:Comment)
                 WITH u,r,c
-                MATCH(c)-[:COMMENT_TO]->(p:Post)
+                OPTIONAL MATCH(c)-[:COMMENT_TO]->(p:Post)
+                OPTIONAL MATCH(c)-[:TO_COMMENT]->(c2:Comment)
                 MATCH (uc:User)-[:CREATE_COMMENT]->(c)
-                WITH u,r,c,uc,p
+                OPTIONAL MATCH ()-[d:DELETED]->(c)
+                WITH u,r,c,uc,p,d IS NOT NULL  as isDeleted,c2
                 
-               
-                RETURN  c.id as comment_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,c.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,p.id as post_id  
+                
+                RETURN  c.id as comment_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,c.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,p.id as post_id,isDeleted,c2.id as comment_to_comment_id
                 """
 
 
@@ -248,7 +254,9 @@ async def getReportsComments(session):
                    "is_reviewed":r['is_reviewed'],
                    "number_of_reports":r['number_of_reports'],
                    "user_id":r["user_id"],
-                   "post_id":r['post_id']
+                   "post_id":r['post_id'],
+                   "isDeleted":r['isDeleted'],
+                   "comment_to_comment_id":r['comment_to_comment_id']
             })
             print(lista_reports)
 
@@ -259,9 +267,9 @@ async def getReportsByComment(comment_id,session):
 
           """
              MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_COMMENT]->(c:Comment{id:$comment_id})
-             MATCH (u2:User)-[CREATE_COMMENT]->(c)
-             MATCH (c)-[:COMMENT_TO]->(p:Post)
-             WITH u,u2,r,cr,c,p
+            
+            OPTIONAL MATCH (c)-[:COMMENT_TO]->(p:Post)
+             WITH u,r,cr,c,p
              RETURN  u.id as reporter_id,u.username as reporter_username,u.photo as reporter_photo,r.id as report_id,r.reason as reason,r.time_of_report as time_of_report,r.is_reviewed as is_reviewed,r.type as type,p.id as post_id  
 
           """,
@@ -298,12 +306,15 @@ async def getReportsOfReviews(session):
 
                 """
                 MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_REVIEW]->(rew:Review)
+             
                 WITH u,r,rew
                 MATCH (uc:User)-[:CREATED_REVIEW]->(rew)-[:REVIEW_TO_BOOK]->(b:Book)
-                WITH u,r,rew,uc,b
+                OPTIONAL  MATCH ()-[d:DELETED]->(rew)
+                WITH u,r,rew,uc,b,
+                d IS NOT NULL as isDeleted
                 
                
-                RETURN  rew.id as review_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,r.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,b.id as book_id  
+                RETURN  rew.id as review_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,r.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,b.id as book_id,isDeleted
                 """
 
 
@@ -320,7 +331,8 @@ async def getReportsOfReviews(session):
                    "is_reviewed":r['is_reviewed'],
                    "number_of_reports":r['number_of_reports'],
                    "user_id":r["user_id"],
-                   "book_id":r['book_id']
+                   "book_id":r['book_id'],
+                   "isDeleted":r['isDeleted']
             })
             print(lista_reports)
 
@@ -328,7 +340,7 @@ async def getReportsOfReviews(session):
 async def getReportsByReview(review_id,session):
 
     result =await session.run(
-
+            
           """
              MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_REVIEW]->(rew:Review{id:$review_id})
              WITH u,cr,r,rew
@@ -365,3 +377,125 @@ async def getReportsByReview(review_id,session):
               
          })
     return list_reports
+
+
+async def sortReportsByPosts(session,deleted:bool | None=None,is_reviewed:bool | None=None): 
+
+
+            result =await session.run(
+      
+                      """
+                      MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_POST]->(p:Post)
+                      WITH u,r,p
+      
+                      MATCH (uc:User)-[:CREATE_POST]->(p)
+                      OPTIONAL MATCH ()-[d:DELETED]->(p)
+                      WITH u,r,p,uc,
+                      d IS NOT NULL as IsDeleted
+                      WHERE ($is_reviewed IS NULL  OR r.is_reviewed=$is_reviewed) AND
+                            ($deleted IS NULL OR IsDeleted=$deleted)
+                     
+                      RETURN  p.id as post_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,p.time_of_posting as time_of_posting,IsDeleted,COUNT(r) as number_of_reports
+                      """,
+                      deleted = deleted,
+                      is_reviewed=is_reviewed
+      
+      
+            )
+            lista_reports=[]
+            async for r in result:
+                    
+                    lista_reports.append({
+                          "time_of_posting":r['time_of_posting'],
+        
+                          "username":r['username'],
+                           "post_id":r['post_id'],
+                           "is_reviewed":r['is_reviewed'],
+                           "number_of_reports":r['number_of_reports'],
+                           "user_id":r["user_id"],
+                           'IsDeleted':r['IsDeleted']
+                    })
+                    print(lista_reports)
+        
+            return lista_reports
+
+
+async def sortReportsComment(session,deleted:bool | None=None,is_reviewed:bool | None=None): 
+        result =await session.run(
+
+                """
+                MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_COMMENT]->(c:Comment)
+                WITH u,r,c
+                MATCH(c)-[:COMMENT_TO]->(p:Post)
+                MATCH (uc:User)-[:CREATE_COMMENT]->(c)
+                OPTIONAL MATCH ()-[d:DELETED]->(c)
+                WITH u,r,c,uc,p,d IS NOT NULL  as isDeleted
+                 WHERE ($is_reviewed IS NULL  OR r.is_reviewed=$is_reviewed) AND
+                        ($deleted IS NULL OR isDeleted=$deleted)
+               
+                RETURN  c.id as comment_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,c.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,p.id as post_id,isDeleted 
+                """,
+                is_reviewed=is_reviewed,
+                deleted=deleted
+
+
+        )
+       
+        lista_reports=[]
+        async for r in result:
+            
+            lista_reports.append({
+                  "time_of_posting":r['time_of_posting'],
+
+                  "username":r['username'],
+                   "comment_id":r['comment_id'],
+                   "is_reviewed":r['is_reviewed'],
+                   "number_of_reports":r['number_of_reports'],
+                   "user_id":r["user_id"],
+                   "post_id":r['post_id'],
+                   "isDeleted":r['isDeleted']
+            })
+            print(lista_reports)
+
+        return lista_reports
+
+async def sortReportsOfReviews(session,deleted:bool | None=None,is_reviewed:bool | None=None):
+        result =await session.run(
+
+                """
+                MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_REVIEW]->(rew:Review)
+             
+                WITH u,r,rew
+                MATCH (uc:User)-[:CREATED_REVIEW]->(rew)-[:REVIEW_TO_BOOK]->(b:Book)
+                OPTIONAL  MATCH ()-[d:DELETED]->(rew)
+                WITH u,r,rew,uc,b,
+                d IS NOT NULL as isDeleted
+                      WHERE ($is_reviewed IS NULL  OR r.is_reviewed=$is_reviewed) AND
+                                        ($deleted IS NULL OR isDeleted=$deleted)
+                
+               
+                RETURN  rew.id as review_id,r.is_reviewed as is_reviewed,uc.username as username,uc.id as user_id,r.time_of_posting as time_of_posting,COUNT(r) as number_of_reports,b.id as book_id,isDeleted
+                """,
+                deleted=deleted,
+                is_reviewed=is_reviewed
+
+
+        )
+       
+        lista_reports=[]
+        async for r in result:
+            
+            lista_reports.append({
+                  "time_of_posting":r['time_of_posting'],
+
+                  "username":r['username'],
+                   "review_id":r['review_id'],
+                   "is_reviewed":r['is_reviewed'],
+                   "number_of_reports":r['number_of_reports'],
+                   "user_id":r["user_id"],
+                   "book_id":r['book_id'],
+                   "isDeleted":r['isDeleted']
+            })
+            print(lista_reports)
+
+        return lista_reports

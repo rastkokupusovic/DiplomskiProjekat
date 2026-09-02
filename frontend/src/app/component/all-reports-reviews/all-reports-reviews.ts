@@ -3,10 +3,11 @@ import { ReportService } from '../../service/report-service';
 import { Router } from '@angular/router';
 import { GetReportReview } from '../../models/report';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-all-reports-reviews',
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './all-reports-reviews.html',
   styleUrl: './all-reports-reviews.css',
 })
@@ -19,7 +20,8 @@ constructor(private reportService:ReportService,private router:Router){
   ngOnInit(): void {
     this.getAllReports()
   }
-
+    deleted!:boolean | null
+  is_reviewed!:boolean  | null
   getAllReports(){
        const token = localStorage.getItem("access_token")
 
@@ -35,6 +37,16 @@ constructor(private reportService:ReportService,private router:Router){
 
     this.router.navigate([`reportForReview/${review_id}`])
 
+  }
+   sortReports(){
+     const token = localStorage.getItem("access_token")
+
+     if (token != null ){
+       this.reportService.sortAllReviewReports(this.deleted,this.is_reviewed,token).subscribe(res=>{
+        this.list_reports.set(res)
+        console.log(res)
+       })
+     }
   }
 }
 

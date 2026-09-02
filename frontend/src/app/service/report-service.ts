@@ -76,4 +76,52 @@ export class ReportService {
            });
       return this.http.get<ReportReviewModel[]>(this.apiReport+`/getReportsByReview?review_id=${review_id}`,{headers})
    }
+     sortAllPostReports(deleted:boolean | null,is_reviewed:boolean | null,token:string){
+        const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+        if (deleted ==null){
+           return  this.http.get<GetReport[]>(this.apiReport+`/sortReportsPostByStatus?is_reviewed=${is_reviewed}`,{headers})
+        }
+        else if(is_reviewed==null){
+                  return  this.http.get<GetReport[]>(this.apiReport+`/sortReportsPostByStatus?deleted=${deleted}`,{headers})
+        }
+        else{
+          return  this.http.get<GetReport[]>(this.apiReport+`/sortReportsPostByStatus?deleted=${deleted}&is_reviewed=${is_reviewed}`,{headers})
+        }
+
+        
+   }
+    sortAllCommentsReport(deleted:boolean | null,is_reviewed:boolean | null,token:string){
+        const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+        if (deleted ==null){
+           return  this.http.get<GetReportComment[]>(this.apiReport+`/sortReportsCommentsByStatus?is_reviewed=${is_reviewed}`,{headers})
+        }
+        else if(is_reviewed==null){
+                  return  this.http.get<GetReportComment[]>(this.apiReport+`/sortReportsCommentsByStatus?deleted=${deleted}`,{headers})
+        }
+        else{
+          return  this.http.get<GetReportComment[]>(this.apiReport+`/sortReportsCommentsByStatus?deleted=${deleted}&is_reviewed=${is_reviewed}`,{headers})
+        }
+
+        
+   }
+     sortAllReviewReports(deleted:boolean | null,is_reviewed:boolean | null,token:string){
+        const headers = new HttpHeaders({
+          'Authorization':`Bearer ${token}`
+           });
+        if (deleted ==null){
+           return  this.http.get<GetReportReview[]>(this.apiReport+`/sortReportsReviewByStatus?is_reviewed=${is_reviewed}`,{headers})
+        }
+        else if(is_reviewed==null){
+                  return  this.http.get<GetReportReview[]>(this.apiReport+`/sortReportsReviewByStatus?deleted=${deleted}`,{headers})
+        }
+        else{
+          return  this.http.get<GetReportReview[]>(this.apiReport+`/sortReportsReviewByStatus?deleted=${deleted}&is_reviewed=${is_reviewed}`,{headers})
+        }
+
+        
+   }
 }

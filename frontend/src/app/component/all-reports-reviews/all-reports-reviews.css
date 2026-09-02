@@ -2,10 +2,36 @@ table {
    width: 100%;
    max-width: 500px;
     border-collapse: collapse;
+    
 }
 th,
 td {
   padding: 10px;
   border: 1px solid #ccc;
   white-space: nowrap;
+}
+.opcije_sort{
+  display: flex;
+  flex-direction: row;
+  gap:15px
+}
+.select{
+  display: flex;
+  border:1px solid rgb(213, 211, 211);
+  background-color: white;
+  cursor: pointer;
+}
+.sve{
+  display: flex;
+  flex-direction: column;
+  gap:30px
+}
+.dugme_sort{
+  border: 1px solid rgb(226, 224, 224);
+  width: 100px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.dugme_sort:hover{
+  opacity: 0.8;
 }

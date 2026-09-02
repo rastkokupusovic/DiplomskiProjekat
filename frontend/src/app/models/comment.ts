@@ -1,3 +1,5 @@
+import { iterator } from "rxjs/internal/symbol/iterator"
+
 export interface CommentOfCommentRead{
     comment_id:string | null
     text:string | null
@@ -9,6 +11,7 @@ export interface CommentOfCommentRead{
     number_of_likes:number | null
     isLiked:boolean,
     is_active:boolean
+    isDeleted:boolean
     
 }
 
@@ -24,6 +27,7 @@ export interface Comment{
     isLiked:boolean
     is_active:boolean
     user_id:string
+    isDeleted:boolean
 }
 
 export interface CommentModel{
@@ -35,6 +39,8 @@ export interface CommentModel{
     user_photo:string
     number_of_likes:number
     user_id:string
+    isDeleted:boolean
+
 }
 
 
@@ -45,4 +51,8 @@ export interface CreateComment{
 export interface NumberOfCommenets{
         number_of_comments:number
 
+}
+export interface DeleteComment{
+    reason:string
+    comment_id:string
 }

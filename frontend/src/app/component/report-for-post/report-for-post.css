@@ -136,3 +136,11 @@
     gap:50px;
     justify-content: center;
 }
+.check_dugme{
+    border:1px solid rgb(212, 208, 208);
+    border-radius: 15px;
+    cursor: pointer;
+}
+.check_dugme:hover{
+    opacity: 0.8;
+}

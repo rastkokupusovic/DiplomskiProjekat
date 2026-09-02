@@ -3,10 +3,11 @@ import { ReportService } from '../../service/report-service';
 import { Router } from '@angular/router';
 import { GetReportComment } from '../../models/report';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-all-reports-comments',
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './all-reports-comments.html',
   styleUrl: './all-reports-comments.css',
 })
@@ -16,6 +17,8 @@ constructor(private reportService:ReportService,private router:Router){
 
   }
   list_reports=signal<GetReportComment[]>([])
+  deleted!:boolean | null
+  is_reviewed!:boolean | null
   ngOnInit(): void {
     this.getAllReports()
   }
@@ -35,5 +38,15 @@ constructor(private reportService:ReportService,private router:Router){
 
     this.router.navigate([`reportForComment/${comment_id}`])
 
+  }
+  sortReports(){
+     const token = localStorage.getItem("access_token")
+
+     if (token != null ){
+       this.reportService.sortAllCommentsReport(this.deleted,this.is_reviewed,token).subscribe(res=>{
+        this.list_reports.set(res)
+        console.log(res)
+       })
+     }
   }
 }

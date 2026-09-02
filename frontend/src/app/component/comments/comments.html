@@ -8,6 +8,7 @@
                 <div *ngIf="comment.is_active==true" class="photo_username"><div class="photo"><img *ngIf="comment.user_photo!=null" [src]="comment.user_photo" class="photo">
           <img *ngIf="comment.user_photo==null" src="photos/profile.jpg" class="photo"></div><div>{{comment.username}}</div></div>
            <div *ngIf="comment.is_active==false">[Deactived]</div>
+        
            <div class="dot">
                 <div (click)="moreModel(comment.main_comment_id)">&#8942;</div>
            <div *ngIf="moreModelDots==true">
@@ -23,7 +24,8 @@
            
 
            </div>
-           <div class="tekst">{{comment.text}}</div> 
+           <div *ngIf="comment.isDeleted==false" class="tekst">{{comment.text}}</div>
+              <div *ngIf="comment.isDeleted==true">Message is deleted by admin</div>
               <div class="lajk_broj">
                 <div    (click)="comment.isLiked? unlikeComment(comment.main_comment_id):likeComment(comment.main_comment_id)" [ngClass]="comment.isLiked? 'crvena':'bela'"> ❤ </div><div>({{comment.number_of_likes}})</div> 
               </div>

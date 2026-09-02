@@ -14,6 +14,7 @@ export interface ReviewResponse{
     edited_at:string
     book_id:string
     is_active:boolean
+    isDeleted:boolean
 }
 export interface CreateReview{
     rate:number,
@@ -22,4 +23,8 @@ export interface CreateReview{
 
 export interface NumberOfReviews{
     number_of_reviews:number
+}
+export interface DeleteReview{
+    reviewId:string
+    reason:string
 }

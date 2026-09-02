@@ -11,7 +11,8 @@ from app.auth.auth import (
    
 
 )
-from app.services.report_service import createReportForPost,getReports,getReportsByPost,checkReport,createReportComment,getReportsComments,getReportsByComment,getReportsOfReviews,createReportReview,getReportsByReview
+from app.services.report_service import createReportForPost,getReports,getReportsByPost,checkReport,createReportComment,getReportsComments,getReportsByComment,getReportsOfReviews,createReportReview,getReportsByReview,sortReportsByPosts,sortReportsComment,sortReportsOfReviews
+
 from app.db.db import db
 router=APIRouter(prefix="/reports",tags=["reports"])
 
@@ -46,3 +47,12 @@ async def getAllReportByReviews(session=Depends(db.get_session),current_user=Dep
 @router.get('/getReportsByReview')
 async def getReportsForReview(review_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
   return await getReportsByReview(review_id,session)
+@router.get('/sortReportsPostByStatus')
+async def sortReportsPostByStatus(deleted:bool | None=None,is_reviewed:bool | None=None,session=Depends(db.get_session),current=Depends(get_admin)):
+  return await sortReportsByPosts(session,deleted,is_reviewed)
+@router.get('/sortReportsCommentsByStatus')
+async def sortReportsOfComments(deleted:bool | None=None,is_reviewed:bool | None=None,session=Depends(db.get_session),current=Depends(get_admin)):
+  return await sortReportsComment(session,deleted,is_reviewed)
+@router.get('/sortReportsReviewByStatus')
+async def sortReportsReviews(deleted:bool | None=None,is_reviewed:bool | None=None,session=Depends(db.get_session),current=Depends(get_admin)):
+  return await sortReportsOfReviews(session,deleted,is_reviewed)

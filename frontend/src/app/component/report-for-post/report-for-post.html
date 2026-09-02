@@ -52,7 +52,7 @@
                      <div class="time_of_posting">{{report.time_of_report   | date:'yyyy-MM-dd HH:mm'}}</div>
                      </div>
             <div>
-                <button *ngIf="report.is_reviewed==false" (click)="checkReport(report.report_id)">check</button>
+                <button *ngIf="report.is_reviewed==false" (click)="checkReport(report.report_id)" class="check_dugme">check</button>
             </div>
             <div *ngIf="report.is_reviewed==true">
                 <div class="zeleni_krug"></div>

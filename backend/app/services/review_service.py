@@ -2,7 +2,7 @@ from uuid import UUID
 import uuid
 from fastapi import HTTPException
 from datetime import datetime
-
+from app.services.notification_service import create_notification 
 async def create_review_to_book(user_id:UUID,description:str,rate:float,book_id:UUID,session):
     r_id=str(uuid.uuid4())
     b_id = str(book_id)
@@ -106,6 +106,9 @@ async def get_reviews_by_book(book_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User)-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$book_id})
+                WHERE NOT EXISTS {
+                    ()-[:DELETED]-(r)
+                }
                 WITH u,r,b,r.edited_at IS NOT NULL as isEdited
                 
                 
@@ -169,6 +172,9 @@ async def get_reviews_by_user(user_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User{id:$user_id})-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book)
+                WHERE NOT EXISTS {
+                    ()-[:DELETED]->(r)
+                }
                 RETURN u.id as user_id,u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id
 
               """,
@@ -200,7 +206,7 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
 
               """
               MATCH (u:User)-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$bookId})
-              WHERE $rate IS NULL or r.rate = $rate
+              WHERE (NOT EXISTS ()-[:DELETED]->(r)) AND ($rate IS NULL or r.rate = $rate)
               RETURN u.username as username,
                      u.photo as photo,
                      r.rate as rate,
@@ -249,7 +255,9 @@ async def get_reviews_by_id(review_id:UUID,session):
         result =await session.run(
               """
                 MATCH (u:User)-[:CREATED_REVIEW]->(r:Review{id:$review_id})-[:REVIEW_TO_BOOK]->(b:Book)
-                RETURN u.id as user_id,u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id,r.time_of_post as time_of_post
+                OPTIONAL MATCH ()-[d:DELETED]->(r)
+                WITH u,r,b,d is NOT NULL as isDeleted
+                RETURN u.id as user_id,u.username as username,u.photo as photo,r.rate as rate,r.description as description,b.name as name,r.id as review_id,b.id as book_id,r.time_of_post as time_of_post,isDeleted
 
               """,
               review_id=str(review_id)
@@ -272,6 +280,70 @@ async def get_reviews_by_id(review_id:UUID,session):
                   'name':record['name'],
                   'review_id':record['review_id'],
                   'book_id':record['book_id'],
-                  'time_of_post':record['time_of_post']
+                  'time_of_post':record['time_of_post'],
+                  'isDeleted':record['isDeleted']
              }
 
+async def deleteReviewByAdmin(adminId, reviewId, reason, session):
+    id = str(uuid.uuid4())
+    deleted_at = datetime.now().astimezone().isoformat()
+
+    valid = await session.run(
+        """
+        MATCH(admin:User{id:$adminId})-[d:DELETED]->(review:Review{id:$reviewId})
+        RETURN d
+        """,
+        adminId=adminId,
+        reviewId=reviewId
+    )
+
+    record1 = await valid.single()
+
+    if record1 is not None:
+        raise HTTPException(400, "Ova objava je vec brisana")
+
+    result = await session.run(
+        """
+        MATCH(admin:User{id:$adminId})
+        MATCH(review:Review{id:$reviewId})
+        MATCH(u)-[:CREATED_REVIEW]->(review)
+        MATCH(review)-[:REVIEW_TO_BOOK]->(book:Book)
+        MERGE(admin)-[d:DELETED{id:$id,reason:$reason,deleted_at:$deleted_at}]->(review)
+        WITH admin,review,u,book,d
+        OPTIONAL MATCH(review2)-[:REVIEW_TO_BOOK]->(book)
+        WHERE NOT EXISTS {
+            ()-[d:DELETED]->(review2)
+        }
+        WITH admin,review,u,book,review2,d
+        SET book.average_rating = COALESCE(review2.rate,0)
+        RETURN admin.id as adminId,
+               d.deleted_at as deleted_at,
+               review.id as reviewId,
+               u.id as id
+        """,
+        id=id,
+        deleted_at=deleted_at,
+        reason=reason,
+        adminId=adminId,
+        reviewId=reviewId
+    )
+
+    record = await result.single()
+    await create_notification(sender_id=adminId,user_id=record["id"],notification_type="review_deleted",session=session,review_id=reviewId)   
+    return {
+        "deletedPost": record["reviewId"],
+        "deleted_at": record["deleted_at"],
+        "deleted_by": record["adminId"]
+    }
+
+async def getCountOfDeletedReviews(session):
+    result = await session.run(
+        """
+        MATCH ()-[:DELETED]->(r:Review)
+        RETURN count(distinct r.id) as number_of_deleted_reviews        
+        """
+
+            
+    )
+    record=await result.single()
+    return record['number_of_deleted_reviews']

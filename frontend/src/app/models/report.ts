@@ -12,6 +12,7 @@ export interface GetReport{
   number_of_reports:number
   user_id:string
   post_id:string
+  IsDeleted:boolean
 }
 export interface GetReportComment{
   time_of_posting:string
@@ -20,7 +21,9 @@ export interface GetReportComment{
   number_of_reports:number
   user_id:string
   comment_id:string
-  post_id:string
+  post_id:string | null
+  isDeleted:boolean
+  comment_to_comment_id:string | null
 }
 export interface GetReportReview{
   time_of_posting:string
@@ -31,6 +34,7 @@ export interface GetReportReview{
   comment_id:string
   review_id:string
   book_id:string
+  isDeleted:boolean 
 }
 export interface ReportPostModel{
   post_id:string,
