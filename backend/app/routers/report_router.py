@@ -11,7 +11,7 @@ from app.auth.auth import (
    
 
 )
-from app.services.report_service import createReportForPost,getReports,getReportsByPost,checkReport,createReportComment,getReportsComments,getReportsByComment,getReportsOfReviews,createReportReview,getReportsByReview,sortReportsByPosts,sortReportsComment,sortReportsOfReviews
+from app.services.report_service import createReportForPost,getReports,getReportsByPost,checkReport,createReportComment,getReportsComments,getReportsByComment,getReportsOfReviews,createReportReview,getReportsByReview,sortReportsByPosts,sortReportsComment,sortReportsOfReviews,createReportForUser,getReportsByUsers,getReportsByUser
 
 from app.db.db import db
 router=APIRouter(prefix="/reports",tags=["reports"])
@@ -19,6 +19,11 @@ router=APIRouter(prefix="/reports",tags=["reports"])
 @router.post('/report_post')
 async def createReport(reason:str,post_id:UUID,type:Type,current_user=Depends(get_current_user),session=Depends(db.get_session)):
   return await createReportForPost(current_user,reason,type,post_id,session)
+
+@router.post('/report_user')
+async def createReportUser(reason:str,reported_id:UUID,type:Type,current_user=Depends(get_current_user),session=Depends(db.get_session)):
+  return await createReportForUser(current_user,reason,type,reported_id,session)
+
 
 @router.get('/getReports')
 async def getAllReports(session=Depends(db.get_session),current_user=Depends(get_admin)):
@@ -56,3 +61,9 @@ async def sortReportsOfComments(deleted:bool | None=None,is_reviewed:bool | None
 @router.get('/sortReportsReviewByStatus')
 async def sortReportsReviews(deleted:bool | None=None,is_reviewed:bool | None=None,session=Depends(db.get_session),current=Depends(get_admin)):
   return await sortReportsOfReviews(session,deleted,is_reviewed)
+@router.get('/getReportsByUsers')
+async def getReportsByUserss(session=Depends(db.get_session),pos=Depends(get_admin)):
+  return await getReportsByUsers(session)
+@router.get('/getReportsByUser')
+async def getReportsForUser(user_id,session=Depends(db.get_session),current_user=Depends(get_admin)):
+  return await getReportsByUser(user_id,session)

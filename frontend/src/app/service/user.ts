@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel, IsCorrectPassword, ProfilePhoto, NumberOfUsers, NumberOfDeactivatedUsers, AllUsersModel} from '../models/user';
+import { FollowersList, NeumberOfFollowers, UserLogin,UserModel,NumberOfFollowing, FollowingList, PostModel, LikedModel, DoesFollow, UserActive, UserModelEdit, MutualsModel, TopReadersModel, IsCorrectPassword, ProfilePhoto, NumberOfUsers, NumberOfDeactivatedUsers, AllUsersModel, ReasonModel, SuspendAccount} from '../models/user';
 import { last, Observable } from 'rxjs';
 import { BookStatus, ChangeStatus, StatusBooks } from '../models/book'
 import {jwtDecode} from 'jwt-decode';
@@ -394,7 +394,17 @@ export class User {
       })
        return this.http.get<PostModel[]>(this.apiUser+`/all_post`,{headers})
     }
-        
+  getReason(username:string){
+    
+  return this.http.get<ReasonModel>(this.apiUser+`/getReasonSuspension/?username=${username}`,{})
+  }
+  suspendAccount(user_id:string,reason:string,token:string){
+     const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+       return this.http.post<SuspendAccount>(this.apiUser+`/suspened_user/?user_id=${user_id}&reason=${reason}`,{},{headers})
+    }
+  
   }
   
 

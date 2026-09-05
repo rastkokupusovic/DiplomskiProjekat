@@ -18,7 +18,9 @@ export class Login {
     password:string=''
     login={}
     errorMessage=signal('')
-    isLogged = signal(false) 
+    isLogged = signal(false)
+    reason=signal('')
+    modelForSuspended=false
     
     constructor(private userService:User,private router:Router){
         this.isLogged = this.userService.isLogged;
@@ -36,7 +38,7 @@ export class Login {
       this.loginbody.password=this.password
       console.log(this.loginbody)
       this.userService.login(this.loginbody).subscribe({
-         next:(res:LoginResponse)=> {
+         next:(res:LoginResponse)=>{
           this.login=res
           localStorage.setItem("username",this.username)
           localStorage.setItem("access_token",res.access_token)
@@ -44,14 +46,22 @@ export class Login {
           this.router.navigate(['/feed'])
          },
          error:(err)=>{
-            
-            if(err.status==403){
+            console.log(err)
+            if(err.status==403 && err.error.detail=="This account is not active"){
               this.modelForActivating=true
+              
             }else if(err.status==401 || err.status==0){
               console.log(401)
+            
+            
               
               this.errorMessage.set('Username or password are not correct')
            
+            }
+            else if (err.error.detail==="You are suspended"){
+                console.log("you are suspended")
+                this.reasonOfSuspension()
+                this.modelForSuspended=true
             }
          }
            
@@ -66,7 +76,12 @@ export class Login {
             
         )
     }
-
+    reasonOfSuspension(){
+      this.userService.getReason(this.username).subscribe(res=>{
+        console.log(res)
+            this.reason.set(res.reason)
+      })
+    }
     goToRegistration(){
         this.router.navigate(['registration'])
     }

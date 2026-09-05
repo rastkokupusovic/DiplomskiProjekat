@@ -16,6 +16,7 @@ export interface UserModel{
    photo:string,
    bio:string
    is_active:boolean
+    isSuspended:boolean | null
 }
 
 export interface UserModelRead{
@@ -29,7 +30,8 @@ export interface UserModelRead{
    password:string,
    photo:string,
    bio:string
-   is_active:boolean
+   is_active:boolean,
+   isSuspended:boolean
 }
 export interface Registration{
    first_name:string,
@@ -153,4 +155,14 @@ export interface AllUsersModel{
    
 
 
+}
+export interface ReasonModel{
+
+    reason:string
+    id:string
+
+}
+export interface SuspendAccount{
+    reason:string
+    user_id:string
 }

@@ -9,11 +9,12 @@ import { UserPosts } from '../component/user-posts/user-posts';
 import { ReviewsByUser } from '../component/reviews-by-user/reviews-by-user';
 import { Statistic } from '../component/statistic/statistic';
 import { FormsModule } from '@angular/forms';
+import { SuspendAccount } from '../component/suspend-account/suspend-account';
 
 @Component({
   selector: 'app-profile',
   standalone:true,
-  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser,Statistic,FormsModule],
+  imports: [CommonModule,ListOfFollowers,ListOfFollowing,UserPosts,ReviewsByUser,Statistic,FormsModule,SuspendAccount],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
@@ -32,6 +33,7 @@ export class Profile implements OnInit {
   showReviewsByUser:boolean=false
   showStatisticByUser:boolean=false
   changePhoto:boolean=false
+  modalForSuspension:boolean=false
   following_user=signal<DoesFollow | null>(null)
   file!:File
   is_active=signal<UserActive | null>(null)
@@ -259,6 +261,12 @@ export class Profile implements OnInit {
     xChangePhotoModel(){
       if(this.changePhoto==true){
         this.changePhoto=false
+      }
+    }
+    openModalForSuspension(){
+      
+      if(this.modalForSuspension==false){
+        this.modalForSuspension=true
       }
     }
 }

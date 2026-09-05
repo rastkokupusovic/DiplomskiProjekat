@@ -499,3 +499,107 @@ async def sortReportsOfReviews(session,deleted:bool | None=None,is_reviewed:bool
             print(lista_reports)
 
         return lista_reports
+
+async def createReportForUser(user_id:UUID,reason:str,type:Type,reported_id:UUID,session):
+        report_id=uuid.uuid4()
+        is_reviewed=False
+        time_of_report=datetime.now().astimezone().isoformat()
+
+        result = await session.run(
+        """
+        MATCH(u:User{id:$user_id})
+        MATCH(reported:User{id:$reported_id})
+        WITH u,reported
+        CREATE (r:Report{id:$report_id,reason:$reason,type:$type,time_of_report:$time_of_report,is_reviewed:$is_reviewed})
+        WITH u,reported,r
+        MERGE (u)-[:CREATE_REPORT]->(r)-[:REPORT_USER]->(reported)
+        RETURN r.reason as reason
+        """,
+        user_id=str(user_id),
+        reason=reason,
+        type=type,
+        report_id=str(report_id),
+        reported_id=str(reported_id),
+        time_of_report=time_of_report,
+        is_reviewed=is_reviewed
+        )
+        record=await result.single()
+        if record is not None:
+          return {
+            "reason":record['reason']
+            }
+        
+async def getReportsByUsers(session):
+        result =await session.run(
+
+                """
+                MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_USER]->(u2:User)
+                WITH u,r,u2
+
+           
+                OPTIONAL MATCH ()-[s:SUSPENSION]->(u2)
+                WITH u,r,u2,
+                 s IS NOT NULL as isSuspended
+                
+               
+                RETURN  r.is_reviewed as is_reviewed,u2.username as username,u2.id as user_id,isSuspended,COUNT(r) as number_of_reports
+                """
+
+
+        )
+       
+        lista_reports=[]
+        async for r in result:
+            
+            lista_reports.append({
+                 
+
+                  "username":r['username'],
+                   "is_reviewed":r['is_reviewed'],
+                   "number_of_reports":r['number_of_reports'],
+                   "user_id":r["user_id"],
+                   'isSuspended':r['isSuspended']
+            })
+            print(lista_reports)
+
+        return lista_reports
+
+async def getReportsByUser(user_id,session):
+
+    result =await session.run(
+
+          """
+             MATCH (u:User)-[cr:CREATE_REPORT]->(r:Report)-[:REPORT_USER]->(u2:User{id:$user_id})
+            
+        
+             WITH u,r,u2
+             RETURN  u.id as reporter_id,u.username as reporter_username,u.photo as reporter_photo,r.id as report_id,r.reason as reason,r.time_of_report as time_of_report,r.is_reviewed as is_reviewed,r.type as type,u2.id as user_id 
+
+          """,
+          user_id=str(user_id)
+     )
+
+    list_reports=[] 
+    async for r  in result:
+        reporter_photo=None
+        post_photo=None
+        post_user_photo=None
+        if r['reporter_photo']==None:
+            reporter_photo=None
+        else:
+            reporter_photo=f"http://localhost:9000/fotografije/{r['reporter_photo']}"
+     
+        list_reports.append({
+              
+              "reporter_id":r['reporter_id'],
+              'reporter_username':r['reporter_username'],
+              'reporter_photo':reporter_photo,
+              'report_id':r['report_id'],
+              'reason':r['reason'],
+              'time_of_report':r['time_of_report'],
+              'is_reviewed':r['is_reviewed'],
+              'type':r['type'],
+              "user_id":r['user_id']
+              
+         })
+    return list_reports

@@ -44,7 +44,11 @@ from app.services.user_service import (
     count_of_users,
     count_of_deactivated_users,
     getAllUsers,
-    giveAdminRole
+    giveAdminRole,
+    suspensionAccount,
+    getReason,
+    deleteSuspensionAccount,
+    
 
     
 )
@@ -289,3 +293,12 @@ async def giveAdmin(user_id:UUID,current_user=Depends(get_admin),session=Depends
 @router.get("/all_post")
 async def all_post_for_admin(current_user=Depends(get_current_user),role=Depends(get_admin),session=Depends(db.get_session)):
        return await allPosts(current_user,session)
+@router.post("/suspened_user")
+async def suspend_user(reason:str,user_id:str,admin=Depends(get_current_user),position=Depends(get_admin),session=Depends(db.get_session)):
+       return await suspensionAccount(user_id,admin,reason,session)
+@router.get("/getReasonSuspension")
+async def getReasonSuspension(username,session=Depends(db.get_session)):
+       return await getReason(username,session)
+@router.delete("/deleteSuspensionAccount")
+async def delete_suspension(user_id:str,admin=Depends(get_current_user),position=Depends(get_admin),session=Depends(db.get_session)):
+       return await deleteSuspensionAccount(user_id,admin,session)

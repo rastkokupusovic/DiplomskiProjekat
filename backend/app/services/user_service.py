@@ -75,8 +75,10 @@ async def get_users(session):
 async def get_user(user_id,session):
         result = await session.run(
                 """MATCH(u:User{id:$user_id})
+                   OPTIONAL MATCH ()-[s:SUSPENSION]->(u)
                    WHERE u.is_active=true
-                   RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio,u.role as role
+                   WITH u,s is NOT NULL as isSuspended
+                   RETURN u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.birth_date as birth_date,u.photo as photo,u.bio as bio,u.role as role,isSuspended
                 
                 """,
                 user_id=str(user_id),
@@ -96,10 +98,23 @@ async def get_user(user_id,session):
         "birth_date": record["birth_date"],
         "photo": photo,
         "role":record["role"],
-        "bio": record["bio"]
+        "bio": record["bio"],
+        "isSuspended":record['isSuspended']
         }
 async def authenticate(username:str,password: str,session):
-    
+
+        result = await session.run(
+                """
+                OPTIONAL MATCH ()-[s:SUSPENSION]->(u:User{username:$username})
+                RETURN  s.reason as reason
+                """,
+                username=username
+        )
+        record = await result.single()
+        
+        if record is not None and record["reason"] is not None:
+                raise HTTPException(status_code=403, detail="You are suspended")
+        
         result  = await session.run(
             "MATCH(u:User {username:$username}) RETURN u.id  as id,u.password as password,u.role as role,u.is_active as is_active",
              username = username
@@ -826,3 +841,68 @@ async def giveAdminRole(user_id:UUID,session):
         record=await result.single()
 
         return record['username']
+async def suspensionAccount(user_id:UUID,adminId:UUID,reason:str,session):
+        id = str(uuid.uuid4())
+        suspended_at = datetime.now().astimezone().isoformat()
+                
+
+        result =await session.run(
+
+                """
+                MATCH (admin:User{id:$adminId,role:'admin'})
+                MATCH (u:User{id:$user_id})
+                MERGE (admin)-[s:SUSPENSION{id:$id,reason:$reason,suspended_at:$suspended_at}]->(u)
+                RETURN  s.reason as reason,s.suspended_at as suspended_at, u.user_id as user_id,s.id as id
+                
+                """,
+                user_id=str(user_id),
+                adminId=str(adminId),
+                id=id,
+                reason=reason,
+                suspended_at=suspended_at
+
+        )
+
+        record = await result.single()
+
+        return {
+                "id":record['id'],
+                "user_id":record["user_id"],
+                "reason":record["reason"],
+                "suspended_at":record['suspended_at']
+        }
+
+async def getReason(username:str,session):
+        result = await session.run(
+                """
+                MATCH ()-[s:SUSPENSION]->(u:User{username:$username})
+                RETURN s.reason as reason, s.id as id
+                """,
+                username = username
+
+        )
+        record = await result.single()
+
+        return {
+                "reason":record['reason'],
+                "id":record['id']
+        }
+
+async def deleteSuspensionAccount(user_id:UUID,adminId:UUID,session):
+  
+                
+
+        result =await session.run(
+
+                """
+                MATCH (admin:User{id:$adminId,role:'admin'})
+                MATCH (u:User{id:$user_id})
+                MATCH (admin)-[s:SUSPENSION]->(u)
+                DELETE s
+                
+                """,
+                user_id=str(user_id),
+                adminId=str(adminId),
+              
+
+        )

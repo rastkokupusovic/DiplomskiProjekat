@@ -37,8 +37,9 @@
                 bio:{{user()?.bio}}
                 
              </div>
+              <div *ngIf="user()?.isSuspended==true" class="poruka">This account is SUSPENDED</div> 
             </div>
-
+                  
             <div class=mesto_dugmeta *ngIf="loggedUser()==false">
                 <div *ngIf="following_user()?.isFollowing==true">
                         
@@ -47,13 +48,17 @@
                    <div *ngIf="following_user()?.isFollowing==false">
                         <button class="dugme" (click)="startFollowing()">Follow</button>
                 </div>
-                        
+                <div>
+                         <div (click)="openModalForSuspension()"  class="krug" *ngIf="user()?.role=='admin'"></div> 
+                </div>
+               
             </div>
-
+          
             <div class="settings" *ngIf="loggedUser()==true">
                 <img class="settings_photo" (click)="goToSettings()" src="photos/settings.png">
+                 
             </div>
-
+        
         </div>
 
         <div class="dole">
@@ -72,6 +77,9 @@
 
                  <div  class = "popUp" *ngIf="showStatisticByUser==true">
                         <app-statistic></app-statistic>        
+                </div>
+                <div *ngIf="modalForSuspension==true" class="suspend_model">
+                        <app-suspend-account [user_id]="userId" (popUpClose)="modalForSuspension=false"></app-suspend-account>
                 </div>
                 </div>
 
