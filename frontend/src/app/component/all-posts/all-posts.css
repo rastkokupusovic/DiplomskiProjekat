@@ -148,13 +148,18 @@
     position: relative;
     cursor: default;
 }
-.more{
+.more {
     position: absolute;
+    right: 0;
+    top: 100%;
     display: flex;
     flex-direction: column;
     background-color: azure;
-    gap:10px;
+    gap: 10px;
     cursor: pointer;
+    z-index: 1001;
+    max-width: 90vw;
+    box-sizing: border-box;
 }
 .delete_post{
     display: flex;

@@ -24,7 +24,7 @@
   
     <div class="desno">
      <div class="search">
-    <input placeholder="search" class="input" [(ngModel)]="full_name">
+    <input placeholder="search" class="input"   (input)="searchUser()"  [(ngModel)]="full_name">
     <button class="dugme_search" (click)="searchUser()">search</button>
     <div class="search_prikaz">
     

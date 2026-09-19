@@ -28,6 +28,7 @@ export interface Comment{
     is_active:boolean
     user_id:string
     isDeleted:boolean
+
 }
 
 export interface CommentModel{
