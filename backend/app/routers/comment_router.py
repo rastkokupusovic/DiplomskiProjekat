@@ -21,4 +21,4 @@ async def deletedCommentByAdmin(comment_id,reason,adminId=Depends(get_current_us
     return await deleteCommentByAdmin(adminId,comment_id,reason,session)
 @router.get("/number_of_deleted_comments")
 async def get_number_of_deleted_comments(session=Depends(db.get_session),current_user=Depends(get_admin)):
-    return  {"number_of_deleted_comments": await getCountOfComments(session)}
+    return  {"number_of_deleted_comments": await getCountOfDeletedComments(session)}

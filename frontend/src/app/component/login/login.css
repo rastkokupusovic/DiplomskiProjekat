@@ -1,15 +1,4 @@
 
-
-.sve{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    justify-content: center;
-    min-height: 100vh;
-    align-items: center;
-    
-   
-}
 .username_password{
     display: flex;
   flex-direction: column;
@@ -62,6 +51,7 @@
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    gap:15;
 }
 .aktiviraj {
 
@@ -71,10 +61,92 @@
     width: 300px;
     text-align: center;
     box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
 
 }
 .linija{
     height: 1px;
     width: 100%;
     color: rgb(197, 194, 194);
+}
+.welcome { 
+    width: 50%; 
+    height: 100vh; 
+    float: right; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; align-items: center; 
+    text-align: center; } 
+.welcome h1 { 
+    font-size: 30px;
+     margin: 0; } 
+.welcome h2 { 
+    font-size: 50px;
+     margin: 10px 0; }
+
+.sve{ 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    justify-content: center; 
+    min-height: 100vh; 
+    align-items: center;
+
+    width: 50%;
+    margin-left: 50%;
+    box-sizing: border-box;
+} 
+
+.welcome {  
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 50%;
+    height: 100vh;
+
+    display: flex;  
+    flex-direction: column;  
+    justify-content: center; 
+    align-items: center;  
+    text-align: center;
+
+    box-sizing: border-box;
+}  
+
+.welcome h1 {  
+    font-size: 30px; 
+    margin: 0; 
+}  
+
+.welcome h2 {  
+    font-size: 50px; 
+    margin: 10px 0; 
+}
+
+.aktiviraj_dugme{
+    border-radius:5px;
+    border:1px solid rgb(217, 213, 213);
+    cursor: pointer;
+}
+.aktiviraj_dugme:hover{
+    opacity: 0.8;
+}
+
+.close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    border: none;
+    background: transparent;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    opacity: 0.8;
 }

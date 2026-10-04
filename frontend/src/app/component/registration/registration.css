@@ -72,6 +72,9 @@
          border: 1px solid rgb(226, 223, 223);
     border-radius: 10px;
     cursor: pointer;
-    width: 130px;
+    width: 100%;
     height: 25px;
+}
+.dugme_registracija:hover{
+    opacity: 0.8;
 }

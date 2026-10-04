@@ -1,22 +1,27 @@
+* {
+    box-sizing: border-box;
+}
 .photo_name_full_name{
-    margin-top: 2px;
     display: flex;
     flex-direction: column;
-    
+  
     gap: 1px;
     margin-bottom: 10px;
 }
-.all{
+.all {
     display: flex;
     flex-direction: row;
-    gap:10px;
+    align-items: center;
+    gap: 10px;
     background-color: white;
     justify-content: center;
+    box-sizing: border-box;
     width: 100%;
-    min-width: 0;
-    border: 1px solid  #c9c1c1;
-    
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
 }
+
 .photo_name{
     display: flex;
     flex-direction: row;
@@ -26,14 +31,16 @@
 }
 .photo{
     
-    border-radius: 20px;
     
-    align-items: center;
-    font-size: smaller;
+    font-weight: 500;
+    cursor: pointer;
+    color: #222;
 }
-.username{
-  font-size:smaller
-    
+.username {
+    font-size: medium;
+    font-weight: 500;
+    cursor: pointer;
+    color: #222;
 }
 .full_name{
     font-size: x-small;
@@ -47,19 +54,25 @@
 .komplet {
     display: flex;
     flex-direction: column;
-    border: 1px solid #c9c1c1;
+    border: 1px solid #dedede;
     margin-top: 10px;
     border-radius: 15px;
-    background-color: #f3f1f1;
+    background-color: #f8f8f8;
     width: 100%;
     max-width: 250px;
-    box-sizing: border-box;
+    gap: 3px;
     overflow: hidden;
+    margin-left: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
-.naslov{
+
+.naslov {
     display: flex;
     justify-content: center;
+    cursor: default;
+    font-weight: 500;
 }
+
 .mutuals_dugme{
     display: flex;
     flex-direction: column;

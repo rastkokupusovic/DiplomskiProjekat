@@ -155,7 +155,7 @@
     top: 100%;
     display: flex;
     flex-direction: column;
-    background-color: azure;
+    background-color: rgb(253, 255, 255);
     gap: 10px;
     cursor: pointer;
     z-index: 1001;

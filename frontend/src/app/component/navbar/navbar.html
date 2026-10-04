@@ -1,7 +1,7 @@
 <div class="navbar" *ngIf="isLogged()==true">
    
     <div class="name" (click)="goToFeed()">
-       Ime sajta
+        <h2>BookReaders</h2>
     </div>
     <div class="home_books">
 
@@ -25,7 +25,7 @@
     <div class="desno">
      <div class="search">
     <input placeholder="search" class="input"   (input)="searchUser()"  [(ngModel)]="full_name">
-    <button class="dugme_search" (click)="searchUser()">search</button>
+    
     <div class="search_prikaz">
     
     

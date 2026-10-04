@@ -148,6 +148,19 @@ export class Profile implements OnInit {
      }
       return false 
     }
+      loggedUserRole(){
+      const token = localStorage.getItem("access_token")
+     if (token != null ){
+      const decoded = this.userService.getDecodedAccessToken(token)
+ 
+      const role = decoded.role
+      if (role=='admin'){
+        return true
+      }
+      
+     }
+      return false 
+    }
     get_number_of_followers(){
     const token = localStorage.getItem("access_token")
      if (token != null ){
@@ -267,6 +280,7 @@ export class Profile implements OnInit {
       
       if(this.modalForSuspension==false){
         this.modalForSuspension=true
+        
       }
     }
 }

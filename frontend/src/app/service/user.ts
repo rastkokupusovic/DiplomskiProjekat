@@ -21,8 +21,9 @@ export class User {
   constructor(private http:HttpClient){
 
   }
+   apiUser:string="http://127.0.0.1:8080/users"
   apiLogin:string ="http://127.0.0.1:8080/users/login"
-  apiUser:string="http://127.0.0.1:8080/users"
+ 
   login(userLogin:UserLogin):Observable<any>{
 
         

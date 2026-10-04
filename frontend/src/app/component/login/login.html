@@ -1,62 +1,80 @@
-  <div class="sve">
-    <h1>Log In</h1>
-    <div class="username_password_dugme">
-    <div class="username_password">
-   <div>
-    <input class="input" name="username" type="text" placeholder="username" [(ngModel)]="username">
-   </div>
-    <div>
-        <input class="input" name="password" type="password" placeholder="password" [(ngModel)]="password">
-    </div>
-    </div>
-    <div class="error" *ngIf="errorMessage">
-        {{errorMessage()}}
-    </div>
-        <div class="div_dugmeta">
-             <button class="dugme" (click)="LogIn()">Log In</button>
-        </div>
-        <hr class="linija">
-        <div class="div_dugmeta">
-            <button class="dugme" (click)="goToRegistration()">Create New Acount</button>
-        </div>
-        </div>
-    
-        <div *ngIf="modelForActivating==true">
-            <div class="confirmation">
 
-                <div class="aktiviraj">
-                <div>
-                                    YOUR ACCOUNT IS NOT ACTIVE
+<div class="sve"> 
+    <h1>Log In</h1> 
+    <div class="username_password_dugme"> 
+    <div class="username_password"> 
+   <div> 
+    <input class="input" name="username" type="text" placeholder="username" [(ngModel)]="username"> 
+   </div> 
+    <div> 
+        <input class="input" name="password" type="password" placeholder="password" [(ngModel)]="password"> 
+    </div> 
+    </div> 
+    <div class="error" *ngIf="errorMessage"> 
+        {{errorMessage()}} 
+    </div> 
+        <div class="div_dugmeta"> 
+             <button class="dugme" (click)="LogIn()">Log In</button> 
+        </div> 
+        <hr class="linija"> 
+        <div class="div_dugmeta"> 
+            <button class="dugme" (click)="goToRegistration()">Create New Acount</button> 
+        </div> 
+        </div> 
+     
+        <div *ngIf="modelForActivating==true"> 
+            <div class="confirmation"> 
+ 
+                <div class="aktiviraj"> 
+                        <div
+                class="close-btn"
+                (click)="modelForActivating = false">
+                ×
                 </div>
-                <div>
-                     <button (click)="activateUser()">
-                            Active
-                     </button>
-                </div>
-                </div>
-            </div>
 
-       </div>
-    
-        <div *ngIf="modelForSuspended==true">
-            <div class="confirmation">
-
-                <div class="aktiviraj">
-                <div>
-                                    YOUR ACCOUNT IS SUSPENDED
+                <div> 
+                                    YOUR ACCOUNT IS NOT ACTIVE 
+                </div> 
+                <div> 
+                     <button (click)="activateUser()" class="aktiviraj_dugme"> 
+                            Activation
+                     </button> 
+                </div> 
+                </div> 
+            </div> 
+ 
+       </div> 
+     
+        <div *ngIf="modelForSuspended==true"> 
+            <div class="confirmation"> 
+                
+                <div class="aktiviraj"> 
+                    <div
+                class="close-btn"
+                (click)="modelForSuspended = false">
+                ×
                 </div>
-                <div>
+                <div> 
+                                   <h2>YOUR ACCOUNT IS SUSPENDED </h2> 
+                </div> 
+                <div> 
+ 
+                    {{reason()}} 
+ 
+                </div> 
+                <div> 
+                      
+                </div> 
+                </div> 
+            </div> 
+ 
+       </div> 
+     
+    </div> 
 
-                    {{reason()}}
 
-                </div>
-                <div>
-                     
-                </div>
-                </div>
-            </div>
-
-       </div>
-    
+    <div class="welcome">
+        <h1>Welcome to</h1>
+        <h2>BookReaders</h2>
     </div>
 

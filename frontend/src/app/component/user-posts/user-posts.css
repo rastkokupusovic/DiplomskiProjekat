@@ -228,3 +228,9 @@
 .username{
        cursor: pointer;
 }
+.user_photo{
+    background-color: black;
+    border-radius: 12.5px;
+    width: 25px;
+    height: 25px;
+}

@@ -35,25 +35,36 @@ export class Book implements OnInit{
           this.getAllGenres()
     }
 
-  clickBookProfile(bookId:string){
+  
+    getAllBooks(){
+    const token = localStorage.getItem("access_token")
+
+    if (token != null ){
+         this.bookService.getBook(token).subscribe((res)=>{
+             this.bookList.set(res || []);
+     
+     })
+     }
+ 
+  }
+  
+  
+    clickBookProfile(bookId:string){
         this.router.navigate([`/getBook/${bookId}`])
             
   }
-  getAllBooks(){
-     this.bookService.getBook().subscribe((result:any)=>{
-             this.bookList.set(result.books || []);
-            console.log(result)
-     })
-  }
+
   searchBook(){
-      this.bookService.getBooksByName(this.name,this.author_name,this.lower_value,this.higher_value,this.selectedGenre).subscribe(res=>{
-               this.bookList.set(res)
-             console.log(res)
-             console.log(this.selectedGenre)
+      const token = localStorage.getItem("access_token")
+
+     if (token != null ){
+      this.bookService.searchBooks(this.name,this.author_name,this.lower_value,this.higher_value,this.selectedGenre,token).subscribe(res=>{
+          this.bookList.set(res)
+             
         }
             
-      
       )
+    }
   }
   getAllGenres(){
     this.bookService.getAllGenres().subscribe(res=>{

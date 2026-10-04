@@ -113,7 +113,7 @@ export class Dashboards implements OnInit{
         if (token != null ){
           this.postService.getNumberOfComments(token).subscribe(res=>{
             this.number_of_comments.set(res.number_of_comments)
-            console.log(res)
+            console.log("broj komentara",res)
           })
 
         }
@@ -124,7 +124,7 @@ export class Dashboards implements OnInit{
 
         if (token != null ){
           this.bookService.getNumberOfDeletedReviews(token).subscribe(res=>{
-            this.number_of_comments.set(res.number_of_deleted_reviews)
+            this.number_of_deleted_reviews.set(res.number_of_deleted_reviews)
             console.log(res)
           })
 

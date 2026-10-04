@@ -40,16 +40,16 @@ async def get_current_user(
 
         if id is None:
             raise HTTPException(
-                status_code=401,
-                detail="Invalid token"
+               401,
+               "Invalid token"
             )
 
         return id
 
     except JWTError:
         raise HTTPException(
-            status_code=401,
-            detail="Invalid token"
+          401,
+        "Invalid token"
         )
 
 async def get_current_role(
@@ -67,8 +67,8 @@ async def get_current_role(
 
         if role is None:
             raise HTTPException(
-                status_code=401,
-                detail="Invalid token"
+               401,
+                "Invalid token"
             )
 
         return role

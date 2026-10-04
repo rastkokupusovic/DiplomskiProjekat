@@ -31,12 +31,8 @@ export class Login {
       password:this.password
     }
     LogIn(){
-      console.log(this.username)
-      console.log(this.password)
-      console.log(this.loginbody)
       this.loginbody.username=this.username
       this.loginbody.password=this.password
-      console.log(this.loginbody)
       this.userService.login(this.loginbody).subscribe({
          next:(res:LoginResponse)=>{
           this.login=res
@@ -49,17 +45,10 @@ export class Login {
             console.log(err)
             if(err.status==403 && err.error.detail=="This account is not active"){
               this.modelForActivating=true
-              
             }else if(err.status==401 || err.status==0){
-              console.log(401)
-            
-            
-              
               this.errorMessage.set('Username or password are not correct')
-           
             }
             else if (err.error.detail==="You are suspended"){
-                console.log("you are suspended")
                 this.reasonOfSuspension()
                 this.modelForSuspended=true
             }

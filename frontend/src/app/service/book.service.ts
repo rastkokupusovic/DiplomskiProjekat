@@ -16,8 +16,11 @@ export class BookService {
  }
     
     apiBook:string="http://127.0.0.1:8080/books"
-    getBook():Observable<BookModel[]>{
-          return this.http.get<BookModel[]>("http://127.0.0.1:8080/books/get_all_books")
+    getBook(token:string){
+         const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+          return this.http.get<BookModel[]>(this.apiBook+`/get_all_books`,{headers})
 
     }
     getBookById(id:string){
@@ -27,8 +30,11 @@ export class BookService {
     getReviewsByBookId(id:string){
       return this.http.get<ReviewResponse[]>(this.apiBook+`/get_reviews_by_book?book_id=${id}`)
     }
-    getBooksByName(name:string,author:string,lower_value:number,higher_value:number,genre:string){
-      return this.http.get<BookModel[]>(this.apiBook+`/get_book_by_name_and_author?lower_value=${lower_value}&higher_value=${higher_value}&name=${name}&author=${author}&genre=${genre}`)
+    searchBooks(name:string,author:string,lower_value:number,higher_value:number,genre:string,token:string){
+         const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<BookModel[]>(this.apiBook+`/get_book_by_name_and_author?lower_value=${lower_value}&higher_value=${higher_value}&name=${name}&author=${author}&genre=${genre}`,{headers})
     }
     getAllGenres(){
       return this.http.get<Genres[]>(this.apiBook+`/all_genres`)

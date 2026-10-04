@@ -48,6 +48,9 @@
     <div>
         <button (click)="registration()" class="dugme_registracija" [disabled]="firstNameModel.invalid || lastNameModel.invalid || gmailModel.invalid || passwordModel.invalid"> Sign Up</button>
     </div>
+     <div>
+        <button (click)="registration()" class="dugme_registracija">I already have an account</button>
+    </div>
         {{errorMessage()}}
 
     </div>

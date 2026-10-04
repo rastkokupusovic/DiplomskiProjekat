@@ -34,11 +34,11 @@ async def get_reviews_byBook(book_id:UUID,session=Depends(db.get_session)):
 async def get_books_by_rating(lower_value:float,higher_value:float,session=Depends(db.get_session)):
         return await get_book_by_rating(lower_value,higher_value,session)
 @router.get("/get_book_by_name_and_author")
-async def get_books_by_name(lower_value:float | None=0,higher_value:float | None=10,name:str | None = None,author:str | None =None,genre:str | None=None ,session=Depends(db.get_session)):
+async def get_books_by_name(lower_value:float | None=0,higher_value:float | None=10,name:str | None = None,author:str | None =None,genre:str | None=None ,session=Depends(db.get_session),current_user=Depends(get_current_user)):
        return await get_book_by_name_or_author(session,lower_value,higher_value,name,author,genre)
 @router.get("/get_all_books")
-async def get_all_book(session=Depends(db.get_session)):
-        return {"books":await get_all_books(session)}
+async def get_all_book(session=Depends(db.get_session),current_user=Depends(get_current_user)):
+        return await get_all_books(session)
 @router.get("/get_book_by_id")
 async def get_books_by_id(book_id:UUID,session=Depends(db.get_session)):
         return await get_book_by_id(book_id,session)

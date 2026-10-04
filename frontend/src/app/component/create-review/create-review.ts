@@ -29,8 +29,6 @@ export class CreateReview implements OnInit{
         if (token != null ){
           console.log(this.description,this.rate)
           this.userService.createReview(this.bookId!,this.rate,this.description,token).subscribe(res=>{
-            
-            console.log("Izvrseno je",res)
             this.reviewCreated.emit(res)
             this.closePopUp.emit()
           })
@@ -39,7 +37,7 @@ export class CreateReview implements OnInit{
 
   }
     popUpClose(){
-        this.model=false
+    
         this.closePopUp.emit()
   
   }

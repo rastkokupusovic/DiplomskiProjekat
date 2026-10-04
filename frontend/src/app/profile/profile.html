@@ -49,7 +49,7 @@
                         <button class="dugme" (click)="startFollowing()">Follow</button>
                 </div>
                 <div>
-                         <div (click)="openModalForSuspension()"  class="krug" *ngIf="user()?.role=='admin'"></div> 
+                   <div (click)="openModalForSuspension()"  class="krug" *ngIf="loggedUserRole()==true"></div> 
                 </div>
                
             </div>

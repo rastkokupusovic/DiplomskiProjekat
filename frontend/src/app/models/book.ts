@@ -5,10 +5,10 @@ export interface BookModel {
     name:string,
     author:string,
     average_rating:number,
-    page_count:string
-    photo:string
-    genre:string
-    description:string
+    page_count:string;
+    photo:string,
+    genre:string,
+    description:string,
 }
 export interface BookModelStatus{
     name:string,

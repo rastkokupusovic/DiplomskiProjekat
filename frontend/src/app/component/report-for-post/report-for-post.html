@@ -71,7 +71,7 @@
     </div>
 <div>
 <div>
-       <button *ngIf="post()!.isDeleted==false" (click)="openDeleteModel(post()!.id)">DELETE POST</button>
+       <button *ngIf="post()!.isDeleted==false" (click)="openDeleteModel(post()!.id)" class="dugme_post">DELETE POST</button>
         <div *ngIf="post()!.isDeleted==true">THIS POST IS DELETED</div>
 
     </div>

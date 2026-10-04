@@ -144,3 +144,8 @@
 .check_dugme:hover{
     opacity: 0.8;
 }
+.dugme_post{
+     cursor: pointer;
+    border: 1px solid #cfcece;
+    border-radius: 10px;
+}
