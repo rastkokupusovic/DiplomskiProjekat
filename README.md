@@ -64,7 +64,7 @@ Developed as part of my bachelor's thesis at the Faculty of Technical Sciences, 
 
 ### User Profile
 
-![User Profile](screenshots/profile.png)
+![User Profile](screenshots/user-profile.png)
 
 ## System Architecture
 
