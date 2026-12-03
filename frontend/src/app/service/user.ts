@@ -405,7 +405,19 @@ export class User {
       })
        return this.http.post<SuspendAccount>(this.apiUser+`/suspened_user/?user_id=${user_id}&reason=${reason}`,{},{headers})
     }
-  
+  getUserByActivity(activity:boolean,token:string){
+    const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+      return this.http.get<AllUsersModel[]>(this.apiUser+`/searchByActivity?activity=${activity}`,{headers})
+  }
+  deleteSuspension(user_id:string,token:string){
+    const headers  =new HttpHeaders({
+         'Authorization':`Bearer ${token}`
+      })
+    return this.http.delete(this.apiUser+`/deleteSuspensionAccount?user_id=${user_id}`,{headers})
+  }
+   
   }
   
 

@@ -1,253 +1,1111 @@
 
-.gore{
-    display: flex;
-    gap:30px;
-    flex: 1;
-    flex-direction: column;
-    border: 1px solid #cfcece;
-     background-color: white;
-    border-radius: 30px;
-    padding: 15px;
-}
-.naslov_godina_autor_zanr{
-    display: flex;
-    flex-direction:column;
-    gap: 10px;
-}
-.genre_author_page_count{
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-}
-.naslov{
-    display: flex;
-    font-size: 40px;
-}
-.photos{
-    
-
-}
-.photo{
-    display: flex;
-
-    background-color: white;
+:host {
+    display: block;
     width: 100%;
-    height: 100%;
-    
-}
-.sve{
-    display: flex;
-    height: 100%;
-    flex-direction: row;
-    justify-content: space-evenly;
-    margin-top: 5px;
-    gap:5px;
-   
-}
-.leva_strana{
-    display: flex;
-    flex-direction: column;
-    max-width: 600px;
+    min-height: 100vh;
 
-    gap: 60px;
+    background: #CFDACB;
+    color: #183D32;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
-.podnaslov{
-    display: flex;
-    font-size: 30px;
+
+* {
+    box-sizing: border-box;
 }
-.informacije{
+
+/* =====================================
+   GLAVNA STRANICA
+===================================== */
+
+.sve {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: flex-start;
     justify-content: center;
-    
-}
-.review{
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #cfcece;
-     border-radius: 10px;
-     padding: 10px;
-     background-color: white;
-    gap:7px
-    }
-.username {
-    display: flex;
-    flex-direction: row;
-    gap: 4px;
-    cursor: pointer;
-    position: relative;
-    width: fit-content;
+
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 28px 24px 50px;
+
+    gap: 26px;
+
+    background: #CFDACB;
 }
 
-.username::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 0;
-    height: 1px;
-    background-color: black;
+/* =====================================
+   LEVA STRANA
+===================================== */
+
+.leva_strana {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    width: 100%;
+    max-width: 850px;
+    min-width: 0;
+
+    margin: 0;
+    gap: 26px;
+}
+
+/* =====================================
+   GORNJA KARTICA - KNJIGA
+===================================== */
+
+.gore {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 28px;
+    gap: 25px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 18px;
+
+    box-shadow: 0 6px 22px rgba(24, 61, 50, 0.08);
+}
+
+/* NASLOV I INFORMACIJE */
+
+.naslov_godina_autor_zanr {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 15px;
+}
+
+/* NASLOV + OCENE */
+
+.naslov_rating {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    width: 100%;
+    gap: 22px;
+}
+
+/* NASLOV KNJIGE */
+
+.naslov {
+    display: block;
+
+    flex: 1;
+    min-width: 0;
+
+    margin: 0;
+
+    color: #183D32;
+
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+/* OCENE */
+
+.rating {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+/* PROSECNA I LICNA OCENA */
+
+.avg_rating,
+.your_rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    min-height: 82px;
+
+    padding: 12px 14px;
+    gap: 7px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B7C8B0;
+    border-radius: 11px;
+}
+
+/* LICNA OCENA MALO DRUGACIJA */
+
+.your_rating {
+    background: #DCD1B9;
+    border-color: #C4B798;
+}
+
+/* LABELA OCENE */
+
+.rejt {
+    color: #607460;
+
+    font-size: 11px;
+    font-weight: 650;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* VREDNOST OCENE */
+
+.prosek,
+.ocena {
+    color: #183D32;
+
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* INFORMACIJE O KNJIZI */
+
+.genre_author_page_count {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    gap: 9px;
+}
+
+/* ZANR, AUTOR I BROJ STRANA */
+
+.genre_author_page_count > div {
+    display: flex;
+    align-items: center;
+
+    min-height: 31px;
+
+    padding: 7px 12px;
+
+    background: #D8C8AA;
+
+    border: 1px solid #C4B798;
+    border-radius: 8px;
+
+    color: #315C49;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* =====================================
+   SLIKA KNJIGE
+===================================== */
+
+.photos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    padding: 25px 15px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #C4B798;
+    border-radius: 14px;
+}
+
+.photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 340px;
+}
+
+/* KORICA KNJIGE */
+
+.slika {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    height: 340px;
+
+    object-fit: contain;
+
+    border-radius: 6px;
+
+    filter: drop-shadow(0 12px 15px rgba(24, 61, 50, 0.22));
+
+    transition: transform 0.25s ease;
+}
+
+.slika:hover {
+    transform: scale(1.025);
+}
+
+/* =====================================
+   OPIS KNJIGE
+===================================== */
+
+.deskripcija {
+    width: 100%;
+
+    padding: 20px 22px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B7C8B0;
+    border-left: 4px solid #315C49;
+    border-radius: 10px;
+
+    color: #344C3B;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.85;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   DONJI DEO - RECENZIJE
+===================================== */
+
+.dole {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 24px;
+    gap: 18px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 18px;
+
+    box-shadow: 0 6px 22px rgba(24, 61, 50, 0.07);
+}
+
+/* NASLOV REVIEWS */
+
+.podnaslov {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 0;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #C4B798;
+
+    color: #183D32;
+
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+/* =====================================
+   FILTER RECENZIJA
+===================================== */
+
+.filter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: 100%;
+    gap: 10px;
+}
+
+/* SELECT */
+
+.filter select {
+    width: 150px;
+    height: 40px;
+
+    padding: 0 12px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 9px;
+
+    color: #315C49;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.filter select:focus {
+    border-color: #315C49;
+    box-shadow: 0 0 0 3px rgba(49, 92, 73, 0.12);
+}
+
+.filter select option {
+    background: #E9DFC9;
+    color: #183D32;
+}
+
+/* FILTER DUGME */
+
+.filter .button {
+    width: 100px;
+    height: 40px;
+    min-height: 40px;
+
+    background: #315C49;
+    border: 1px solid #315C49;
+    border-radius: 9px;
+
+    color: #E9DFC9;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.filter .button:hover {
+    background: #183D32;
+}
+
+/* =====================================
+   KARTICE RECENZIJA
+===================================== */
+
+.all_reviews {
+    width: 100%;
+    min-width: 0;
+}
+
+/* POJEDINACNA RECENZIJA */
+
+.review {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 17px 19px;
+    gap: 13px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B7C8B0;
+    border-radius: 12px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.review:hover {
+    background: #D1DDC9;
+    border-color: #9EB59A;
+}
+
+/* =====================================
+   GORNJI RED RECENZIJE
+===================================== */
+
+.user_photo_username_rate {
+    position: relative;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+}
+
+/* PROFILNA SLIKA */
+
+.user_photo {
+    display: block;
+
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+
+    border-radius: 50%;
+
+    background: #A9BCA3;
+    border: 2px solid #91AA91;
+
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* USERNAME */
+
+.username {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    min-width: 0;
+
+    color: #183D32;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
 }
 
 .username:hover {
-    color: black;
-      opacity: 0.9;
+    color: #386B53;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.username:hover::after {
-    width: 100%;
-  
+/* OCENA RECENZIJE */
+
+.rate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 51px;
+    min-height: 28px;
+
+    padding: 5px 9px;
+
+    background: #C3D3B8;
+
+    border: 1px solid #A9B99F;
+    border-radius: 7px;
+
+    color: #315C49;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
 }
 
-.rate{
+/* DATUM */
+
+.datum {
+    margin-left: auto;
+
+    color: #71806F;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   MENI SA TRI TACKICE
+===================================== */
+
+.moreModel {
     display: flex;
-    flex-direction: row;
-    gap:4px
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    background: #C4D2BB;
+    border-radius: 7px;
+
+    color: #315C49;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
 }
+
+.moreModel:hover {
+    background: #AEC4A8;
+}
+
+/* DROPDOWN */
+
+.more {
+    position: absolute;
+    top: 36px;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    min-width: 125px;
+
+    padding: 5px;
+    gap: 3px;
+
+    background: #E2D5BB;
+
+    border: 1px solid #C4B798;
+    border-radius: 9px;
+
+    box-shadow: 0 8px 20px rgba(24, 61, 50, 0.16);
+
+    z-index: 30;
+}
+
+/* REPORT I EDIT */
+
+.delete_post {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 34px;
+
+    padding: 8px 11px;
+
+    border-radius: 6px;
+
+    color: #315C49;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.delete_post:hover {
+    background: #C4D2BB;
+    color: #183D32;
+}
+
+/* =====================================
+   TEKST RECENZIJE
+===================================== */
+
+.informacije {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 8px;
+}
+
 .description {
-    max-width: 100%;
+    width: 100%;
+
+    color: #344C3B;
+
+    font-size: 13px;
+    line-height: 1.8;
+
     white-space: pre-line;
     overflow-wrap: anywhere;
     word-break: break-word;
 }
-.naslov_rating{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-}
-.average_rating{
-    display: flex;
-    font-size: 30px;
 
+/* EDITED AT */
+
+.isEdited {
+    margin-left: auto;
+
+    color: #71806F;
+
+    font-size: 10px;
+    font-style: italic;
 }
-.avg_rating{
-    display: flex;
-    flex-direction: column;
-    font-size: 25px;
-}
-.rating{
-    display: flex;
-    flex-direction: row;
-    gap:10px
-    
-}
-.your_rating{
-    display: flex;
-    flex-direction: column;
-    font-size: 25px;
-}
-.status{
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-   
-    gap: 30px;
-}
-.your_status{
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-     border: 1px solid #cfcece;
-    font-size: 30px   ;
-}
-.status_button{
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    border: 1px solid #cfcece;
-     background-color:white;
-}
-.button{
-    display: flex;
-    width: 100%;
-    height: 100%;
-    border-radius: 10px;
-    border: 1px solid #cfcece;
-    cursor: pointer;
-    color:black
-}
-.button:hover{
-    opacity: 0.8;
-}
-.dole{
-    display: flex;
-    flex-direction: column;
-    gap:10px
-}
-.modal-review{
+
+/* =====================================
+   DESNA STRANA - STATUS
+===================================== */
+
+.status_button {
+    position: sticky;
+    top: 24px;
 
     display: flex;
-    position: fixed;
-    top:0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-     background: rgba(0, 0, 0, 0.4);
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    
+
+    flex: 0 0 245px;
+    width: 245px;
+    min-width: 0;
+
+    align-self: flex-start;
+
+    margin: 0;
+    padding: 20px 17px;
+
+    gap: 20px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 20px rgba(24, 61, 50, 0.09);
 }
-.user_photo{
-    background-color: black;
-    border-radius: 12.5px;
-    width: 25px;
-    height: 25px;
-    cursor: pointer;
-}
-.datum {
-    margin-left: auto;
-}
-.user_photo_username_rate{
-    display: flex;
-    flex-direction: row;
-    gap:10px;
-    position: relative;
-}
-.filter{
-    display: flex;
-    flex-direction: row;
-    gap:10px
-}
-.more{
-    position: absolute;
+
+/* STATUS SEKCIJA */
+
+.status {
     display: flex;
     flex-direction: column;
-    background-color: azure;
-    gap:10px;
-    cursor: pointer;
+
+    width: 100%;
+    gap: 12px;
 }
-.edit-review{
+
+/* NASLOV STATUSA */
+
+.your_status {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    color: #183D32;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* STATUS VREDNOSTI */
+
+.procitao,
+.planiram,
+.trenutno {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-height: 30px;
+
+    margin-top: 12px;
+    padding: 6px 12px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* READ */
+
+.procitao {
+    background: #C1D6B6;
+    border: 1px solid #9FBD95;
+
+    color: #315C49;
+}
+
+/* WANT TO READ */
+
+.planiram {
+    background: #D5DDC8;
+    border: 1px solid #B8C6A9;
+
+    color: #526D55;
+}
+
+/* READING */
+
+.trenutno {
+    background: #E5D3A9;
+    border: 1px solid #CFB980;
+
+    color: #81662D;
+}
+
+/* =====================================
+   STATUS DUGMAD
+===================================== */
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 9px;
+}
+
+.buttons > div {
+    width: 100%;
+}
+
+/* SVA DUGMAD */
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 41px;
+
+    padding: 10px 12px;
+
+    background: #315C49;
+
+    border: 1px solid #315C49;
+    border-radius: 9px;
+
+    color: #E9DFC9;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.button:hover {
+    background: #183D32;
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 13px rgba(24, 61, 50, 0.16);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+/* DRUGO I TRECE STATUS DUGME */
+
+.buttons > div:nth-child(3) .button,
+.buttons > div:nth-child(4) .button {
+    background: #D8C8AA;
+
+    border-color: #C4B798;
+    color: #315C49;
+}
+
+.buttons > div:nth-child(3) .button:hover,
+.buttons > div:nth-child(4) .button:hover {
+    background: #C9B691;
+}
+
+/* =====================================
+   MODALI
+===================================== */
+
+.modal-review,
+.edit-review,
+.report_post {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
+    padding: 16px;
+
+    background: rgba(13, 36, 29, 0.72);
+    backdrop-filter: blur(5px);
+
     z-index: 1000;
 }
-.isEdited{
-    margin-left: auto;
+
+/* =====================================
+   RESPONSIVE - MANJI DESKTOP
+===================================== */
+
+@media (max-width: 1100px) {
+    .sve {
+        padding: 20px 16px;
+        gap: 18px;
+    }
+
+    .status_button {
+        flex: 0 0 220px;
+        width: 220px;
+
+        padding: 17px 14px;
+    }
+
+    .gore {
+        padding: 22px;
+    }
+
+    .dole {
+        padding: 20px;
+    }
+
+    .naslov {
+        font-size: 30px;
+    }
+
+    .avg_rating,
+    .your_rating {
+        min-width: 95px;
+        padding: 10px;
+    }
 }
-.photo{
-    width: 300px;
-    height: 200px  ;
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 850px) {
+    .sve {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 20px;
+    }
+
+    .leva_strana {
+        max-width: none;
+        width: 100%;
+    }
+
+    .status_button {
+        position: static;
+
+        flex: none;
+        width: 100%;
+
+        order: -1;
+    }
+
+    .buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .buttons > div {
+        flex: 1 1 150px;
+    }
+
+    .naslov_rating {
+        flex-wrap: wrap;
+    }
 }
-.report_post{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
+
+/* =====================================
+   RESPONSIVE - TELEFON
+===================================== */
+
+@media (max-width: 600px) {
+    .sve {
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .leva_strana {
+        gap: 16px;
+    }
+
+    .gore {
+        padding: 17px;
+        gap: 18px;
+
+        border-radius: 14px;
+    }
+
+    .dole {
+        padding: 17px;
+        gap: 14px;
+
+        border-radius: 14px;
+    }
+
+    .naslov_rating {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .naslov {
+        font-size: 27px;
+    }
+
+    .rating {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .avg_rating,
+    .your_rating {
+        flex: 1;
+        min-width: 0;
+        min-height: 75px;
+    }
+
+    .rejt {
+        font-size: 10px;
+    }
+
+    .prosek,
+    .ocena {
+        font-size: 20px;
+    }
+
+    .genre_author_page_count {
+        gap: 7px;
+    }
+
+    .genre_author_page_count > div {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+    .photos {
+        padding: 18px 10px;
+    }
+
+    .photo {
+        min-height: 260px;
+    }
+
+    .slika {
+        height: 260px;
+    }
+
+    .deskripcija {
+        padding: 15px;
+
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .podnaslov {
+        font-size: 21px;
+    }
+
+    .review {
+        padding: 12px;
+        gap: 11px;
+    }
+
+    .user_photo_username_rate {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .user_photo {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+    .username {
+        font-size: 12px;
+    }
+
+    .datum {
+        font-size: 10px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .status_button {
+        padding: 16px;
+    }
+
+    .your_status {
+        font-size: 16px;
+    }
 }
-.moreModel{
-    cursor: pointer;
+
+/* =====================================
+   BAS MALI TELEFON
+===================================== */
+
+@media (max-width: 380px) {
+    .sve {
+        padding: 9px;
+    }
+
+    .gore,
+    .dole {
+        padding: 13px;
+    }
+
+    .naslov {
+        font-size: 24px;
+    }
+
+    .datum {
+        margin-left: 0;
+    }
+
+    .filter select {
+        width: 120px;
+    }
+
+    .slika {
+        height: 230px;
+    }
+
+    .photo {
+        min-height: 230px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .slika,
+    .button,
+    .review {
+        transition: none;
+    }
+
+    .slika:hover,
+    .button:hover {
+        transform: none;
+    }
 }

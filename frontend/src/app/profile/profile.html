@@ -4,9 +4,10 @@
             <div class="za_sliku">
                  <div class = "slika"><img *ngIf="user()?.photo!=null" [src]="user()?.photo" class="slika">
                         <img  *ngIf="user()?.photo==null" src="photos/profile.jpg" class="slika"></div>
-
+                    
                  <div *ngIf="loggedUser()==true"> 
                         <div class="change_photo">
+                                 
                                 <button (click)="changePhotoModel()" class="change_photo_button">change photo</button>
                         </div>
                         <div class="confirmation" *ngIf="changePhoto==true">
@@ -34,10 +35,10 @@
         
              </div>
              <div class="donje_informacije">
-                bio:{{user()?.bio}}
+                {{user()?.bio}}
                 
              </div>
-              <div *ngIf="user()?.isSuspended==true" class="poruka">This account is SUSPENDED</div> 
+           
             </div>
                   
             <div class=mesto_dugmeta *ngIf="loggedUser()==false">
@@ -49,7 +50,7 @@
                         <button class="dugme" (click)="startFollowing()">Follow</button>
                 </div>
                 <div>
-                   <div (click)="openModalForSuspension()"  class="krug" *ngIf="loggedUserRole()==true"></div> 
+                   <div (click)="openModalForSuspension()"  class="krug" *ngIf="loggedUserRole()==true && user()?.isSuspended!==true"></div> 
                 </div>
                
             </div>
@@ -60,7 +61,9 @@
             </div>
         
         </div>
-
+        <div class="suspenzija">
+                 <div *ngIf="user()?.isSuspended==true" class="poruka">This account is  suspended by administrators</div>
+        </div>
         <div class="dole">
                 <div class="stats" (click)="showStatistic() ">Statistic</div>
                 <div class="stats"  (click)="showPosts()">Posts</div>

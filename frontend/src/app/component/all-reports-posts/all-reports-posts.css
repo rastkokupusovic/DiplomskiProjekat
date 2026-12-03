@@ -1,37 +1,372 @@
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================
+   GLAVNI KONTEJNER
+========================= */
+
+.sve {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 22px;
+
+    color: #183D32;
+}
+
+/* =========================
+   GORNJI FILTERI
+========================= */
+
+.opcije_sort {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+
+    padding: 18px 20px;
+    gap: 14px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B5C6B0;
+    border-radius: 12px;
+}
+
+/* SELECT KONTEJNERI */
+
+.opcije_sort > div {
+    min-width: 0;
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.select {
+    display: block;
+
+    width: 190px;
+    max-width: 100%;
+    height: 43px;
+
+    padding: 0 13px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 9px;
+
+    color: #183D32;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 550;
+
+    outline: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.select:hover {
+    border-color: #315C49;
+}
+
+.select:focus {
+    border-color: #315C49;
+    box-shadow: 0 0 0 3px rgba(49, 92, 73, 0.12);
+}
+
+/* =========================
+   SORT DUGME
+========================= */
+
+.dugme_sort {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    height: 43px;
+
+    padding: 10px 20px;
+
+    background: #315C49;
+
+    border: 1px solid #315C49;
+    border-radius: 9px;
+
+    color: #E9DFC9;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: capitalize;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dugme_sort:hover {
+    opacity: 1;
+
+    background: #183D32;
+    transform: translateY(-1px);
+
+    box-shadow: 0 4px 12px rgba(24, 61, 50, 0.15);
+}
+
+/* =========================
+   KONTEJNER TABELE
+========================= */
+
+.sve > div:nth-child(2) {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 16px rgba(24, 61, 50, 0.06);
+}
+
+/* SCROLLBAR */
+
+.sve > div:nth-child(2)::-webkit-scrollbar {
+    height: 8px;
+}
+
+.sve > div:nth-child(2)::-webkit-scrollbar-track {
+    background: #E9DFC9;
+}
+
+.sve > div:nth-child(2)::-webkit-scrollbar-thumb {
+    background: #A9BCA3;
+    border-radius: 10px;
+}
+
+/* =========================
+   TABELA
+========================= */
+
 table {
-   width: 100%;
-   max-width: 500px;
-    border-collapse: collapse;
-    
+    width: 100%;
+    min-width: 850px;
+    max-width: none;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: #E9DFC9;
 }
-th,
+
+/* =========================
+   ZAGLAVLJE TABELE
+========================= */
+
+.naziv {
+    background: #315C49;
+}
+
+th {
+    height: 56px;
+
+    padding: 14px 16px;
+
+    background: #315C49;
+
+    border: none;
+    border-bottom: 1px solid #244B3B;
+
+    color: #E9DFC9;
+
+    font-size: 12px;
+    font-weight: 750;
+    text-align: left;
+    text-transform: capitalize;
+
+    white-space: nowrap;
+}
+
+th:first-child {
+    border-top-left-radius: 11px;
+}
+
+th:last-child {
+    border-top-right-radius: 11px;
+}
+
+/* =========================
+   CELIJE TABELE
+========================= */
+
 td {
-  padding: 10px;
-  border: 1px solid #ccc;
-  white-space: nowrap;
+    height: 60px;
+
+    padding: 13px 16px;
+
+    border: none;
+    border-bottom: 1px solid #D0C3A9;
+
+    color: #183D32;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease;
 }
-.opcije_sort{
-  display: flex;
-  flex-direction: row;
-  gap:15px
+
+/* NAIZMENICNI REDOVI */
+
+tbody tr:nth-child(odd) td {
+    background: #E9DFC9;
 }
-.select{
-  display: flex;
-  border:1px solid rgb(213, 211, 211);
-  background-color: white;
-  cursor: pointer;
+
+tbody tr:nth-child(even) td {
+    background: #E2E8DA;
 }
-.sve{
-  display: flex;
-  flex-direction: column;
-  gap:30px
+
+/* HOVER */
+
+tbody tr:hover td {
+    background: #D8E1D1;
 }
-.dugme_sort{
-  border: 1px solid rgb(226, 224, 224);
-  width: 100px;
-  border-radius: 20px;
-  cursor: pointer;
+
+/* POSLEDNJI RED */
+
+tbody tr:last-child td {
+    border-bottom: none;
 }
-.dugme_sort:hover{
-  opacity: 0.8;
+
+/* ID KOLONE */
+
+td:first-child {
+    font-weight: 700;
+}
+
+/* BROJ PRIJAVA */
+
+td:nth-child(4) {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   ACTION - PAGE
+========================= */
+
+td:last-child {
+    color: #315C49;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+td:last-child:hover {
+    color: #183D32;
+    text-decoration: underline;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+    .sve {
+        gap: 16px;
+    }
+
+    .opcije_sort {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .select {
+        width: 170px;
+    }
+
+    th,
+    td {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* =========================
+   TELEFON
+========================= */
+
+@media (max-width: 550px) {
+    .sve {
+        gap: 12px;
+    }
+
+    .opcije_sort {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .opcije_sort > div {
+        width: 100%;
+    }
+
+    .select,
+    .dugme_sort {
+        width: 100%;
+    }
+
+    th {
+        height: 50px;
+        font-size: 11px;
+    }
+
+    td {
+        height: 54px;
+        font-size: 11px;
+    }
+}
+
+/* =========================
+   SMANJENE ANIMACIJE
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .select,
+    .dugme_sort,
+    td {
+        transition: none;
+    }
+
+    .dugme_sort:hover {
+        transform: none;
+    }
 }

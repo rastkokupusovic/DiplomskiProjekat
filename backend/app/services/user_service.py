@@ -804,7 +804,8 @@ async def getAllUsers(session):
         """
 
          MATCH(u:User)
-         RETURN u.id as id,u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.is_active as is_active,u.role as role,u.birth_date as birth_date    
+         OPTIONAL MATCH ()-[s:SUSPENSION]->(u)
+         RETURN u.id as id,u.first_name as first_name,u.last_name as last_name,u.username as username,u.gmail as gmail,u.is_active as is_active,u.role as role,u.birth_date as birth_date, CASE WHEN s IS NOT NULL THEN true ELSE false END as is_suspended    
         """
         )
 
@@ -820,7 +821,8 @@ async def getAllUsers(session):
                            "gmail":r['gmail'],
                            "is_active":r['is_active'],
                            "role":r['role'],
-                           "birth_date":r['birth_date']
+                           "birth_date":r['birth_date'],
+                           "is_suspended":r['is_suspended']
                         }
                 )
         return list_users
@@ -844,7 +846,18 @@ async def giveAdminRole(user_id:UUID,session):
 async def suspensionAccount(user_id:UUID,adminId:UUID,reason:str,session):
         id = str(uuid.uuid4())
         suspended_at = datetime.now().astimezone().isoformat()
+        result = await session.run(
+                        """
+                        OPTIONAL MATCH ()-[s:SUSPENSION]->(u:User{id:$user_id})
+                        RETURN  s.reason as reason
+                        """,
+                        user_id=user_id
+                )
+        record = await result.single()
                 
+        if record is not None and record["reason"] is not None:
+                raise HTTPException(status_code=403, detail="You are suspended")
+                                
 
         result =await session.run(
 
@@ -892,17 +905,57 @@ async def deleteSuspensionAccount(user_id:UUID,adminId:UUID,session):
   
                 
 
-        result =await session.run(
+    result = await session.run(
+    """
+    MATCH (admin:User{id:$adminId,role:'admin'})
+    MATCH (u:User{id:$user_id})
+    MATCH (admin)-[s:SUSPENSION]->(u)
+    DELETE s
+    """,
+    user_id=str(user_id),
+    adminId=str(adminId)
+)
 
-                """
-                MATCH (admin:User{id:$adminId,role:'admin'})
-                MATCH (u:User{id:$user_id})
-                MATCH (admin)-[s:SUSPENSION]->(u)
-                DELETE s
-                
-                """,
-                user_id=str(user_id),
-                adminId=str(adminId),
-              
+    summary = await result.consume()
 
-        )
+    print("Deleted relationships:", summary.counters.relationships_deleted)
+
+ 
+      
+async def getUsersByActivity(activity, session):
+    result = await session.run(
+        """
+        MATCH (u:User)
+        OPTIONAL MATCH ()-[s:SUSPENSION]->(u)
+        WHERE u.is_active = $activity
+        RETURN 
+            u.id as id,
+            u.first_name as first_name,
+            u.last_name as last_name,
+            u.username as username,
+            u.gmail as gmail,
+            u.is_active as is_active,
+            u.role as role,
+            u.birth_date as birth_date,
+            CASE WHEN s IS NOT NULL THEN true ELSE false END as is_suspended
+        """,
+        activity=activity
+    )
+
+    record = await result.data()
+    list_users = []
+
+    for r in record:
+        list_users.append({
+            "id": r['id'],
+            "first_name": r['first_name'],
+            "last_name": r['last_name'],
+            "username": r['username'],
+            "gmail": r['gmail'],
+            "is_active": r['is_active'],
+            "role": r['role'],
+            "birth_date": r['birth_date'],
+            "is_suspended": r['is_suspended']
+        })
+
+    return list_users

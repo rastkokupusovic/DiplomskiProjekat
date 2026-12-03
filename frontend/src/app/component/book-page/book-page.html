@@ -5,8 +5,8 @@
             <div class="naslov_rating">
                 <div class="naslov">{{book()?.name}}</div>    
                 <div class="rating">
-                    <div class="avg_rating"><div>Average Rating</div> <div>{{book()?.average_rating}}/10</div></div>
-                    <div class="your_rating"><div>Your rating</div><div>{{review()?.rate}}/10</div></div>
+                    <div class="avg_rating"><div class="rejt">Average Rating</div> <div class="prosek">{{book()?.average_rating}}/10</div></div>
+                    <div class="your_rating"><div class="rejt">Your rating</div><div class="ocena">{{review()?.rate}}/10</div></div>
                 </div>
             </div>
             <div class="genre_author_page_count">
@@ -21,7 +21,7 @@
         <div class="photos">
                 
                 <div class="photo">
-                       <img [src]="book()?.photo">
+                       <img class = "slika" [src]="book()?.photo">
                 </div>
               
 
@@ -65,7 +65,7 @@
                       <div class="datum">{{review.time_of_post| date:'yyyy-MM-dd HH:mm'}} </div>
                       <div>
                       <div (click)="moreModel(review.review_id)" class="moreModel">&#8942;</div>
-                            <div *ngIf="moreModelDots==true" class="more">
+                            <div *ngIf="moreModelDots==true   && review.review_id == current_review" class="more">
                                     <div *ngIf="review.review_id == current_review">
                                           
                                                 <div>
@@ -94,9 +94,9 @@
         </div>
         <div class="status_button">
             <div class="status">
-                <div class="your_status"><div>Your Status<div *ngIf="status()?.status=='done'">done</div>
-                <div *ngIf="status()?.status=='planning_to_read'">planning</div>
-                <div *ngIf="status()?.status=='reading'">reading</div>
+                <div class="your_status"><div>Your Status<div class="procitao" *ngIf="status()?.status=='done'">Read</div>
+                <div class="planiram" *ngIf="status()?.status=='planning_to_read'">Want to Read</div>
+                <div class="trenutno" *ngIf="status()?.status=='reading'" >Reading</div>
             
             </div>
             </div>
@@ -107,13 +107,13 @@
                     <button (click)="createReviewModel()" class="button">Give a review</button>
                 </div>
                 <div *ngIf="status()?.status!=`done`">
-                    <button class="button" (click)="changeStatusToDone()">to done</button>
+                    <button class="button" (click)="changeStatusToDone()">Read</button>
                 </div>
                    <div *ngIf="status()?.status!=`done`">
-                    <button class="button" (click)="changeStatusToPlanning()">planning</button>
+                    <button class="button" (click)="changeStatusToPlanning()">Want to Read</button>
                 </div>
                    <div *ngIf="status()?.status!=`done`">
-                    <button class="button" (click)="changeStatusToReading()">reading</button>
+                    <button class="button" (click)="changeStatusToReading()">Reading</button>
                 </div>
                 </div>
     

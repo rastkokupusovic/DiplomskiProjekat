@@ -206,7 +206,11 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
 
               """
               MATCH (u:User)-[:CREATED_REVIEW]->(r:Review)-[:REVIEW_TO_BOOK]->(b:Book{id:$bookId})
-              WHERE (NOT EXISTS ()-[:DELETED]->(r)) AND ($rate IS NULL or r.rate = $rate)
+              WHERE NOT EXISTS {
+                
+               MATCH ()-[:DELETED]->(r)
+                }
+              AND ($rate IS NULL OR r.rate = $rate)
               RETURN u.username as username,
                      u.photo as photo,
                      r.rate as rate,
@@ -214,7 +218,8 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
                      b.name as name,
                      r.id as review_id,
                      b.id as book_id,
-                     r.time_of_post as time_of_post
+                     r.time_of_post as time_of_post,
+                     u.is_active as is_active
 
 
               """,
@@ -230,6 +235,7 @@ async def getReviewByRate(rate:float | None,bookId:UUID,session):
                 photo=f"http://localhost:9000/fotografije/{r['photo']}"                
             lista_review.append({
                     "username":r['username'],
+                    "is_active":r['is_active'],
                     "rate":r['rate'],
                     "description":r['description'],
                     "name":r['name'],

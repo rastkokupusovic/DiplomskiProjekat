@@ -1,73 +1,505 @@
-.mesto_inputa{
-  
-    background-color: antiquewhite;
-    border-radius: 25px;
-     width: 350px;
-    height: 50px;
-     
-}
-.input_klasa{
-    width: 350px;
-    height: 300px;
-    border-radius: 25px;
+
+:host {
+    display: block;
+    width: 500px;
+    max-width: calc(100vw - 32px);
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-.sve{
-    display: flex;
-    border: 1px solid  rgb(231, 229, 229);
-    background-color: rgb(217, 215, 215);
-    flex-direction: column;    
-    justify-content:space-between ;
-    align-items: center;
-    width: 400px;
-    height: 400px;
-    border-radius: 30px;
-    padding: 15px;
-    
-   
+* {
+    box-sizing: border-box;
 }
-.input{
-    resize: none;
-    width: 320px;
-    height: 80px;
 
-}
-.dugme{
-    width:300px;
-    border-radius: 10px;
-    height: 100%;
-    border: 1px solid rgb(232, 230, 230);
-    cursor: pointer;
-}
-.header_model{
+/* =====================================
+   GLAVNI MODAL
+===================================== */
+
+.sve {
     display: flex;
-    flex-direction: row;
-    align-items: start;
-      width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    height: 520px;
+    max-height: calc(100dvh - 32px);
+
+    padding: 26px;
+    gap: 18px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 18px;
+
+    box-shadow:
+        0 22px 60px rgba(13, 36, 29, 0.25),
+        0 5px 15px rgba(13, 36, 29, 0.08);
+
+    color: #183D32;
+
+    overflow-y: auto;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header_model {
     position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 65px;
+    flex-shrink: 0;
+
+    padding: 0 35px 17px;
+
+    border-bottom: 1px solid #C4B798;
 }
 
-.iks{
+/* NASLOV MODALA */
+
+.naslov {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    gap: 5px;
+
+    color: #183D32;
+
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.4px;
+}
+
+/* NAZIV KNJIGE */
+
+.knjiga {
+    width: 100%;
+
+    color: #607460;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   X DUGME
+===================================== */
+
+.iks {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    background: #D8C8AA;
+
+    border: 1px solid #C4B798;
+    border-radius: 9px;
+
+    color: #315C49;
+
+    font-size: 17px;
+    font-weight: 700;
+
     cursor: pointer;
-    margin-left:auto;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
 }
-.dugme:hover{
-    opacity: 0.7;
+
+.iks p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
 }
-.naslov{
+
+.iks:hover {
+    background: #C9B691;
+    color: #183D32;
+}
+
+/* =====================================
+   IZBOR OCENE
+===================================== */
+
+.rating {
     display: flex;
     flex-direction: row;
-    gap: 10px;
-}
-.knjiga{
-    color: rgb(0, 0, 0);
-}
-.minimum_text{
-
-    margin-left: auto;
-    font-size: small;
-}
-.poruke{
-    color:rgb(252, 81, 81);
     align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 62px;
+    flex-shrink: 0;
+
+    padding: 12px 15px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B7C8B0;
+    border-radius: 11px;
+
+    gap: 15px;
+}
+
+/* LABELA */
+
+.rating label {
+    color: #183D32;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* SELECT OCENE */
+
+.rate {
+    display: block;
+
+    width: 100px;
+    height: 39px;
+
+    padding: 0 12px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 9px;
+
+    color: #315C49;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    text-align: center;
+
+    outline: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rate:hover {
+    border-color: #91AA91;
+}
+
+.rate:focus {
+    border-color: #315C49;
+
+    box-shadow: 0 0 0 3px rgba(49, 92, 73, 0.12);
+}
+
+.rate option {
+    background: #E9DFC9;
+    color: #183D32;
+}
+
+/* =====================================
+   POLJE ZA RECENZIJU
+===================================== */
+
+.input {
+    display: block;
+
+    width: 100%;
+    height: 230px;
+    min-height: 170px;
+    flex: 1;
+
+    padding: 17px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 12px;
+
+    color: #183D32;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+
+    outline: none;
+    resize: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* PLACEHOLDER */
+
+.input::placeholder {
+    color: #71806F;
+}
+
+/* HOVER */
+
+.input:hover {
+    border-color: #91AA91;
+}
+
+/* FOCUS */
+
+.input:focus {
+    background: #E2D8C3;
+    border-color: #315C49;
+
+    box-shadow: 0 0 0 3px rgba(49, 92, 73, 0.12);
+}
+
+/* =====================================
+   MINIMUM KARAKTERA
+===================================== */
+
+.minimum_text {
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    margin: -8px 0 0;
+    padding: 0 3px;
+
+    color: #71806F;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* =====================================
+   CREATE REVIEW DUGME
+===================================== */
+
+.sve > div:last-child {
+    width: 100%;
+    flex-shrink: 0;
+
+    margin-top: auto;
+}
+
+.dugme {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+
+    padding: 11px 18px;
+
+    background: #315C49;
+
+    border: 1px solid #315C49;
+    border-radius: 10px;
+
+    color: #E9DFC9;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(24, 61, 50, 0.12);
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* HOVER */
+
+.dugme:hover:not(:disabled) {
+    background: #183D32;
+    transform: translateY(-1px);
+
+    box-shadow: 0 7px 18px rgba(24, 61, 50, 0.18);
+}
+
+/* ACTIVE */
+
+.dugme:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* DISABLED */
+
+.dugme:disabled {
+    background: #9AAB96;
+    border-color: #9AAB96;
+
+    color: #E9DFC9;
+
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =====================================
+   DODATNE KLASE
+===================================== */
+
+.mesto_inputa {
+    width: 100%;
+    min-height: 45px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 10px;
+}
+
+.input_klasa {
+    width: 100%;
+    min-height: 150px;
+
+    padding: 15px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 12px;
+
+    color: #183D32;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+}
+
+/* ERROR PORUKE */
+
+.poruke {
+    color: #B34B45;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =====================================
+   FOCUS VISIBLE
+===================================== */
+
+.dugme:focus-visible,
+.iks:focus-visible {
+    outline: 2px solid #315C49;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE - TELEFON
+===================================== */
+
+@media (max-width: 550px) {
+    :host {
+        width: calc(100vw - 32px);
+        max-width: 100%;
+    }
+
+    .sve {
+        width: 100%;
+        height: 500px;
+        max-height: calc(100dvh - 32px);
+
+        padding: 19px;
+        gap: 15px;
+
+        border-radius: 15px;
+    }
+
+    .header_model {
+        min-height: 60px;
+        padding: 0 30px 13px;
+    }
+
+    .naslov {
+        font-size: 17px;
+    }
+
+    .knjiga {
+        font-size: 12px;
+    }
+
+    .rating {
+        min-height: 58px;
+        padding: 10px 12px;
+    }
+
+    .rating label {
+        font-size: 13px;
+    }
+
+    .rate {
+        width: 85px;
+        height: 36px;
+    }
+
+    .input {
+        min-height: 150px;
+        font-size: 13px;
+        padding: 13px;
+    }
+
+    .dugme {
+        height: 44px;
+        min-height: 44px;
+        font-size: 13px;
+    }
+}
+
+/* =====================================
+   NIZAK EKRAN
+===================================== */
+
+@media (max-height: 600px) {
+    .sve {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .input {
+        min-height: 100px;
+    }
+
+    .header_model {
+        min-height: 50px;
+    }
 }

@@ -2,7 +2,6 @@ import { NumberSymbol } from "@angular/common";
 
 export interface ReviewResponse{
     review_id:string
-    
     username:string,
     photo:string,
     user_id:string,

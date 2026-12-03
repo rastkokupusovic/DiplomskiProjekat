@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './create-review.css',
 })
 export class CreateReview implements OnInit{
-  rate:number=0
+  rate:number=1
   description:string=''
   model:boolean=false
   @Output() closePopUp =new EventEmitter

@@ -50,6 +50,7 @@ export class UserPosts implements OnInit{
             this.userService.getPostsByUser(this.userId!,token).subscribe(res=>{
                         this.listPosts.set(res)
                         console.log(res)
+                        console.log(this.listPosts())
             })
 
         

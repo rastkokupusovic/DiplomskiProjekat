@@ -5,12 +5,12 @@
     </div>
     <div class="home_books">
 
-      <div (click)="goToFeed()">
+      <div (click)="goToFeed()" class="slikaa">
         &#x1F3E0;
         
        <hr class="linija" *ngIf="isFeed==true">
       </div>
-      <div (click)="goToBooks()">
+      <div (click)="goToBooks()" class="slikaa">
           &#128214;
           <hr class="linija" *ngIf="isBookPage==true">
       </div>
@@ -30,7 +30,7 @@
     
     
          <div *ngFor="let u of listUsers()" class="userSearch">
-          <div class="slika"><img *ngIf="u.photo!=null" class="slika" [src]="u.photo">
+          <div class="slika"><img *ngIf="u.photo!=null" class="slikaaa" [src]="u.photo">
               <img *ngIf="u.photo==null" class="slika" src="photos/profile.jpg"></div> <div (click)="goToOtherProfile(u.id)">{{u.first_name}} {{u.last_name}}</div>
         </div>
     </div>

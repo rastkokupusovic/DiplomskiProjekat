@@ -25,20 +25,16 @@
     overflow-wrap: break-word;
     width: 100%;
     min-width: 0;
-    gap:20px
-    
+    gap:20px;
+
    
 }
 
-.photo_username{
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    min-width: 0;
-    gap:8px;
-    flex: 1;
-  
 
+.photo_username {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 .photo_username_time{
     display: flex;
@@ -64,11 +60,17 @@
 .time_of_posting{
     margin-left:auto;
     flex-shrink:0;
+    font-size: 13px;
+    color:rgb(116, 114, 114)
     
 }
 .kom_lajk_napisi{
     display: flex;
     flex-direction: column;
+    margin-top:10px;
+    border-top: 1px solid #e5e7eb;
+    gap: 10px;
+    padding-top: 10px;
 }
 .komentar_napisi{
         border-radius: 10px;
@@ -88,20 +90,36 @@
 
 }
 
-.text_post{
-    overflow-wrap:anywhere;
+.text_post {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #333333;
+    white-space: pre-wrap;
 }
-.photo{
-    height: 20px;
-    width: 20px;
-    border-radius: 10px;
-    background-color: black;
+.photo {
+    height: 35px;
+    width: 35px;
+    min-width: 35px;
+    border-radius: 50%;
+    background-color: #eeeeee;
+    object-fit: cover;
     cursor: pointer;
 }
-.photo_post{
-    height: 500px;
+.photo_posts {
     width: 100%;
-    
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.photo_post {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
 }
 .createComment {
     position: fixed;
@@ -148,29 +166,40 @@
     position: relative;
     cursor: default;
 }
+
 .more {
     position: absolute;
-    right: 0;
-    top: 100%;
     display: flex;
     flex-direction: column;
-    background-color: azure;
+    background-color: rgb(253, 255, 255);
     gap: 10px;
     cursor: pointer;
-    z-index: 1001;
-    max-width: 90vw;
+    right: 1%;
+    min-width: 130px;
     box-sizing: border-box;
+    border: 1px solid rgb(224, 217, 217);
+    border-radius: 8px;
+    padding: 8px;
+    align-items: center;
 }
-.delete_post{
+.delete_post {
     display: flex;
     flex-direction: row;
-    font-size: small;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    min-width: 100%
 }
-.isEdited{
+.isEdited {
     display: flex;
-    margin-left: auto;
-    font-size: xx-small;
-    margin-top: auto;
+    justify-content: flex-end;
+    width: 100%;
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+    padding-right: 5px;
+    box-sizing: border-box;
 }
 .edit-post{
        position: fixed;
@@ -230,6 +259,15 @@
     align-items: center;
     z-index: 1000;
 }
-.username{
-       cursor: pointer;
+.username {
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
 }
+.username:hover{
+    border-bottom: solid 1px black;
+}
+
+.delete_post:hover{
+    opacity: 0.8;
+}  

@@ -10,11 +10,20 @@
                <div class="naslov">
                          <div>Review For</div> <div class="knjiga"></div>
                 </div>
-                <div><input type="number" placeholder="rate" required min="1"  [(ngModel)]="review().rate" name="rate" #rateModel="ngModel"></div>
-                            <div class="poruke">
-                                    <div *ngIf="rateModel.touched==true && rateModel.hasError('required')">rate is required</div>
-                  <div  *ngIf="rateModel.hasError('min')">minimum rate is 1</div>
-                            </div>    
+                <div>
+    <select [(ngModel)]="review().rate"
+            name="rate"
+            required
+            #rateModel="ngModel">
+
+        <option [ngValue]="null" disabled>Select rate</option>
+
+        <option *ngFor="let rating of [1,2,3,4,5,6,7,8,9,10]"
+                [ngValue]="rating">
+            {{rating}}
+        </option>
+    </select>
+</div>
                     
                 <textarea   type="text" placeholder="review..." class="input" name="description" required minlength="200" [(ngModel)]="review().description" #descriptionModel="ngModel"></textarea>
                 <div class="minimum_text">

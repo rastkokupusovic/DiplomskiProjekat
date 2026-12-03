@@ -3,18 +3,23 @@
         
                 <div class="header_model">
                      
-                       
-                        <div class="iks"><p (click)="popUpClose()">X</div>
+                
+                <div class="iks"><p (click)="popUpClose()">X</div>
+                <div class="naslov">
+                   <div>Review For</div> <div class="knjiga">"{{bookName}}"</div>
+                </div>        
+
                         
                 </div>
-                <div class="naslov">
-                         <div>Review For</div> <div class="knjiga">"{{bookName}}"</div>
-                </div>
-                <div><input type="number" placeholder="rate" required min="1"  [(ngModel)]="rate" name="rate" #rateModel="ngModel"></div>
-                            <div class="poruke">
-                                    <div *ngIf="rateModel.touched==true && rateModel.hasError('required')">rate is required</div>
-                  <div  *ngIf="rateModel.hasError('min')">minimum rate is 1</div>
-                            </div>    
+                
+       <div class="rating">
+    <label for="rate">Your rating</label>
+    <select class="rate" [(ngModel)]="rate" name="rate" required>
+        <option *ngFor="let rating of [1,2,3,4,5,6,7,8,9,10]" [ngValue]="rating">
+            {{rating}} 
+         </option>
+    </select>
+</div>
                     
                 <textarea   type="text" placeholder="review..." class="input" name="description" required minlength="200" [(ngModel)]="description" #descriptionModel="ngModel"></textarea>
                 <div class="minimum_text">
@@ -26,7 +31,7 @@
                    
                <div>
 
-                 <button class="dugme" (click)="newReview()" [disabled]="descriptionModel.invalid || rateModel.invalid">
+                 <button class="dugme" (click)="newReview()" [disabled]="descriptionModel.invalid">
                         create review
                 </button>
             

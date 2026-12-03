@@ -17,13 +17,13 @@
       
     <div class="desna_strana">
         <div class="modeli">
-        <div *ngIf="changePasswordModel==true">
+        <div *ngIf="changePasswordModel==true" class="modali">
                 <app-change-password></app-change-password>
         </div>
-        <div *ngIf="editProfileModel==true">
+        <div *ngIf="editProfileModel==true" class="modali">
                 <app-edit-details></app-edit-details>
         </div>
-        <div *ngIf="deactivationAccountModel==true">
+        <div *ngIf="deactivationAccountModel==true" class="modali">
              <app-deactivation-account></app-deactivation-account>
         </div>
 

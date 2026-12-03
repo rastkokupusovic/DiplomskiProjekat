@@ -3,11 +3,11 @@
 
 
   <div class="search">
-    <input type="text" [(ngModel)]="full_name">
+    <input class="input" type="text" [(ngModel)]="full_name">
        
   </div>
   <div class="dugme"> 
-    <button (click)="searchUsersInTable()">search</button>
+    <button class = "dugmee" (click)="searchUsersInTable()">search</button>
   </div>
   </div>
   <div class="tabela">
@@ -15,7 +15,7 @@
     
   <table>
 
-    <tr>
+    <tr class="nazivi">
       <th>First Name</th>
       <th>Last Name</th>
       <th>Username</th>
@@ -44,11 +44,14 @@
        <td>
         {{user.role}}
        </td>
-       <td *ngIf="user.is_active==true">
+       <td class="aktivan" *ngIf="user.is_active==true  && user.is_suspended==false">
             ACTIVE
        </td>
-       <td *ngIf="user.is_active==false"> 
+       <td class="deaktiviran" *ngIf="user.is_active==false && user.is_suspended==false"> 
           DEACTIVATED
+       </td>
+       <td  class= "suspendovan" *ngIf="user.is_suspended==true">
+          SUSPENDED
        </td>
        <td>
         <div class="action">
@@ -58,6 +61,10 @@
           <div class="profile" (click)="goToProfile(user.id)">
               &#128100;
           </div>
+          <div *ngIf="user.is_suspended==false" class="suspend" (click)="openModalForSuspension(user.id)">
+              
+          </div>
+          
                 </div>
        </td>
       </tr>
@@ -74,5 +81,7 @@
 
   </table>
 </div>
-
+  <div *ngIf="modalForSuspension==true" class="suspend_model">
+                        <app-suspend-account [user_id]="user_id" (popUpClose)="modalForSuspension=false"></app-suspend-account>
+                </div>
 </div>

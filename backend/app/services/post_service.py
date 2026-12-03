@@ -314,7 +314,7 @@ async def count_likes(post_id:UUID,session):
         return record
 async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None,session):
       comment_id=uuid.uuid4()
-      time_of_post= datetime.now().astimezone()
+      time_of_post= datetime.now().astimezone().isoformat()
       if len(text_com)<=1:
             raise HTTPException(400,"need more then one letter")
       result = await session.run(
@@ -335,7 +335,7 @@ async def create_comment(user_id:UUID,post_id:UUID,text_com:str,photo:str | None
             post_id=str(post_id),
             comment_id=str(comment_id),
             text_com=text_com,
-            time_of_posting=time_of_post.isoformat(),
+            time_of_posting=time_of_post,
             photo=photo
       )
       record =await result.single()
@@ -369,7 +369,7 @@ async def create_comment_to_comment(user_id:UUID,text_com:str,photo:str | None,c
             comment_id1=str(comment_id),
             comment_id2=str(comment_id2),
             text_com=text_com,
-            time_of_posting= time_of_post,
+            time_of_posting= time_of_post.isoformat(),
             photo = photo
       )
       record =await result.single()

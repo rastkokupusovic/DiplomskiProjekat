@@ -1,151 +1,199 @@
-.text_post{
-    overflow-wrap:anywhere;
+
+.text_post {
+    overflow-wrap: anywhere;
+    color: #344C3B;
 }
 
-.post{
+.post {
     display: flex;
     flex-direction: column;
     overflow-wrap: break-word;
     width: 100%;
     min-width: 0;
-    gap:20px;
-    border: 1px solid  #dfdada;
-    background-color: white;
+    gap: 20px;
+
+    border: 1px solid #C4B798;
+    background-color: #E9DFC9;
     border-radius: 20px;
     padding: 15px;
-    
+
+    color: #183D32;
 }
-.sve{
+
+.sve {
     display: flex;
     flex-direction: row;
-    max-width:  800px;
+    max-width: 800px;
     margin-top: 10px;
     border-radius: 20px;
     padding: 15px;
-    gap:50px;
+    gap: 50px;
     justify-content: center;
 
+    color: #183D32;
 }
-.report{
-   overflow-wrap:anywhere;
+
+.report {
+    overflow-wrap: anywhere;
 }
-.photo_username{
+
+.photo_username {
     display: flex;
     flex-direction: row;
     width: 100%;
     min-width: 0;
-    gap:8px;
+    gap: 8px;
     flex: 1;
 
+    color: #315C49;
 }
-.photo_username_time{
+
+.photo_username_time {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    gap:10px;
+    gap: 10px;
     width: 100%;
     min-width: 0;
     margin-bottom: 10px;
-
 }
-.photo{
+
+.photo {
     height: 20px;
     width: 20px;
     border-radius: 10px;
-    background-color: black;
+    background-color: #A9BCA3;
 }
-.photo_post{
+
+.photo_post {
     height: 500px;
     width: 100%;
-    
 }
-.objava{
-  
+
+.objava {
     display: flex;
     flex-direction: column;
     overflow-wrap: break-word;
     width: 100%;
     min-width: 0;
-    gap:20px
+    gap: 20px;
 
+    color: #344C3B;
 }
-.reports{
-  display: flex;
-  flex-direction:column;
-  gap:9px
+
+.reports {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
-.report{
-  display: flex;
+
+.report {
+    display: flex;
     flex-direction: column;
     overflow-wrap: break-word;
     width: 100%;
     min-width: 0;
-    gap:20px;
-    border: 1px solid  #e2dddd;
-    background-color: white;
+    gap: 20px;
+
+    border: 1px solid #C4B798;
+    background-color: #E9DFC9;
     border-radius: 20px;
     padding: 15px;
     height: 100px;
-    
+
+    color: #344C3B;
 }
-.naslov_reports{
-  display: flex;
-  flex-direction: row;
+
+.naslov_reports {
+    display: flex;
+    flex-direction: row;
 }
-.number_of_reports{
-  margin-left: auto;
+
+.number_of_reports {
+    margin-left: auto;
+    color: #315C49;
 }
-.podnaslov{
+
+.podnaslov {
     display: flex;
     font-size: 20px;
+
+    color: #183D32;
+    font-weight: 700;
 }
-.type{
-  font-weight: bold;
+
+.type {
+    font-weight: bold;
+    color: #315C49;
 }
-.zeleni_krug{
-  width: 20px;
-  height: 20px;
-  border-radius: 10px;
-  background-color: green;
+
+.time_of_posting {
+    color: #71806F;
 }
-.crveni_krug{
-  width: 20px;
-  height: 20px;
-  border-radius: 10px;
-  background-color: red;
+
+.zeleni_krug {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #315C49;
 }
-.delete_model{
-   position: fixed;
+
+.crveni_krug {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #B76A60;
+}
+
+.delete_model {
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.4); 
+
+    background: rgba(15, 35, 26, 0.55);
+
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
 }
-.post_report{
-     display: flex;
+
+.post_report {
+    display: flex;
     flex-direction: column;
-    max-width:  600px;
+    max-width: 600px;
     border-radius: 20px;
     padding: 15px;
-    gap:50px;
+    gap: 50px;
     justify-content: center;
 }
-.check_dugme{
-    border:1px solid rgb(212, 208, 208);
+
+.check_dugme {
+    border: 1px solid #B5C6B0;
     border-radius: 15px;
     cursor: pointer;
+
+    background-color: #D8E1D1;
+    color: #315C49;
 }
-.check_dugme:hover{
+
+.check_dugme:hover {
     opacity: 0.8;
+    background-color: #A9BCA3;
 }
-.dugme_post{
-     cursor: pointer;
-    border: 1px solid #cfcece;
+
+.dugme_post {
+    cursor: pointer;
+    border: 1px solid #315C49;
     border-radius: 10px;
+
+    background-color: #315C49;
+    color: #E9DFC9;
+}
+
+.dugme_post:hover {
+    background-color: #183D32;
 }

@@ -4,7 +4,7 @@
             If you want to deactivate account you need to input your password
         </div>
         <div>
-            <input type="password" required placeholder="your password..." [(ngModel)]="password" name="password" #passwordModel="ngModel">
+            <input  class="password" type="password" required placeholder="your password..." [(ngModel)]="password" name="password" #passwordModel="ngModel">
         </div>       
        
     </div>
@@ -12,17 +12,18 @@
         <div>
             {{message}}
         </div>
-         <button (click)="checkPassword()" [disabled]="passwordModel.invalid || confirmation()==true">
+         <button class="dugme" (click)="checkPassword()" [disabled]="passwordModel.invalid || confirmation()==true">
         Deactivation
     </button>
     </div>
   
 </div>
-<div class="confirmation" *ngIf="confirmation()==true">
-    <div>
-        are you sure?
-    </div>
-    <div class="yes_no">
-        <button class="yes" (click)="deactivationAccount()">Yes</button><button class="no" (click)="nO()">No</button>
+<div class="svee" *ngIf="confirmation()==true">
+    <div class="confirmation">
+        <div>Are you sure?</div>
+        <div class="yes_no">
+            <button class="yes" (click)="deactivationAccount()">Yes</button>
+            <button class="no" (click)="nO()">No</button>
+        </div>
     </div>
 </div>

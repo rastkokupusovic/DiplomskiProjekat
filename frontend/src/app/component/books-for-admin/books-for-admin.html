@@ -1,13 +1,16 @@
 <div class="sve">
     <div class="search">
-    <div class="title_author"><div><input type="text" placeholder="search by title..." [(ngModel)]="name"></div>
+        <div class="inputi">
+
+      
+    <div class="title_author"> </div><div><input  class="input" type="text" placeholder="search by title..." [(ngModel)]="name"></div>
        
         
-        <div><input type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
-        <div><input type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
-        <div><input type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
+        <div><input class="input" type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
+        <div><input class="input" type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
+        <div><input  class="input" type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
           <div>
-              <select [(ngModel)]="selectedGenre">
+              <select class="input" [(ngModel)]="selectedGenre">
                 <option [ngValue]="''">
                     None
                     
@@ -17,6 +20,7 @@
                  </option>
             </select>
             </div>
+             
     </div>
      <div>
          <div><button (click)="searchBook()" class="dugme_search">search</button></div>
@@ -30,7 +34,7 @@
   
     <table>
 
-    <tr>
+    <tr class="nazivi">
         <th>name</th>
         <th>author</th>
         <th>year released</th>

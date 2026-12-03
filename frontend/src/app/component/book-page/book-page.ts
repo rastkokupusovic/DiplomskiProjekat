@@ -142,8 +142,8 @@ export class BookPage  implements OnInit{
        if (token != null ){
           this.bookService.getReviewByRating(this.rate!,this.bookId!,token).subscribe(res=>{
                  this.listReviews.set(res)
-                 console.log("ispisi")
-                 console.log(this.listReviews)
+                 console.log("ispisidsdsdsdsdadasdsdsa")
+                 console.log(this.listReviews())
               
           })
         }

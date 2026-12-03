@@ -152,6 +152,7 @@ export interface AllUsersModel{
    birth_date:string,
    role:string
    is_active:boolean
+   is_suspended:boolean
    
 
 

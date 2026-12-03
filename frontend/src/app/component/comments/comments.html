@@ -15,7 +15,7 @@
 
         <div class="dotsModel"> 
             <div class="moreModel" (click)="moreModel(comment.main_comment_id)">&#8942;</div> 
-            <div *ngIf="moreModelDots==true" class="moreD"> 
+            <div *ngIf="moreModelDots==true && comment.main_comment_id == current_comment_dots" class="moreD"> 
                 <div *ngIf="comment.main_comment_id == current_comment_dots"> 
                     <div> 
                         <div class="report" (click)="reportModel(comment.main_comment_id)">Report</div> 

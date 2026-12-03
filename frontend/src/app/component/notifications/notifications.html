@@ -4,7 +4,7 @@
           <button *ngIf="list_of_notification().length>0" class="delete" (click)="deleteAllNotifications()">Delete All</button>
     </div>
   
-    <div  *ngFor="let notification of list_of_notification()">
+    <div  *ngFor="let notification of list_of_notification()" class="sve_notifkacije">
         
         <div class="notifikacije">
                 <div class="notifikacija" [ngClass]="notification.is_read? 'white' : 'grey'">

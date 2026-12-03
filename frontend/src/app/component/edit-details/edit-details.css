@@ -1,5 +1,250 @@
-.sve{
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* GLAVNI KONTEJNER */
+
+.sve {
     display: flex;
     flex-direction: column;
-    gap:10px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 4px 0;
+    gap: 24px;
+
+    color: #183D32;
+}
+
+/* NASLOV FORME */
+
+.sve::before {
+    content: "Personal Information";
+
+    display: block;
+
+    width: 100%;
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid #C4B798;
+
+    color: #183D32;
+
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* KONTEJNER SA POLJIMA */
+
+.sve > div:first-of-type {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 22px;
+}
+
+/* REDOVI SA PO DVA POLJA */
+
+.ime_prezime,
+.username_gmail,
+.bio_role {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+    gap: 20px;
+}
+
+/* POJEDINACNA GRUPA */
+
+.ime_prezime > div,
+.username_gmail > div,
+.bio_role > div {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 9px;
+
+    color: #315C49;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* INPUT POLJA */
+
+.input {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    height: 45px;
+
+    padding: 0 14px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 9px;
+
+    color: #183D32;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    outline: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* HOVER */
+
+.input:hover:not(:disabled) {
+    border-color: #91AA91;
+}
+
+/* FOCUS */
+
+.input:focus {
+    background: #E2D8C3;
+    border-color: #315C49;
+
+    box-shadow: 0 0 0 3px rgba(49, 92, 73, 0.12);
+}
+
+/* ZAKLJUCANO POLJE - ROLE */
+
+.input:disabled {
+    background: #D1D4C6;
+
+    border-color: #B9BDAF;
+
+    color: #788474;
+
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+/* DUGME KONTEJNER */
+
+.sve > div:last-child {
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #C4B798;
+}
+
+/* SAVE DUGME */
+
+.edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 170px;
+    min-height: 44px;
+
+    padding: 11px 18px;
+
+    background: #315C49;
+
+    border: 1px solid #315C49;
+    border-radius: 9px;
+
+    color: #E9DFC9;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* HOVER */
+
+.edit:hover {
+    background: #183D32;
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 14px rgba(24, 61, 50, 0.16);
+}
+
+/* ACTIVE */
+
+.edit:active {
+    transform: translateY(0);
+}
+
+/* RESPONSIVE - TELEFON */
+
+@media (max-width: 600px) {
+    .sve {
+        gap: 20px;
+    }
+
+    .sve::before {
+        font-size: 19px;
+        padding-bottom: 13px;
+    }
+
+    .sve > div:first-of-type {
+        gap: 16px;
+    }
+
+    .ime_prezime,
+    .username_gmail,
+    .bio_role {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .input {
+        height: 43px;
+    }
+
+    .sve > div:last-child {
+        padding-top: 15px;
+    }
+
+    .edit {
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .input,
+    .edit {
+        transition: none;
+    }
+
+    .edit:hover {
+        transform: none;
+    }
 }

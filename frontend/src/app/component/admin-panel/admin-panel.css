@@ -9,9 +9,21 @@
   background-color: antiquewhite;
 }
 .opcije{
+  display: flex;
   background-color: rgb(232, 229, 229);
-
+  flex-direction: row;
 }
 .znak{
-  cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #444;
+    font-size: x-large;
+}
+.znak:hover{
+  opacity: 0.7;
+  
 }

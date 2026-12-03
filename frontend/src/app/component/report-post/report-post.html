@@ -12,7 +12,7 @@
  
     
 
-    <select [(ngModel)]="selectedType">
+    <select [(ngModel)]="selectedType" class="selekt">
                <option [ngValue]="type.HARASSMENT">
                      HARASSMENT
                  </option>
@@ -40,7 +40,7 @@
   </div>
 
     <div>
-       <button (click)="reportPost()">
+       <button (click)="reportPost()" class="dugme">
          Report Post
        </button>
     </div>

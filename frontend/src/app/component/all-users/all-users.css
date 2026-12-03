@@ -1,43 +1,535 @@
 
-.sve{
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  margin-top: 30px;
-  width: 100%;
-  gap:10px;
-  margin-left: 5px;
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    background: #CFDACB;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
-.tabela{
-  display: flex;
-  width: 90%;
-  overflow-x: auto;
+
+* {
+    box-sizing: border-box;
 }
+
+/* =========================
+   GLAVNI KONTEJNER
+========================= */
+
+.sve {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 1450px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 30px 25px 60px;
+    gap: 22px;
+
+    color: #183D32;
+}
+
+/* =========================
+   SEARCH SEKCIJA
+========================= */
+
+.gore {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    padding: 20px 24px;
+    gap: 12px;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(24, 61, 50, 0.07);
+}
+
+.search {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 350px;
+}
+
+/* SEARCH INPUT */
+
+.input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 15px;
+
+    background: #DCD1B9;
+
+    border: 1px solid #BBAE91;
+    border-radius: 9px;
+
+    color: #183D32;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.input:focus {
+    border-color: #315C49;
+    box-shadow: 0 0 0 3px rgba(49, 92, 73, 0.13);
+}
+
+/* SEARCH BUTTON */
+
+.dugme {
+    display: flex;
+    align-items: center;
+}
+
+.dugmee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    height: 44px;
+
+    padding: 0 20px;
+
+    background: #315C49;
+
+    border: 1px solid #315C49;
+    border-radius: 9px;
+
+    color: #E9DFC9;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    text-transform: capitalize;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dugmee:hover {
+    background: #183D32;
+    transform: translateY(-1px);
+
+    box-shadow: 0 4px 12px rgba(24, 61, 50, 0.15);
+}
+
+/* =========================
+   TABELA KONTEJNER
+========================= */
+
+.tabela {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    background: #E9DFC9;
+
+    border: 1px solid #C4B798;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(24, 61, 50, 0.08);
+}
+
+/* SCROLLBAR */
+
+.tabela::-webkit-scrollbar {
+    height: 8px;
+}
+
+.tabela::-webkit-scrollbar-track {
+    background: #E9DFC9;
+}
+
+.tabela::-webkit-scrollbar-thumb {
+    background: #A9BCA3;
+    border-radius: 10px;
+}
+
+.tabela::-webkit-scrollbar-thumb:hover {
+    background: #315C49;
+}
+
+/* =========================
+   TABLE
+========================= */
+
 table {
-   width: 100%;
-   max-width: 500px;
-    border-collapse: collapse;
+    width: 100%;
+    min-width: 950px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: #E9DFC9;
 }
-th,
+
+/* =========================
+   ZAGLAVLJE TABELE
+========================= */
+
+.nazivi {
+    background: #315C49;
+}
+
+th {
+    height: 58px;
+
+    padding: 16px 17px;
+
+    background: #315C49;
+
+    border: none;
+    border-bottom: 1px solid #244B3B;
+
+    color: #E9DFC9;
+
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+th:first-child {
+    border-top-left-radius: 14px;
+}
+
+th:last-child {
+    border-top-right-radius: 14px;
+}
+
+/* =========================
+   REDOVI TABELE
+========================= */
+
 td {
-  padding: 10px;
-  border: 1px solid #ccc;
-  white-space: nowrap;
+    height: 60px;
+
+    padding: 14px 17px;
+
+    border: none;
+    border-bottom: 1px solid #D0C3A9;
+
+    color: #3D503F;
+
+    font-size: 12px;
+    font-weight: 550;
+
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease;
 }
-.search{
-  display: flex;
-  flex-direction: row;
+
+/* NAIZMENICNE BOJE */
+
+.tbody tr:nth-child(odd) td {
+    background-color: #E9DFC9;
 }
-.action{
-  display: flex;
-  flex-direction: row;
-  gap:5px
+
+.tbody tr:nth-child(even) td {
+    background-color: #E2E8DA;
 }
-.dugme{
-  border-radius: 20px;
+
+/* HOVER REDA */
+
+.tbody tr:hover td {
+    background-color: #D8E1D1;
 }
-.gore{
-  display: flex;
-  flex-direction: row;
-  gap:5px
+
+/* POSLEDNJI RED */
+
+.tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+   STATUSI KORISNIKA
+========================= */
+
+/* ACTIVE */
+
+td.aktivan {
+    color: #286445;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* DEACTIVATED */
+
+td.deaktiviran {
+    color: #9B6728;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* SUSPENDED */
+
+td.suspendovan {
+    color: #A34C43;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* STATUSIMA VRACAMO NEUTRALNU POZADINU */
+
+.tbody tr:nth-child(odd) td.aktivan,
+.tbody tr:nth-child(odd) td.deaktiviran,
+.tbody tr:nth-child(odd) td.suspendovan {
+    background: #E9DFC9;
+}
+
+.tbody tr:nth-child(even) td.aktivan,
+.tbody tr:nth-child(even) td.deaktiviran,
+.tbody tr:nth-child(even) td.suspendovan {
+    background: #E2E8DA;
+}
+
+.tbody tr:hover td.aktivan,
+.tbody tr:hover td.deaktiviran,
+.tbody tr:hover td.suspendovan {
+    background: #D8E1D1;
+}
+
+/* =========================
+   ACTION DUGMAD
+========================= */
+
+.action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 9px;
+}
+
+/* CROWN / PROFILE */
+
+.action > div:not(.suspend):not(.unsuspend) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B5C6B0;
+    border-radius: 9px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.action > div:not(.suspend):not(.unsuspend):hover {
+    background: #C7D4BF;
+    transform: translateY(-2px);
+}
+
+/* PROFILE */
+
+.profile {
+    cursor: pointer;
+}
+
+/* SUSPEND */
+
+.suspend {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: #E8D0C7;
+
+    border: 1px solid #D8B2A5;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.suspend::after {
+    content: "";
+
+    width: 13px;
+    height: 13px;
+
+    background: #B94D43;
+    border-radius: 50%;
+}
+
+.suspend:hover {
+    background: #DFBDB3;
+    transform: translateY(-2px);
+}
+
+/* UNSUSPEND - ZA BUDUCU UPOTREBU */
+
+.unsuspend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: #D8E1D1;
+
+    border: 1px solid #B5C6B0;
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.unsuspend::after {
+    content: "";
+
+    width: 13px;
+    height: 13px;
+
+    background: #43855C;
+    border-radius: 50%;
+}
+
+/* =========================
+   SUSPEND MODAL
+========================= */
+
+.suspend_model {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px;
+
+    background: rgba(15, 35, 26, 0.55);
+    backdrop-filter: blur(4px);
+
+    z-index: 1000;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+    .sve {
+        padding: 22px 18px 45px;
+        gap: 18px;
+    }
+
+    .gore {
+        padding: 17px;
+    }
+
+    th,
+    td {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+}
+
+/* =========================
+   TELEFON
+========================= */
+
+@media (max-width: 600px) {
+    .sve {
+        padding: 12px 10px 35px;
+        gap: 14px;
+    }
+
+    .gore {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .search {
+        max-width: 100%;
+    }
+
+    .dugme {
+        width: 100%;
+    }
+
+    .dugmee {
+        width: 100%;
+    }
+
+    .tabela {
+        border-radius: 12px;
+    }
+
+    th {
+        height: 50px;
+        font-size: 11px;
+    }
+
+    td {
+        height: 54px;
+        font-size: 11px;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dugmee,
+    .action > div,
+    .suspend,
+    .unsuspend,
+    td {
+        transition: none;
+    }
 }

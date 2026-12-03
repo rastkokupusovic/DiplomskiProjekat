@@ -1,13 +1,13 @@
 <div class="sve">
 <div class="search">
-    <div class="title_author"><div><input type="text" placeholder="search by title..." [(ngModel)]="name"></div>
+    <div class="title_author"><div><input class="inputi" type="text" placeholder="search by title..." [(ngModel)]="name"></div>
        
         
-        <div><input type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
-        <div><input type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
-        <div><input type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
+        <div><input class="inputi" type="text" placeholder="search by author..." [(ngModel)]="author_name"></div>
+        <div><input class="inputi" type="number" placeholder="search by author..." [(ngModel)]="lower_value"></div>
+        <div><input class="inputi" type="number" placeholder="search by author..." [(ngModel)]="higher_value"></div>
           <div>
-              <select [(ngModel)]="selectedGenre" class="selectedGenre">
+              <select  [(ngModel)]="selectedGenre" class="selectedGenre">
                 <option [ngValue]="''">
                     None
                     

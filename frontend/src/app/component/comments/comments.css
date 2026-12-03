@@ -1,174 +1,520 @@
-.komentar{
-    
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* GLAVNI KONTEJNER */
+
+.sve {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 14px;
+    padding-top: 12px;
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #293F33;
+}
+
+/* SVAKI GLAVNI KOMENTAR */
+
+.komentar {
+    width: 100%;
+    min-width: 0;
     margin-bottom: 10px;
-    
 }
-.glavni_kom{
+
+/* KARTICA KOMENTARA */
+
+.glavni_kom {
     display: flex;
     flex-direction: column;
 
-}
-.podkomentar{
-    display: flex;
-    gap: 3px;
-    flex-direction: column;
-    margin-left: 20px;
-}
-.photo_username{
-    display: flex;
-    flex-direction: row;
-    gap:5px;
-  
-}
-.napisi_komentar{
-    margin-top: 10px;
-    margin-left: 10px;
-    display: flex;
-
-    gap:30px
-
-}
-.komentar_napisi{
-        border-radius: 10px;
-        width: 300px;
-        height: 30px;    
-    
-    }   
-.sve{
-    display: flex;
-    flex-direction: column;
-    gap:20px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-
-}
-.photo{
-    border-radius: 7.5px;
-    height: 15px;
-    width: 15px;
-
-
-  
-}
-.kom{
-    display: flex;
-    font-size: 14px;
-
-
-   
-}
-.more{
-    font-size: 11px;
-}
-
-.tekst{
-    font-size: 14px;
-}
-.add_comment{
-    background-color: grey;
-    width: 50px;
-    height: 30px;
-    border-radius: 25px;
-}
-.add_comment:hover{
-    opacity: 0.6;
-    background-color: white;
-}
-.showLess{
-    font-size: 11px;
-}
-.crvena{
-    color: red;
-    
-    
-}
-.bela{
-    color: grey;
-}
-.komentar2{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap:5px
-}
-.lajk_broj{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap:5px
-}
-.more_reply{
-    display: flex;
-    flex-direction: row;
-    gap:10px;
-     font-size: 11px
-}
-.createComment {
-    position: fixed;
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
+    min-width: 0;
 
+    padding: 13px 15px;
+    gap: 10px;
+
+    background: #D8E1D1;
+    border: 1px solid #B7C8B0;
+    border-radius: 11px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
 
-.report_comment{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
+.glavni_kom:hover {
+    background: #D1DDC9;
+    border-color: #9EB59A;
 }
-.username_slika_vreme_dot{
-    display: flex;
-    flex-direction: row;
-    
-}
-.dot{
-    margin-left: auto;
-}
+
+/* GORNJI RED: PROFIL, VREME, MENI */
+
 .username_slika_vreme_dot {
     display: flex;
     flex-direction: row;
     align-items: center;
-}
 
-.time_and_dots {
-    margin-left: auto;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+    width: 100%;
+    min-width: 0;
+
     gap: 8px;
 }
 
-.time_of_posting {
-    font-size: 11px;
+/* PROFIL I USERNAME */
+
+.photo_username {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    min-width: 0;
+    gap: 8px;
+
+    color: #183D32;
+    font-size: 12px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
 }
 
+/* PROFILNA SLIKA */
+
+.photo {
+    display: block;
+
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    background: #A9BCA3;
+    border: 2px solid #91AA91;
+}
+
+/* VREME I TRI TACKICE */
+
+.time_and_dots {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    margin-left: auto;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.time_of_posting {
+    color: #71806F;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* TRI TACKICE */
+
+.dotsModel {
+    position: relative;
+}
+
+.moreModel,
+.dot > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    background: #C4D2BB;
+    border-radius: 7px;
+
+    color: #315C49;
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.moreModel:hover,
+.dot > div:first-child:hover {
+    background: #AEC4A8;
+}
+
+/* DROPDOWN REPORT */
 
 .moreD {
-
     position: absolute;
+    top: 31px;
     right: 0;
-    top: 100%;
+
     display: flex;
     flex-direction: column;
-    background-color: azure;
-    gap: 10px;
-    cursor: pointer;
-    z-index: 1001;
-    max-width: 90vw;
-    box-sizing: border-box;
+    align-items: stretch;
+
+    min-width: 110px;
+    padding: 5px;
+
+    background: #E2D5BB;
+    border: 1px solid #C4B798;
+    border-radius: 9px;
+
+    box-shadow: 0 8px 20px rgba(24, 61, 50, 0.15);
+
+    z-index: 20;
 }
-.dotsModel{
+
+/* REPORT OPCIJA */
+
+.report,
+.delete_post {
+    color: #315C49;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.moreD .report,
+.delete_post {
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.moreD .report:hover,
+.delete_post:hover {
+    background: #C4D2BB;
+    color: #183D32;
+}
+
+/* TEKST KOMENTARA */
+
+.tekst,
+.kom {
+    color: #293F33;
+    font-size: 13px;
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* OBRISAN KOMENTAR */
+
+.glavni_kom > div:nth-child(3):not(.tekst) {
+    color: #788374;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* LAJKOVI */
+
+.lajk_broj {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    width: fit-content;
+    gap: 6px;
+
+    color: #315C49;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.lajk_broj > div:first-child {
+    font-size: 17px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.lajk_broj > div:first-child:hover {
+    transform: scale(1.15);
+}
+
+/* LAJKOVANO SRCE */
+
+.crvena {
+    color: #B64D58;
+}
+
+/* NELAJKOVANO SRCE */
+
+.bela {
+    color: #718D76;
+}
+
+/* VIEW MORE I REPLY */
+
+.more_reply {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 17px;
+    margin-top: 1px;
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.more,
+.reply,
+.showLess {
+    color: #315C49;
+    font-size: 11px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.more:hover,
+.reply:hover,
+.showLess:hover {
+    color: #183D32;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ODGOVORI NA KOMENTARE */
+
+.podkomentar {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    margin-left: 24px;
+    margin-top: 8px;
+
+    padding: 10px 12px;
+    gap: 8px;
+
+    background: #E2E5D7;
+
+    border: 1px solid #C4CEB8;
+    border-left: 3px solid #79957D;
+    border-radius: 0 9px 9px 0;
+
+    transition: background 0.2s ease;
+}
+
+.podkomentar:hover {
+    background: #D9E1D1;
+}
+
+/* PROFILNA SLIKA U ODGOVORU */
+
+.podkomentar .photo {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+}
+
+/* USERNAME U ODGOVORU */
+
+.podkomentar .username {
+    color: #183D32;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* TRI TACKICE U ODGOVORU */
+
+.dot {
     position: relative;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* REPORT ZA ODGOVORE */
+
+.dot > div:not(:first-child) {
+    position: absolute;
+    top: 30px;
+    right: 0;
+
+    min-width: 105px;
+    padding: 5px;
+
+    background: #E2D5BB;
+    border: 1px solid #C4B798;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 20px rgba(24, 61, 50, 0.15);
+
+    z-index: 20;
+}
+
+.dot .report {
+    padding: 0;
+}
+
+.dot .delete_post {
+    display: block;
+    width: 100%;
+}
+
+/* SHOW LESS */
+
+.showLess {
+    width: fit-content;
+
+    margin-top: 8px;
+    margin-left: 28px;
+
+    padding: 5px 0;
+}
+
+/* INPUT ZA KOMENTAR AKO SE KORISTI */
+
+.napisi_komentar {
+    display: flex;
+    align-items: center;
+
+    margin-top: 10px;
+    margin-left: 0;
+    gap: 12px;
+}
+
+.komentar_napisi {
+    width: 100%;
+    max-width: 300px;
+    height: 36px;
+
+    padding: 0 12px;
+
+    background: #D9CEB6;
+    border: 1px solid #C4B798;
+    border-radius: 9px;
+
+    color: #183D32;
+    font-size: 12px;
+
+    outline: none;
+}
+
+.komentar_napisi:focus {
+    border-color: #315C49;
+}
+
+/* ADD COMMENT DUGME */
+
+.add_comment {
+    min-width: 55px;
+    height: 32px;
+
+    padding: 0 10px;
+
+    background: #315C49;
+    border: none;
+    border-radius: 8px;
+
+    color: #E9DFC9;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add_comment:hover {
+    background: #183D32;
+}
+
+/* MODAL ZA ODGOVOR I REPORT */
+
+.createComment,
+.report_comment {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    background: rgba(13, 36, 29, 0.72);
+    backdrop-filter: blur(5px);
+
+    z-index: 1000;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .sve {
+        gap: 10px;
+    }
+
+    .glavni_kom {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .photo {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+    }
+
+    .photo_username {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .time_of_posting {
+        font-size: 9px;
+    }
+
+    .time_and_dots {
+        gap: 4px;
+    }
+
+    .tekst,
+    .kom {
+        font-size: 12px;
+    }
+
+    .podkomentar {
+        margin-left: 13px;
+        padding: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .time_of_posting {
+        font-size: 8px;
+    }
+
+    .username_slika_vreme_dot {
+        gap: 4px;
+    }
+
+    .photo_username {
+        gap: 4px;
+    }
+
+    .podkomentar {
+        margin-left: 8px;
+    }
 }
